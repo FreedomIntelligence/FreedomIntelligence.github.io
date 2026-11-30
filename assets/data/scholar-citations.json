@@ -1,174 +1,161 @@
 {
-  "generated_at": "2026-11-29T20:34:50Z",
+  "generated_at": "2026-11-30T08:28:33Z",
   "profiles": {
     "1AHFs0kAAAAJ": {
-      "citations": 103,
-      "citations_recent": 103,
+      "citations": 105,
+      "citations_recent": 105,
       "h_index": 2,
       "h_index_recent": 2,
       "i10_index": 1,
       "i10_index_recent": 1,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Minghao Wu",
       "scholar_url": "https://scholar.google.com/citations?user=1AHFs0kAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "2RRV0PQAAAAJ": {
-      "citations": 23293,
-      "citations_recent": 23273,
+      "citations": 23716,
+      "citations_recent": 23695,
       "h_index": 13,
       "h_index_recent": 12,
       "i10_index": 14,
       "i10_index_recent": 13,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Zhengyang Tang",
       "scholar_url": "https://scholar.google.com/citations?user=2RRV0PQAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "3lVMRAEAAAAJ": {
-      "citations": 1198,
-      "citations_recent": 1198,
-      "h_index": 9,
-      "h_index_recent": 9,
-      "i10_index": 9,
-      "i10_index_recent": 9,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
+      "citations": 1204,
+      "citations_recent": 1204,
+      "h_index": 10,
+      "h_index_recent": 10,
+      "i10_index": 10,
+      "i10_index_recent": 10,
       "name": "Zhenyang Cai",
       "scholar_url": "https://scholar.google.com/citations?user=3lVMRAEAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "E99B1yEAAAAJ": {
-      "citations": 1009,
-      "citations_recent": 1008,
+      "citations": 1014,
+      "citations_recent": 1013,
       "h_index": 15,
       "h_index_recent": 15,
       "i10_index": 20,
       "i10_index_recent": 20,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Nuo Chen",
       "scholar_url": "https://scholar.google.com/citations?user=E99B1yEAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "EsCgPkQAAAAJ": {
-      "citations": 1574,
-      "citations_recent": 1570,
+      "citations": 1578,
+      "citations_recent": 1574,
       "h_index": 9,
       "h_index_recent": 9,
       "i10_index": 9,
       "i10_index_recent": 9,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Fei Yu",
       "scholar_url": "https://scholar.google.com/citations?user=EsCgPkQAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "F0BAd_IAAAAJ": {
-      "citations": 2331,
-      "citations_recent": 2328,
+      "citations": 2341,
+      "citations_recent": 2338,
       "h_index": 20,
       "h_index_recent": 20,
-      "i10_index": 26,
-      "i10_index_recent": 26,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
+      "i10_index": 27,
+      "i10_index_recent": 27,
       "name": "Ke Ji",
       "scholar_url": "https://scholar.google.com/citations?user=F0BAd_IAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "I0raPTYAAAAJ": {
-      "citations": 3345,
-      "citations_recent": 3341,
+      "citations": 3358,
+      "citations_recent": 3354,
       "h_index": 20,
       "h_index_recent": 20,
-      "i10_index": 24,
-      "i10_index_recent": 24,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
+      "i10_index": 25,
+      "i10_index_recent": 25,
       "name": "Junying Chen",
       "scholar_url": "https://scholar.google.com/citations?user=I0raPTYAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "Jk4vJU8AAAAJ": {
-      "citations": 14471,
-      "citations_recent": 13786,
+      "citations": 14532,
+      "citations_recent": 13847,
       "h_index": 60,
       "h_index_recent": 58,
-      "i10_index": 124,
-      "i10_index_recent": 122,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
+      "i10_index": 125,
+      "i10_index_recent": 123,
       "name": "Benyou Wang",
       "scholar_url": "https://scholar.google.com/citations?user=Jk4vJU8AAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "SSaBaioAAAAJ": {
-      "citations": 1056,
-      "citations_recent": 1054,
+      "citations": 1062,
+      "citations_recent": 1060,
       "h_index": 15,
       "h_index_recent": 15,
-      "i10_index": 17,
-      "i10_index_recent": 17,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
+      "i10_index": 18,
+      "i10_index_recent": 18,
       "name": "Rongsheng Wang",
       "scholar_url": "https://scholar.google.com/citations?user=SSaBaioAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "T0yyq-EAAAAJ": {
-      "citations": 2744,
-      "citations_recent": 2744,
+      "citations": 2755,
+      "citations_recent": 2755,
       "h_index": 18,
       "h_index_recent": 18,
-      "i10_index": 19,
-      "i10_index_recent": 19,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
+      "i10_index": 20,
+      "i10_index_recent": 20,
       "name": "Shunian Chen",
       "scholar_url": "https://scholar.google.com/citations?user=T0yyq-EAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "WJeSzQMAAAAJ": {
-      "citations": 2255,
-      "citations_recent": 2251,
+      "citations": 2266,
+      "citations_recent": 2262,
       "h_index": 13,
       "h_index_recent": 13,
       "i10_index": 14,
       "i10_index_recent": 14,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Xidong WANG",
       "scholar_url": "https://scholar.google.com/citations?user=WJeSzQMAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "YSuTMAIAAAAJ": {
-      "citations": 4327,
-      "citations_recent": 4320,
+      "citations": 4344,
+      "citations_recent": 4337,
       "h_index": 12,
       "h_index_recent": 12,
       "i10_index": 13,
       "i10_index_recent": 13,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Li Bohao",
       "scholar_url": "https://scholar.google.com/citations?user=YSuTMAIAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "aJEGhzkAAAAJ": {
-      "citations": 1611,
-      "citations_recent": 1610,
+      "citations": 1630,
+      "citations_recent": 1629,
       "h_index": 12,
       "h_index_recent": 12,
       "i10_index": 13,
       "i10_index_recent": 13,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Tongxu Luo",
       "scholar_url": "https://scholar.google.com/citations?user=aJEGhzkAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "kglBjScAAAAJ": {
       "citations": 213,
@@ -177,24 +164,22 @@
       "h_index_recent": 5,
       "i10_index": 5,
       "i10_index_recent": 5,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Juhao Liang",
       "scholar_url": "https://scholar.google.com/citations?user=kglBjScAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     },
     "y55sF8cAAAAJ": {
-      "citations": 7034,
-      "citations_recent": 7003,
+      "citations": 7068,
+      "citations_recent": 7037,
       "h_index": 28,
       "h_index_recent": 28,
       "i10_index": 33,
       "i10_index_recent": 33,
-      "last_error": "Google Scholar: HTTP Error 403: Forbidden",
       "name": "Zhihong Chen",
       "scholar_url": "https://scholar.google.com/citations?user=y55sF8cAAAAJ&hl=en",
       "source": "google_scholar",
-      "updated_at": "2026-11-28T20:08:47Z"
+      "updated_at": "2026-11-30T08:28:33Z"
     }
   },
   "source": "google_scholar"
