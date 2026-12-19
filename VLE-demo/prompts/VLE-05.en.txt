@@ -1,0 +1,5 @@
+In this 10-second mono recording, bird A gives four example calls during 0–1 s and bird B gives four during 1–2 s. In each of the following eight one-second windows, both birds call once. Some calls overlap. Each pair retains its original relative timing.
+
+For each pair estimate the signed difference in milliseconds, Δ = onset of B minus onset of A. Positive means A starts first, negative means B starts first, and zero is allowed for near-simultaneous calls. Compare onsets, ignoring when the first call ends.
+
+Return only a JSON array of eight integers for 2–3 s, 3–4 s and so on through 9–10 s. Each estimate within 16 ms of its reference earns one point, for a total of eight.

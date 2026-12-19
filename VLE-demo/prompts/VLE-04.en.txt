@@ -1,0 +1,3 @@
+These four views show the same moored boat in separate head-sea experiments with different regular incident waves. Each clip plays at its original speed for 14.00 seconds at 50 fps. Estimate the dominant incident wave frequency in Hz from the motion of the boat in each view.
+
+Return only a JSON array of four numbers to three decimal places, ordered A (top left), B (top right), C (bottom left), D (bottom right). Each estimate must be within 0.020 Hz of the measured value. All four must be correct to pass.
