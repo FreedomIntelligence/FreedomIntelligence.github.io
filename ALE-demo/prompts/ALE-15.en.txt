@@ -1,0 +1,5 @@
+Coins with denominations of 1, 10 and 50 were dropped into a container. Only about 4 ms of ringing survives from each impact recording. The full bounce and roll have been removed. Identify the denomination of each test coin.
+
+The 10.5-second recording has 21 consecutive half-second slots. Slots 1, 2 and 3 are labeled references for 1, 10 and 50 respectively. Slots 4 through 21 are 18 separate test recordings. In each slot, 176 original samples start at a local offset of 0.20 s. The rest is silent. Each excerpt was windowed and RMS-normalized. Preserve the 44,100 Hz sample rate and avoid lossy compression.
+
+Return only a flat JSON array of 18 integers in chronological order. Each value must be 1, 10 or 50. Exclude the three references.

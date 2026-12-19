@@ -1,0 +1,5 @@
+One camera recorded eight real die throws. The silent video and separate audio each contain eight one-second slots, numbered 1 to 8 in playback order. The audio slots have been shuffled. Match each visual segment to its original recording using the relationship between impacts, bounces, rotations and shadows.
+
+Each slot contains 2/3 s of real footage or audio followed by 1/3 s of black or silence. The video is 24 fps with 16 recorded frames per slot. Audio is mono, 48 kHz. There may be a common audio-video offset in the source files. Impact peaks tend to occur about two video frames after the observed motion changes.
+
+In visual order 1 to 8, return only a flat JSON array of eight integers giving the matching audio slot numbers. Use each integer from 1 to 8 exactly once.

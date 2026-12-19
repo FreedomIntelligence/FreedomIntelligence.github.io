@@ -1,4 +1,4 @@
-"""Download ALE Demo model inputs. Usage: python3 download.py [audio|mono|array|av|all]"""
+"""Download ALE Demo model inputs. Usage: python3 download.py [audio|mono|array|av|all|new|dice]"""
 import base64, hashlib, json, sys, urllib.request
 from pathlib import Path
 
@@ -7,8 +7,8 @@ def fetch(name):
         return r.read()
 
 def main(target):
-    if target not in ('audio','mono','array','av','all'):
-        raise SystemExit('Choose audio, mono, array, av or all')
+    if target not in ('audio','mono','array','av','all','new','dice'):
+        raise SystemExit('Choose audio, mono, array, av, new, dice or all')
     index=json.loads(fetch('bundle-'+target+'.json'))
     data=bytearray(base64.b64decode(index['prefix']))
     cache={}

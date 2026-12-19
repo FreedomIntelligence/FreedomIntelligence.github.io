@@ -1,0 +1,9 @@
+An underwater propeller ran at a constant set point of 400 rpm. A hydrophone recorded three operating conditions. The first three seconds are labeled references, one per second.
+
+1   Normal operation
+2   Entangled in fishing net
+3   Entangled in plastic
+
+Starting at 3.000 s, identify the operating condition for each subsequent one-second slot. Each slot comes from a distinct original clip. The middle 0.75 s contains the recording, with silence on either side. All segments were identically bandpass filtered at 85–184 Hz and level matched. Their strongest spectral peaks are all near 140 Hz. The faint spectral lines and noise around that peak may be informative. The reference and test clips are non-overlapping excerpts from the same experimental sessions.
+
+Return only a flat JSON array of 15 integers in chronological order. Use 1, 2 or 3 for each item and omit the first three references.

@@ -7,7 +7,12 @@ const play=byId('play'),rate=byId('rate'),repeat=byId('repeat'),canvas=byId('wav
 let active=tasks[0],mode='all',lang='zh-CN',requestId=0,blobURL='',raf=0,cache='',bytes,env=[],peak=1,timer;
 const fmt=x=>String(Math.floor(x)).padStart(2,'0');
 const clock=x=>fmt(x/60)+':'+fmt(x%60)+'.'+fmt(Math.floor(x*100+.0001)%100);
-const shown=()=>tasks.filter(t=>mode==='all'||t.mode===mode);
+const variants=JSON.parse(byId('conditions').textContent);
+const controls=[...document.querySelectorAll('#compare button')];
+let view='av';
+const fits=t=>mode==='all'||t.mode===mode||(mode==='new'&&+t.id.slice(-2)>=14&&t.mode!=='av')||(mode==='dice'&&+t.id.slice(-2)>=23);
+const shown=()=>tasks.filter(fits);
+controls.forEach(btn=>btn.onclick=()=>render(active,btn.dataset.view));
 function jump(t){
  if(location.hash!=='#'+t.id)location.hash=t.id;
  else render(t);
@@ -27,7 +32,7 @@ function paint(){
  for(let i=1;i<8;i++)g.fillRect(i*w/8,0,r*.7,h);
  g.fillStyle='#55546c';g.fillRect(0,mid,w,r);
  const bars=Math.max(1,Math.floor(w/(2.8*r))),dx=w/bars;
- for(let i=0;i<bars;i++){
+ if(!sound.muted)for(let i=0;i<bars;i++){
   const lo=Math.floor(i*env.length/bars),hi=Math.ceil((i+1)*env.length/bars);
   let m=0;for(let j=lo;j<hi;j++)if(env[j]>m)m=env[j];
   const v=Math.max(.75*r, Math.pow(m/peak,.66)*mid*.96);
@@ -124,9 +129,10 @@ async function load(keep=false){
 track.onchange=()=>load();
 channel.onchange=()=>load(true);
 function wording(){
- byId('prompt').textContent=lang==='zh-CN'?active.prompt:active.prompt_en;
+ const card=variants.find(q=>q.id===active.id&&q.condition===view)||active;
+ byId('prompt').textContent=lang==='zh-CN'?card.prompt:card.prompt_en;
  byId('prompt').lang=lang;byId('lang').textContent=lang==='zh-CN'?'English':'中文';
- byId('txt').href='prompts/'+active.id+(lang==='zh-CN'?'.txt':'.en.txt');
+ byId('txt').href='prompts/'+active.id+(view==='av'?'':'.'+view)+(lang==='zh-CN'?'.txt':'.en.txt');
  byId('copy').lastElementChild.textContent='复制题面';
 }
 byId('lang').onclick=()=>{lang=lang==='zh-CN'?'en':'zh-CN';wording()};
@@ -136,12 +142,20 @@ byId('copy').onclick=async()=>{
  catch{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);cap.textContent=document.execCommand('copy')?'已复制':'请手动复制'}
  clearTimeout(timer);timer=setTimeout(()=>cap.textContent='复制题面',1600);
 };
-function render(t){
- if(mode!=='all'&&mode!==t.mode)mode='all';
+function render(t,condition='av'){
+ view=condition;
+ const extra=variants.find(v=>v.id===t.id&&v.condition===condition);
+ byId('compare').hidden=!extra;
+ controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ sound.muted=view==='video';
+ byId('active').classList.toggle('muted',sound.muted);
+
+ if(!fits(t))mode='all';
  const list=shown(),i=list.indexOf(t);
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- links.forEach((a,j)=>{a.hidden=mode!=='all'&&mode!==a.dataset.mode;a.setAttribute('aria-current',String(tasks[j]===t))});
+ links.forEach((a,j)=>{a.hidden=!fits(tasks[j]);a.setAttribute('aria-current',String(tasks[j]===t))});
  const selected=links[tasks.indexOf(t)],menu=selected.parentElement;
+ if(menu.scrollHeight>menu.clientHeight+2&&(selected.offsetTop<menu.scrollTop||selected.offsetTop+selected.offsetHeight>menu.scrollTop+menu.clientHeight))menu.scrollTop=selected.offsetTop-90;
  if(menu.scrollWidth>menu.clientWidth)menu.scrollLeft=selected.offsetLeft-menu.offsetLeft-32;
  byId('back').disabled=byId('forward').disabled=list.length===1;
  byId('back').onclick=()=>jump(list[(i+list.length-1)%list.length]);
@@ -150,7 +164,7 @@ function render(t){
  byId('title').textContent=t.title;
  byId('taskId').textContent=t.id+'　/　'+t.label;
  byId('source').href='sources/#'+t.id;
- byId('format').textContent=t.format;
+ byId('format').textContent=sound.muted?'仅画面 · 静音':t.format;
  byId('duration').textContent=t.stamp;
  byId('duration').hidden=t.ch>1||t.wav.length>1;
  byId('endtime').textContent='/ '+clock(t.duration);
@@ -159,7 +173,7 @@ function render(t){
  byId('channelbox').hidden=t.ch===1;byId('trackbox').hidden=t.wav.length===1;
  channel.replaceChildren(...Array.from({length:t.ch},(_,i)=>new Option('CH '+fmt(i+1),i)));
  track.replaceChildren(...t.wav.map((f,i)=>new Option(fmt(i+1)+' / '+t.wav.length,i)));
- piano.hidden=t.mode!=='av';
+ piano.hidden=t.mode!=='av'||view==='audio';
  if(!piano.hidden){piano.src=t.media.find(f=>f.endsWith('mp4'));piano.load()}else piano.removeAttribute('src');
  const files=byId('files');files.replaceChildren();
  let target=files;
@@ -168,11 +182,12 @@ function render(t){
   target=document.createElement('div');target.className='links';d.append(target);
  }
  t.media.forEach((f,j)=>{
+  if(extra&&!extra.media.includes(f))return;
   const a=document.createElement('a');a.download='';a.href=f;
   a.append(byId('txt').firstElementChild.cloneNode(true),document.createTextNode(f.split('/').pop()+' · '+t.sizes[j]));target.append(a);
  });
  const note=byId('notice');
- note.textContent=t.ch>1?'当前只试听一个麦克风通道。正式评测请上传完整的 '+t.ch+' 通道 WAV。':t.mode==='av'?'附加题需同时提交录音和静音俯拍视频，不计入听觉主分。':t.wav.length>1?'上方可切换录音。请按编号顺序一次提交全部 11 个文件。':'';
+ note.textContent=extra?'点数预测仅作探索，不计入主分。请在不同会话中分别提交对应的题面和文件。'+(t.id==='ALE-23'?'原片带配乐，开盅画面已移除。':'本题与 ALE-25 有同源片段。'):t.id==='ALE-25'?'请同时下载视频和录音。两条轨道故意错配，原始素材与 ALE-24 部分重叠。':t.ch>1?'当前只试听一个麦克风通道。正式评测请上传完整的 '+t.ch+' 通道 WAV。':t.mode==='av'?'附加题需同时提交录音和静音俯拍视频，不计入听觉主分。':t.wav.length>1?'上方可切换录音。请按编号顺序一次提交全部 11 个文件。':'';
  note.hidden=!note.textContent;
  wording();load();
 }
@@ -189,7 +204,7 @@ fromLocation();
 const statusBar=document.querySelector('#downloadStatus');
 let assembling=false;
 async function bundle(which) {
-  if(assembling || !['audio','all','mono','array','av'].includes(which))return;
+  if(assembling || !['audio','all','mono','array','av','new','dice'].includes(which))return;
   assembling=true;
   const links=[...document.querySelectorAll('a[data-bundle="'+which+'"]')];
   const old=links.map(a=>a.innerHTML);
@@ -241,7 +256,7 @@ document.querySelectorAll('a[data-bundle]').forEach(a=>a.onclick=e=>{
 });
 const wanted=new URLSearchParams(location.search).get('download');
 if(wanted){
-  if(['mono','array','av'].includes(wanted)){mode=wanted;render(shown()[0]);}
+  if(['mono','array','av','new','dice'].includes(wanted)){mode=wanted;render(shown()[0]);}
   history.replaceState(null,'',location.pathname+location.hash);
   bundle(wanted);
 }

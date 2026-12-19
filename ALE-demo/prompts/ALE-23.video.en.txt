@@ -1,0 +1,1 @@
+Use only the silent video. The first second shows the die before a cut to the shake. A blue cup contains one six-sided die. Predict the most likely upper face at rest. The evidence may be ambiguous. Return only a JSON array containing one integer from 1 to 6.

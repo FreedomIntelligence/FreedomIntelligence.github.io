@@ -1,0 +1,5 @@
+Exploratory audiovisual prediction. Eight real tabletop throws each involve one standard six-sided die. Using the observed rotations, bounces, shadows and impact sounds, predict the face that will be on top when each die eventually comes to rest. The die is still moving at the end of each visible clip.
+
+Both files last eight seconds, one throw per second in the same order. Each slot starts with 12 real frames at 24 fps, followed by black after 0.5 s. The 48 kHz mono audio starts at the same source time and continues until 2/3 s into each slot, followed by silence. Due to recording and encoding, impacts may be heard about two frames after motion changes. The audio also stops short of the full outcome.
+
+Return only one flat JSON array of eight integers in trial order. Each value must be from 1 to 6. Repetitions are allowed. There is prediction uncertainty. Give the single most likely face per trial.

@@ -1,0 +1,13 @@
+标准答案
+[8, 3, 5, 9, 4, 7, 1, 10, 2, 6]
+十项均正确计通过。
+
+来源与裁剪
+https://github.com/ghua-ac/ENF-WHU-Dataset
+https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/003.wav
+https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/003_ref.wav
+环境录音从 0 秒起算，依次从 [334, 194, 306, 376, 250, 390, 348, 236, 292, 278] 秒起各取 14 秒。单声道 8 kHz PCM16 样本逐个保留，直接拼接。独立电网记录按候选编号从 [344, 288, 190, 246, 302, 274, 386, 330, 372, 232] 秒起各取 14 秒。数据集将两条录音标为同一时段，留出未出题窗口校准匹配偏移，选用整数秒近似。真值由原片截取记录确定，不能将此近似用于绝对精密授时。
+
+复核
+原始录音中每秒计算一次 300 Hz 复系数。取第 j+2 个窗与第 j 个窗的共轭乘积相位，除以 4π，再除以 6 折算成基频偏移，乘 1000 转成毫赫兹。每段减去本段均值。以均方根误差作为配对代价求最小总成本的一一匹配。逐段最近邻为 9/10，全局配对 10/10。片段和谐波已在此样本上筛选，未测试受训听者。
+在本目录运行 python reproduce.py 可从原始文件重建，python reproduce.py --verify input.wav 仅使用题面数据复核。

@@ -38,13 +38,13 @@ def grade(predictions, rubrics):
 
 if __name__ == '__main__':
     import argparse
-    parser = argparse.ArgumentParser(description='Audio’s Last Exam • 默认评测 12 道纯听觉题')
+    parser = argparse.ArgumentParser(description='Audio’s Last Exam • 默认评测 21 道纯听觉题')
     parser.add_argument('predictions')
     flags=parser.add_mutually_exclusive_group()
-    for name in ('audio','mono','array','av','all'):
+    for name in ('audio','mono','array','av','all','new','dice'):
         flags.add_argument('--'+name, action='store_const', const=name, dest='scope')
     args=parser.parse_args()
-    scopes={'audio': ['ALE-01', 'ALE-02', 'ALE-03', 'ALE-04', 'ALE-05', 'ALE-06', 'ALE-07', 'ALE-08', 'ALE-09', 'ALE-10', 'ALE-11', 'ALE-12'], 'all': ['ALE-01', 'ALE-02', 'ALE-03', 'ALE-04', 'ALE-05', 'ALE-06', 'ALE-07', 'ALE-08', 'ALE-09', 'ALE-10', 'ALE-11', 'ALE-12', 'ALE-13'], 'mono': ['ALE-01', 'ALE-02', 'ALE-03', 'ALE-04', 'ALE-05', 'ALE-06', 'ALE-07', 'ALE-08'], 'array': ['ALE-09', 'ALE-10', 'ALE-11', 'ALE-12'], 'av': ['ALE-13']}
+    scopes={'audio': ['ALE-01', 'ALE-02', 'ALE-03', 'ALE-04', 'ALE-05', 'ALE-06', 'ALE-07', 'ALE-08', 'ALE-09', 'ALE-10', 'ALE-11', 'ALE-12', 'ALE-14', 'ALE-15', 'ALE-16', 'ALE-17', 'ALE-18', 'ALE-19', 'ALE-20', 'ALE-21', 'ALE-22'], 'all': ['ALE-01', 'ALE-02', 'ALE-03', 'ALE-04', 'ALE-05', 'ALE-06', 'ALE-07', 'ALE-08', 'ALE-09', 'ALE-10', 'ALE-11', 'ALE-12', 'ALE-13', 'ALE-14', 'ALE-15', 'ALE-16', 'ALE-17', 'ALE-18', 'ALE-19', 'ALE-20', 'ALE-21', 'ALE-22', 'ALE-23', 'ALE-24', 'ALE-25'], 'new': ['ALE-14', 'ALE-15', 'ALE-16', 'ALE-17', 'ALE-18', 'ALE-19', 'ALE-20', 'ALE-21', 'ALE-22'], 'dice': ['ALE-23', 'ALE-24', 'ALE-25'], 'mono': ['ALE-01', 'ALE-02', 'ALE-03', 'ALE-04', 'ALE-05', 'ALE-06', 'ALE-07', 'ALE-08', 'ALE-14', 'ALE-15', 'ALE-16', 'ALE-17', 'ALE-18', 'ALE-19', 'ALE-21', 'ALE-22'], 'array': ['ALE-09', 'ALE-10', 'ALE-11', 'ALE-12', 'ALE-20'], 'av': ['ALE-13', 'ALE-23', 'ALE-24', 'ALE-25']}
     selected=scopes[args.scope or 'audio']
     keys=json.loads(Path(__file__).with_name('answers.json').read_text(encoding='utf-8'))
     predictions=json.loads(Path(args.predictions).read_text(encoding='utf-8-sig'))

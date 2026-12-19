@@ -1,0 +1,11 @@
+These phone recordings contain four engine conditions. Only 128 ms of each sound remains. RMS levels have been equalized. Identify the condition or noisy component in each of the last twelve excerpts.
+
+The first four excerpts are labeled references in this order.
+1  Healthy engine
+2  Belt system noise
+3  Valve tappet noise
+4  Engine misfire
+
+There are 16 half-second slots. Each excerpt starts 0.1 s into its slot. The clips come from distinct files. Vehicle, engine speed and recording conditions may differ. Predict the dataset condition labels without inferring a specific underlying cause.
+
+For slots 5 through 16 in playback order, return only a flat JSON array of 12 integers in the range 1 to 4. Repetitions are allowed.

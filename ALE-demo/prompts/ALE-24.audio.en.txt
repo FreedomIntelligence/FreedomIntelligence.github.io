@@ -1,0 +1,1 @@
+Use only the audio. The first two thirds of every second contain original sound. The rest is silent. There are eight tabletop rolls, one per second, each with one six-sided die. Predict each most likely upper face at rest. Return only a JSON array of eight integers from 1 to 6 in order. Repetitions are allowed.

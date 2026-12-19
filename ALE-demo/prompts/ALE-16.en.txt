@@ -1,0 +1,5 @@
+Can a brief click reveal a two-centimeter change in microphone height? A stationary loudspeaker in a room was 1.42 m above the floor. Room impulse responses were measured at 26 microphone heights on one vertical line, in 2 cm steps. The horizontal distance from microphone to loudspeaker was about 2.69 m. The ceiling was 2.66 m above the floor.
+
+The 13-second mono recording is sampled at 48,000 Hz. It contains 26 shuffled half-second slots. Each slot retains only 8 ms of a measured response. The direct-sound peaks are aligned at 50 ms into each slot and normalized to the same peak amplitude. Infer each microphone height above the floor from the relationship between the direct sound and early reflections.
+
+Return only a one-dimensional JSON array of 26 integers, giving heights in centimeters in playback order. Use each value in 111, 113, 115, …, 159, 161 exactly once. Do not return ranks or times.
