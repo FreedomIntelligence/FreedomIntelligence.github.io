@@ -1,0 +1,5 @@
+Three cameras simultaneously recorded the displacement of one fluid by another. In each of six rounds, find the clip from another viewpoint captured in the same time window as camera A.
+
+From 0 to 3 s, the center row shows synchronized views A, B and C from left to right. Each subsequent second is one round. In its 3×3 grid the top-left tile is a target from A. Skip that tile and number the remaining eight tiles 1 through 8 in row-major order, left to right and top to bottom. Candidates come from B in rounds 1, 3 and 5 and from C in rounds 2, 4 and 6. Exactly one per round matches the target time window.
+
+The movie plays at 12 fps. All tiles take every eighth frame from 120 fps sources. Reference and test windows use different sampling phases, so no exact source frame is repeated between them. Round 1 covers 3–4 s and round 6 covers 8–9 s. Return only a JSON array of six integers in 1–8, one synchronized candidate index per round.

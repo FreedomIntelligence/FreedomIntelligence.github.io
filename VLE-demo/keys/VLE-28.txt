@@ -1,0 +1,21 @@
+[2,1,3,3,1,2]
+
+逐段精确匹配。真值来自官网场景 1、2、3 的实验设置和作者所列容器、填充类别及装量，文件标识也编码了实验条件。50% 指本次倒米实验的目标容量，不代表截取时刻的瞬时容量。
+
+各段依次对应的场景和原始起点（毫秒）
+2　1470
+1　1020
+3　320
+3　900
+1　320
+2　2070
+各取 560 毫秒。在实验 3 中，演员携带茶盒走入视野，颗粒声来自移动过程。实验 1 在截取时物体本身的声音很轻，可听到环境声。三种条件同时改变了容器、动作和内容物，不能用本题独立证明同款容器的装量辨识能力。此处使用官网的三条可取示范，原训练包未能直接获取。本题为跨情境对照，另设同款玻璃杯的纯视觉装量测试。
+
+https://corsmal.github.io/resources/red_cup/s0_fi0_fu0_b0_l0_audio.wav
+https://corsmal.github.io/resources/wine_glass/s1_fi2_fu1_b1_l1_audio.wav
+https://corsmal.github.io/resources/tea_box/s2_fi1_fu2_b0_l1_audio.wav
+运行 python reproduce.py 可重建片段并输出各段高频能量占比，供检查。
+A. Xompero, R. Sanchez-Matilla, R. Mazzon, A. Cavallaro et al., CORSMAL Containers Manipulation. Queen Mary University of London.
+https://corsmal.github.io/containers_manip.html
+CC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/
+从官网三条八声道示范提取第一路，分段截取、调节电平、淡化边缘、打乱并加静音。仅限非商业使用。

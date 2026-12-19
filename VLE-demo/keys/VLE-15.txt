@@ -1,0 +1,16 @@
+[90,0,50,50,90,0,0,90,50,50,0,90,90,50,0]
+
+按 15 个画面逐项精确比较。真值由原实验设置及 c_ccm_annotations.json 的 containerID、filling_type、filling_level 核对。类别 0、1、2 分别对应空杯、50%、90%。装水的样本均为 filling_type 3。原数据团队另对候选画面做过人工筛选和校验。比例为实验档位，未对每一画面的瞬时水量进行额外称重。
+
+从左到右的 image ID 如下
+第 1 行，5 号杯　9158、9601、9958
+第 2 行，6 号杯　9641、9035、9172
+第 3 行，4 号杯　9135、9085、9572
+第 4 行，8 号杯　9795、9946、10104
+第 5 行，3 号杯　9670、10012、9540
+
+源文件 c_ccm_rgb_009000_010216.zip。运行 python reproduce.py 从原始 ZIP 读取所需记录并校验 CRC，按作者给出的边界框裁剪，创建静态面板。每张照片只有一个可用时刻，不应将重复帧计为多次独立观测。
+Ricardo Sanchez-Matilla, Alessio Xompero, Apostolos Modas, Pascal Frossard et al., Crop - CORSMAL Containers Manipulation (C-CCM), 2021.
+https://doi.org/10.5281/zenodo.4642577
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+截取 15 幅实拍画面的容器区域，等比缩放，按杯型分组后拼成静态面板，并编码为静音短视频。

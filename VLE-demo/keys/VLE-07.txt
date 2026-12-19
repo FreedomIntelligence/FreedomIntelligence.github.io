@@ -1,0 +1,21 @@
+标准答案
+[2,1,1,1,1]
+
+按顺序逐项比较，五项全对通过。第五项按题目指定的官方方位区比较，左外野偏离中外野的程度更大，不按打出的总距离推断。
+
+独立真值
+同一名打者 Aaron Judge 在堪萨斯城的两次本垒打。按球场观察方向分类，左窗为第 24 支，右窗为第 25 支。两次击球的 Statcast 标注如下。
+左窗　来球 94.3 mph，离棒 117.9 mph，仰角 31°，距本垒 50.0000 英尺处高 6.1798 英尺，左外野区 7。
+右窗　来球 99.0 mph，离棒 108.8 mph，仰角 24°，距本垒 50.0037 英尺处高 5.4530 英尺，中外野区 8。
+核对官方比赛逐球数据的 pitchData.startSpeed、hitData.launchSpeed、hitData.launchAngle、pitchData.coordinates.z0、hitData.location。取打者编号 592450、事件类型 home_run 的最后一次投球。两次 pitchData.plateTime 分别为 0.39926 与 0.38070 秒，相差约 1.11 帧。
+
+原始来源
+https://www.mlb.com/video/aaron-judge-homers-24-on-a-fly-ball-to-left-field-trent-grisham-scores
+https://www.mlb.com/video/aaron-judge-homers-25-on-a-fly-ball-to-center-field-s2zyxh
+https://statsapi.mlb.com/api/v1.1/game/777572/feed/live
+https://statsapi.mlb.com/api/v1.1/game/777551/feed/live
+
+裁剪与核验
+分别取 1280×720、60000/1001 fps 版本的 [273,308)、[253,288) 帧，帧号从零起算。原片时间为 [4.554550,5.138467) 和 [4.220883,4.804800) 秒。两窗各取 x=224、y=0 开始的 672×456 区域，遮挡左上角比分，灰度化后逐像素减去 35 帧中位数，取绝对值、去除低于 9 级的差异并增强 1.4 倍。保留每帧的原始空间关系和采样时基。
+成片中，左窗的出球拖影向画面右上方穿过，第 32、33 帧的拖影中心约为窗内 (561,92)、(609,30)。右窗出球拖影向左上方穿过，第 31、32、33 帧中心约为 (363,177)、(349,144)、(326,90)。核查过来球与离棒的早期轨迹，未作单目绝对三维运动的唯一性验证。候选辨别仍有透视和运动模糊带来的不确定性，不能据此宣称达到超人能力。
+在独立目录运行 python reproduce.py 复现片段和查询标注。需要 Python、NumPy、curl 和 ffmpeg。原广播及 Statcast 资料归 MLB 等原权利人，仅作极短局部运动分析示例，未见通用开放许可。

@@ -1,0 +1,28 @@
+标准答案
+[4,2,7,1,6,3]
+
+按每轮 1 分计，六轮全部正确才通过。候选按行优先编号，跳过左上角目标。
+
+真值和裁剪
+NORCE Test 10 记录黄原胶溶液置换卡波姆溶液的过程，原作者标明三个机位同步。源文件均从零时刻起始，120 fps。A、B、C 对应 Cam0、Cam1、Cam2。以原片从零起算的帧号为时间基准，采用各机位共有的开头部分。原视频裁剪区域按左上角 x、y、宽、高依次为 (32,50,768,558)、(16,52,768,558)、(196,174,1036,752)，各自缩放到 248×180。成片的相邻格间隔 6 像素。
+
+参考段为原片帧 0、8、16，依此到 280。每个测试窗口取 12 帧，帧号为 8×(k+j)+r，j 从 0 到 11。下面列出每轮的采样余数 r，目标 k 和按顺序排列的八个候选 k。各轮的 r 都不同，且都与参考段错开。
+轮次　机位　r　目标 k　候选 k
+1　B　1　9　  8  7 16  9  4 13  5 11
+2　C　2　13　 8 13 12  7 17 14  4  6
+3　B　3　6　 10  8  7  5 12  4  6 16
+4　C　5　8　  8  9 15  6  4 12 11 17
+5　B　6　15　16  9 10  6 13 15 11 14
+6　C　7　11　 5 17 11  4 13  6 10  9
+
+仅用成片复核
+将每个机位的 12 帧窗口与其自身的 36 帧参考段做滑动匹配，取灰度平均绝对误差最小的参考起点。A 的六段最近参考起点分别为 9、13、6、9、16、12，各轮都只有一个候选具有与 A 相同的最近起点。六轮全部匹配正确。该核验只验证发布录像的时间对齐，未独立测量相机硬件同步误差。不能据此反演绝对距离或三维速度。
+
+在空目录中运行 python reproduce.py 可下载三个原片并重建、核验。依赖 Python、NumPy、curl 和 FFmpeg。原始文件与署名如下。
+https://zenodo.org/records/19432056/files/Test10_Cam0_HighSpeed.mp4?download=1
+https://zenodo.org/records/19432056/files/Test10_Cam1_HighSpeed.mp4?download=1
+https://zenodo.org/records/19432056/files/Test10_Cam2_HighSpeed.mp4?download=1
+Avar Lalo, Kasper Maeland, Miguel Jose Martins Ferreira. Supplementary videos for Test 10 (Block C), NORCE, v1, Zenodo (2026).
+https://doi.org/10.5281/zenodo.19432056
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+对三个同步机位作裁剪、灰度化、缩放、等间隔抽帧与重排，拼接后以 12 fps 静音转码。改编片沿用 CC BY 4.0。

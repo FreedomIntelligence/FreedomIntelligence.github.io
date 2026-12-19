@@ -1,0 +1,26 @@
+标准答案
+[79,43,94,69,35,88,59,50]
+按上排和下排各自从左向右的顺序逐格匹配，全部正确通过。
+
+来源与处理
+视频包 https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/Peugeot307.zip
+说明 https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/%20Description%20%28video%2Bannotations%29.pdf
+所有画面来自 Peugeot307/Peugeot307_车速.MP4。对应 TXT 第一列为实验速度，第二列为拍摄者人工近似定位的通过时刻 t。仅第一列用于判分。按照 FFmpeg 的时间基准，从 t−1.50 秒开始解码，从零起算的第 k 帧开始取连续 22 帧，每秒 30000/1001 帧。
+位置　速度　t（秒）　k
+上1　79　4.93　16
+上2　43　4.95　15
+上3　94　4.75　19
+上4　69　4.85　14
+下1　35　5.55　0
+下2　88　4.94　17
+下3　59　4.97　11
+下4　50　5.18　3
+
+将 1920×1080 原始画面等比缩至 480×270，保留灰度。与同源 t+1.30 秒的空路面帧计算逐像素差值绝对值，逐帧作标准差 1.7 像素的高斯平滑，取横坐标 [82,338)、纵坐标 [92,224) 的区域，亮度乘二并截断至 255。单格 256×132，拼接成 1024×264 的 H.264 无声视频。
+
+从交付视频复测
+用灰度大于 36 的像素、每列至少五个有效点，在每格第 12–61 行估计车身投影的有效宽度。匀速接近时，针孔近似下宽度的倒数随时间近似线性减小。用全部 22 帧拟合负斜率，按候选集合的均值统一比例，所得车速约为 78.160、44.350、94.275、68.962、34.162、88.755、58.730、49.606 km/h，按名次匹配八格全对。阈值与片段在选题中调试过，不等同于盲测表现。
+执行 python reproduce.py 约需下载 300 MB 的分块。已有 input.mp4 可运行 python reproduce.py --verify 离线复核。依赖 Python 3.10+、NumPy、SciPy、curl 和带 libx264 的 ffmpeg。
+Slobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.
+https://slobodan.ucg.ac.me/science/vs13/
+利用短时实拍帧计算空路面背景灰度绝对差，平滑去细节、裁剪、增强对比度、拼接八格并静音转码。原站未列通用开放转载许可，原始作品权利归权利人。本题仅展示研究用短时测量图，另行使用请先核实授权。

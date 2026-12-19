@@ -1,0 +1,27 @@
+标准答案
+[3,2,1,3,1,1,2,3]
+八个测试文件逐个核对工况，八项全对通过。1 为正常，2 为重载，3 为模拟故障。不要将模拟故障解释为真实损坏。
+
+原始包 https://zenodo.org/records/7551261/files/IDMT-ISA-ELECTRIC-ENGINE.zip?download=1
+真值与限制
+Fraunhofer IDMT 的三台同型号电机由供电与配重设定形成不同工况。一台机器只对应一种状态。各组都属于 atmo_high 条件。本题只能测量同一批机器的工况辨别，电机身份与标签混杂，不能据此宣称跨机器泛化。原库没有各机器的全部三种状态，故不采用按电机留一验证。
+
+原始文件取自 test_cut/ 目录。以下为附件顺序、子目录和文件名。
+01　engine1_good/atmo_high_0.wav　参考
+02　engine3_heavyload/atmo_high_0.wav　参考
+03　engine2_broken/atmo_high_0.wav　参考
+04　engine2_broken/atmo_high_10.wav
+05　engine3_heavyload/atmo_high_1.wav
+06　engine1_good/atmo_high_11.wav
+07　engine2_broken/atmo_high_1.wav
+08　engine1_good/atmo_high_10.wav
+09　engine1_good/atmo_high_1.wav
+10　engine3_heavyload/atmo_high_11.wav
+11　engine2_broken/atmo_high_11.wav
+
+信号复核
+下载包内选用的 WAV 实测均为 44.1 kHz 单声道、16 位 PCM，132300 个采样点。以 22050 点 Welch 估计功率谱，在 1.5–14 kHz 取平方根后单位化，以余弦相似度选择最近的三个参照之一，八个答案均与记录一致。这是针对现有样题做的可恢复性检查，频带在选题中试调过。
+执行 python reproduce.py 可按区间下载并逐字节复制原始成员。将 11 个文件按上面顺序命名为 input01.wav 至 input11.wav 后可运行 python reproduce.py --verify 离线核验。依赖 Python 3.10+、NumPy、SciPy、curl。
+Sascha Grollmisch, Jakob Abeßer, Judith Liebetrau, Hanna Lukashevich. IDMT-ISA-ELECTRIC-ENGINE, Fraunhofer IDMT.
+https://doi.org/10.5281/zenodo.7551261
+Zenodo 记录列 CC BY-NC-ND 4.0，https://creativecommons.org/licenses/by-nc-nd/4.0/ 。包内说明另列 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/ 。本题仅非商业研究展示，直接选用发布者预切的 3 秒 WAV，匿名重命名并排序，音频文件字节完全未变。请保留归属与许可说明。

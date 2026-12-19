@@ -1,0 +1,13 @@
+[2,1,2,2,1,2]
+
+逐格判定峰值力是否达到 5 N。原始记录为 ObjectFolder-Real 41 号实物，敲击点依次为 2、34、20、5、33、27。每个记录的 striking_force.yaml 给出峰值力 7.77、3.24、8.31、9.89、3.30、6.10 N。独立 Force.wav 的峰值计数依次为 14738、6140、15765、18768、6262、11572。
+
+每格从 cam/video.mp4 取第 14 至第 43 帧，从 0 起算。取左上角为 (100,76) 的 500×306 区域，缩为 400×246 并拼接。仅用成片的复核程序把每格降至 250×152，统计第 13 至 20 帧间相邻帧灰度变化大于 30 的像素数的峰值。各格得到 1437、1040、1495、2177、824、1408，使用当前样例选择的阈值 1180 得到 6/6。
+
+这个运动量指标会受握姿、镜头方位和手部面积影响。该题只说明所选片段保留可用线索。与同实物的敲击声题共享部分实验，分别独立测评，禁止在同一会话中传入另一模态的样本或答案。
+
+原始分包 https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz
+独立复现使用 python reproduce.py，按范围下载分包开头 912 MB 即可，原包约 40.8 GB。仅验证成片时运行 python reproduce.py --verify，无需下载原始分包。
+ObjectFolder-Real, Stanford University. Source recording and measurement collection.
+https://objectfolder.stanford.edu/objectfolder-real-download.html
+原始实录取自同一实物不同敲击点。截取、裁剪、静音、重排、拼接并转码。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。

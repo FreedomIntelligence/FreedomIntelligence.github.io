@@ -1,0 +1,3 @@
+This silent overhead clip at 60 fps captures a rapid right-hand piano passage. There are exactly 16 new key presses. Recover their MIDI pitches in onset order, retaining repeated pitches. Exclude keys already held at the start, releases and pedal sustain.
+
+The standard 88-key piano ranges from A0 (21) on the left to C8 (108) on the right, with middle C at 60. Return only a flat JSON array of 16 integers.

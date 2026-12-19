@@ -1,0 +1,21 @@
+[95,70,90,130,90,130,70,95]
+
+按序逐段精确判分。第一、八段是同一杯，第二、七段同杯，第三、五段同杯，第四、六段同杯。
+
+Sound of Water 的 splits/train.csv 中，每条实验记录给出容器编号与 measurements.net_height（厘米）。八段均来自 vgg-mrcr，以下列出 VID_20240211_ 后的录制时间、容器号及净高（毫米）。
+193309　7　95
+192734　6　70
+193410　25　90
+192925　23　130
+193454　25　90
+193002　23　130
+192808　6　70
+193244　7　95
+
+参照来自第 7、5、1、4 个文件，均截取相对原文件起点第 1.5 至 3.0 秒。待测片段均从对应解码录音终点前 5 秒截至终点前 1 秒。原始来源相同的示范和测试片段没有重叠，此设计只检验同场景识别。
+
+复核程序在成片中提取 50 毫秒加窗对数谱，以相关距离枚举八段的 105 种配对，再将四组均值谱与四个参考作最小总代价匹配。参数和片段经过选择，这项检查用于确认成片保留辨识信息，尚无人类受试数据。运行 python reproduce.py 复现，或将成片保存为 input.wav，运行 python reproduce.py --verify 复测。
+https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/splits/train.csv
+Piyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.
+https://huggingface.co/datasets/bpiyush/sound-of-water
+摘取现场注水录音，混为单声道、重采样、去直流、统一均方根、短淡化并重排。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。

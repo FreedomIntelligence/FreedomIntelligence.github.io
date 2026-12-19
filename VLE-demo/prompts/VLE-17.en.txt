@@ -1,0 +1,3 @@
+A stationary camera records five approaches by the same car. The silent video has five rows and two columns, with exactly 12 frames per tile. The left column shows the upper part of the vehicle. The right column shows only moving shadows on the road. Brightness encodes changes from the clear road. Darker shadows appear brighter in the right column. Starting positions and speeds can vary. Scale and frame rate are consistent.
+
+Every shadow comes from exactly one vehicle clip recorded at the same timestamps. The two columns are shuffled independently. For each left tile from top to bottom, give the row number of its matching right tile. Number rows 1 through 5 from the top. Return only a JSON array containing each integer from 1 to 5 once.

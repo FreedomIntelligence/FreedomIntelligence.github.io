@@ -1,4 +1,4 @@
-Vision’s Last Exam  /  Demo 01–05
+Vision’s Last Exam  /  Perception demo
 实录出处、许可与修改说明  ·  Source credits and edits
 仅供来源核查。模型评测时只提供每条 prompt 和对应的 media 文件。
 
@@ -31,4 +31,168 @@ https://doi.org/10.5281/zenodo.7253729
 CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
 取笼内麦克风通道，按组截取原始实录，带通滤波、边界淡化、增益调整、重排并补静音。
 
-各项素材保留各自的使用条件。请保留署名和修改说明。原作者及发布机构未必参与本次选题。
+VLE-06  三机位液流对时
+Avar Lalo, Kasper Maeland, Miguel Jose Martins Ferreira. Supplementary videos for Test 10 (Block C), NORCE, v1, Zenodo (2026).
+https://doi.org/10.5281/zenodo.19432056
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+对三个同步机位作裁剪、灰度化、缩放、等间隔抽帧与重排，拼接后以 12 fps 静音转码。改编片沿用 CC BY 4.0。
+
+VLE-07  棒球来球与离棒
+MLB / Statcast，2025 年 6 月 10 日与 11 日的两次打击。https://www.mlb.com/statcast
+仅取各 35 帧局部作静态背景差分，去声、屏蔽比分、并排显示。仅用于运动测量研究示例，不含原转播连续画面或解说。原素材权利归原权利人，未见通用开放许可。原视频链接和数值核对见评测者材料，另行使用请先确认授权。
+
+VLE-08  红沙流量辨识
+F. M. Rocha, C. G. Johnson, J. M. N. T. Gray. Self-channelisation and levee formation in monodisperse granular flows. Journal of Fluid Mechanics (2019), supplementary movie 3.
+https://doi.org/10.1017/jfm.2019.518
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+同一实拍影片截取等长片段，固定裁至流道中央，重排为四行三列，统一以 20 fps 静音转码。改编片沿用 CC BY 4.0。
+
+VLE-09  液面反演激振频率
+Alessandro Bongarzone, Baptiste Jouron, Francesco Viola, François Gallaire. A revised gap-averaged Floquet analysis of Faraday waves in Hele-Shaw cells. Journal of Fluid Mechanics, supplementary movies 1–5.
+https://doi.org/10.1017/jfm.2023.986
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从五段实验录像截取液面局部，灰度化、重排、并排拼接，统一为 30 fps 并静音转码。改编片沿用 CC BY 4.0。
+
+VLE-10  双目飞行测距
+J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza. Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset. ICRA 2019.
+https://fpv.ifi.uzh.ch/　https://fpv.ifi.uzh.ch/datasets/
+原素材及本题改编视频适用 CC BY-NC-SA 3.0。https://creativecommons.org/licenses/by-nc-sa/3.0/
+取双目同步原始灰度照片，作立体校正、水平拼接、分段重排、统一展示时基及静音转码。
+
+VLE-11  飞行姿态反演
+J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza. Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset. ICRA 2019.
+https://fpv.ifi.uzh.ch/　https://fpv.ifi.uzh.ch/datasets/
+原素材及本题改编视频适用 CC BY-NC-SA 3.0。https://creativecommons.org/licenses/by-nc-sa/3.0/
+取双目同步原始灰度照片，作立体校正、水平拼接、分段重排、统一展示时基及静音转码。
+
+VLE-12  相机采样间隙
+J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza. Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset. ICRA 2019.
+https://fpv.ifi.uzh.ch/　https://fpv.ifi.uzh.ch/datasets/
+原素材及本题改编视频适用 CC BY-NC-SA 3.0。https://creativecommons.org/licenses/by-nc-sa/3.0/
+取左相机原始灰度照片，作去畸变、分段重排、统一展示时基及静音转码。
+
+VLE-13  弓尖与手的配对
+B. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.
+https://labsites.rochester.edu/air/projects/URMP.html
+https://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl
+将五个 27 帧的极短时间窗裁成不相交的局部，静音并重排。原项目页未列出通用再许可，仅作研究分析，其他使用请核实授权。
+
+VLE-14  静音钢琴快奏
+PianoVAM v1.2 · ISMIR 2025
+Yonghyun Kim, Junhyung Park, Joonhyung Bae, Kirak Kim, Taegyun Kwon, Alexander Lerch, Juhan Nam.
+https://huggingface.co/datasets/PianoVAM/PianoVAM_v1
+CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+截取 115 帧，仅保留键盘区域，静音转码。仅限非商业使用。
+
+VLE-15  折射与装量
+Ricardo Sanchez-Matilla, Alessio Xompero, Apostolos Modas, Pascal Frossard et al., Crop - CORSMAL Containers Manipulation (C-CCM), 2021.
+https://doi.org/10.5281/zenodo.4642577
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+截取 15 幅实拍画面的容器区域，等比缩放，按杯型分组后拼成静态面板，并编码为静音短视频。
+
+VLE-16  车身轮廓测速
+Slobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.
+https://slobodan.ucg.ac.me/science/vs13/
+利用短时实拍帧计算空路面背景灰度绝对差，平滑去细节、裁剪、增强对比度、拼接八格并静音转码。原站未列通用开放转载许可，原始作品权利归权利人。本题仅展示研究用短时测量图，另行使用请先核实授权。
+
+VLE-17  车身与影子配对
+Slobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.
+https://slobodan.ucg.ac.me/science/vs13/
+取五次实拍中各 12 帧，测量两个不相邻区域相对空路面的亮度变化，平滑、增强对比度、静音、重排并分栏拼接。原站未列通用开放转载许可，原始作品权利归权利人。本题仅展示研究用短时测量图，另行使用请先核实授权。
+
+VLE-18  十二条沙流重排
+F. M. Rocha, C. G. Johnson, J. M. N. T. Gray. Self-channelisation and levee formation in monodisperse granular flows. Journal of Fluid Mechanics (2019), supplementary movie 2.
+https://doi.org/10.1017/jfm.2019.518
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+截取一段真实微距实验，裁出等间距竖带，移除中间像素并重排，添加分隔线，以 20 fps 静音转码。改编片沿用 CC BY 4.0。
+
+VLE-19  桌面毫米测距
+J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012. TUM RGB-D, Freiburg 1 XYZ.
+https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download
+https://www.eth3d.net/slam_datasets
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+选取原始 RGB 帧，遮去第一帧上部人物区域，左右无损拼接。
+
+VLE-20  双波段金星凌日
+NASA Scientific Visualization Studio, Tom Bridgman, Venus Transit 2012 from Solar Dynamics Observatory, ID 3940. Data courtesy of NASA/SDO and the AIA science team.
+https://svs.gsfc.nasa.gov/3940/
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+从两部 NASA 发布的科学观测短片截取原分辨率局部并重排。沿用原有伪彩色，仅供科学教育演示。NASA 未参与本题制作。
+
+VLE-21  风中的松树
+Joseph Ammatelli, Sidney Bush, Holly Barnard, Jessica Lundquist. Video and accelerometer tree sway data for two ponderosa pine trees in the Manitou Experimental Forest, Colorado. Zenodo.
+https://doi.org/10.5281/zenodo.7988227
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从观测塔的三次实拍取局部，按树分格后重新编排，每三帧取一帧保留原速，静音并转码。
+
+VLE-22  手持相机姿态反演
+J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012. TUM RGB-D, Freiburg 1 XYZ.
+https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download
+https://www.eth3d.net/slam_datasets
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从四个不同时间段各选十个连续 RGB 帧，裁去顶部 152 行与底部 8 行，拼成四格静音视频后转码。
+
+VLE-23  杯底水流拼接
+Piyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.
+https://huggingface.co/datasets/bpiyush/sound-of-water
+摘取注水视频底部 80×56 像素区域，等分、重排、静音、近邻放大并转码。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。
+
+VLE-24  无声敲击测力
+ObjectFolder-Real, Stanford University. Source recording and measurement collection.
+https://objectfolder.stanford.edu/objectfolder-real-download.html
+原始实录取自同一实物不同敲击点。截取、裁剪、静音、重排、拼接并转码。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。
+
+VLE-25  听水声辨杯高
+Piyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.
+https://huggingface.co/datasets/bpiyush/sound-of-water
+摘取现场注水录音，混为单声道、重采样、去直流、统一均方根、短淡化并重排。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。
+
+VLE-26  四重奏起音
+B. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.
+https://labsites.rochester.edu/air/projects/URMP.html
+https://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl
+分别录制的乐器按原项目对齐混音。仅摘用 6 个半秒分析窗，首尾淡化、统一电平、重排补静音。原项目页未列明通用再许可。仅作研究分析，其他使用请另行核实授权。
+
+VLE-27  听声估敲击力
+ObjectFolder-Real, Stanford University. Source recording and measurement collection.
+https://objectfolder.stanford.edu/objectfolder-real-download.html
+原始实录取自同一实物不同敲击点。截取、去直流、淡化边缘、统一均方根并打乱顺序。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。
+
+VLE-28  容器与颗粒声
+A. Xompero, R. Sanchez-Matilla, R. Mazzon, A. Cavallaro et al., CORSMAL Containers Manipulation. Queen Mary University of London.
+https://corsmal.github.io/containers_manip.html
+CC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/
+从官网三条八声道示范提取第一路，分段截取、调节电平、淡化边缘、打乱并加静音。仅限非商业使用。
+
+VLE-29  路边听车速
+Slobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.
+https://slobodan.ucg.ac.me/science/vs13/
+研究样例截取八段短时过车声，混为单声道、带通滤波、匹配响度、淡化边缘、重排并补静音。原站未列通用开放转载许可，原始作品权利归权利人。另行使用请先核实授权。
+
+VLE-30  移动人头定位
+Christine Evers, Heinrich Loellmann, Heinrich Mellmann, Alexander Schmidt, Hendrik Barfuss, Patrick A. Naylor, Walter Kellermann. Data Corpus for the IEEE-AASP Challenge on Acoustic Source Localization and Tracking (LOCATA), Zenodo, 2020. https://doi.org/10.5281/zenodo.3630471
+Contains information from LOCATA made available under the Open Data Commons Attribution License (ODC-By). https://opendatacommons.org/licenses/by/1-0/
+数据库许可按发布页标示。四通道录音短时截取、同增益归一、淡入淡出、重排、补静音及转为 16 位 PCM。保留各通道间的相对电平和相位。
+
+VLE-31  盲区来车
+Yannick Schulz, Avinash Kini Mattar, Thomas Hehn, Julian Kooij. OVAD — Occluded Vehicle Acoustic Detection dataset, version 1, 4TU.ResearchData, 2024. https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1
+原始录音及本题改编录音均按 CC BY-NC-SA 4.0 提供。https://creativecommons.org/licenses/by-nc-sa/4.0/
+从 56 路中选择 8 路，带通滤波、重采样、截取、逐段整体增益归一、边界淡化、重排并补静音。仅限非商业使用，改编录音按同一许可共享。
+
+VLE-32  滑轨故障识别
+Harsh Purohit, Ryo Tanabe, Kenji Ichige, Takashi Endo, Yuki Nikaido, Kaori Suefusa, Yohei Kawaguchi. MIMII Dataset, public 1.0. Hitachi, Ltd., 2019.
+https://doi.org/10.5281/zenodo.3384388
+原数据及本题改编录音均采用 CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/
+录音经截短、去直流、匹配电平、淡化边缘和重新排序拼接。八通道顺序和采样率保持不变。
+
+VLE-33  五度声源定位
+Xinyuan Qian, Bidisha Sharma, Amine El Abridi, Haizhou Li. SLoClas: A Database for Joint Sound Localization and Classification. Zenodo, 2021. https://doi.org/10.5281/zenodo.5211296
+相关论文 https://arxiv.org/abs/2108.02539
+Zenodo 标示 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），作者同时注明仅供研究用途。本示例用于研究。保留原四通道与采样率，短时截取、逐段整体增益归一、边界淡化、重排并补静音。
+
+VLE-34  电机三种工况
+Sascha Grollmisch, Jakob Abeßer, Judith Liebetrau, Hanna Lukashevich. IDMT-ISA-ELECTRIC-ENGINE, Fraunhofer IDMT.
+https://doi.org/10.5281/zenodo.7551261
+Zenodo 记录列 CC BY-NC-ND 4.0，https://creativecommons.org/licenses/by-nc-nd/4.0/ 。包内说明另列 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/ 。本题仅非商业研究展示，直接选用发布者预切的 3 秒 WAV，匿名重命名并排序，音频文件字节完全未变。请保留归属与许可说明。
+
+各项素材保留各自使用条件。请保留原始署名和修改说明。部分仅限研究或非商业使用。原作者与发布机构未必参与本次选题。

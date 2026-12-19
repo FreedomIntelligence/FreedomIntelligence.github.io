@@ -1,0 +1,5 @@
+Five simultaneous strips show local patches of the free surface in the same annular cell under different vertical forcing frequencies. The full wave pattern and the shaker are out of view. Match each strip to its nominal driving frequency. The waves are subharmonic, so the dominant surface oscillation is approximately half the driving frequency.
+
+The candidate indices are 1 (10.6 Hz), 2 (11.6 Hz), 3 (12.7 Hz), 4 (13.7 Hz) and 5 (14.8 Hz). A finite-window estimate may differ slightly from the nominal setting. The camera acquired 120 frames per second. Each strip preserves 108 consecutive frames and plays back at 30 frames per second.
+
+Return only a JSON array of five integer indices, from left to right. Use each index exactly once.

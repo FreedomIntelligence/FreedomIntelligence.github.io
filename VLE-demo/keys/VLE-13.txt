@@ -1,0 +1,11 @@
+[5,4,2,1,3]
+
+按上排顺序，每对一项。五项全对通过。原始素材为 Vid_37_Rondeau_fl_vn_va_cl.mp4，使用 ffmpeg 从 9 秒开始解码并以第一帧为 0。上排五段的起始帧分别为 1728、498、192、411、603，下排为 411、192、603、498、1728。每段严格取 27 帧。两区在原图的水平区间为 [630,806)，垂直区间分别为 [342,542)、[686,886)，中间没有共用像素。
+
+成片核对采用局部竖直方向光流，分别得到 26 个相邻帧的运动序列。对两排做 Pearson 相关后，逐行最高值对应的配对完整匹配原始帧号，相关约为 0.92、0.89、0.78、0.74、0.66。时间窗经可恢复性筛选，结果只说明这次裁剪仍保留目标信息。
+
+在本目录运行 python reproduce.py 可下载源录像、重建题目并复核，需要 curl、ffmpeg 和 NumPy。
+B. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.
+https://labsites.rochester.edu/air/projects/URMP.html
+https://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl
+将五个 27 帧的极短时间窗裁成不相交的局部，静音并重排。原项目页未列出通用再许可，仅作研究分析，其他使用请核实授权。

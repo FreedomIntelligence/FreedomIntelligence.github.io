@@ -1,0 +1,19 @@
+标准答案（Hz）
+[0.38,0.29,0.29,0.37,0.30,0.38]
+
+按画面从左到右、从上往下顺序，逐项允许绝对误差 0.016 Hz。六项全对才通过。
+
+真值与裁剪
+美国科罗拉多州 Manitou 实验林内两棵黄松在三次拍摄中的实录。固定在树干约 6–8 米高处的三轴加速度计以 16 Hz 独立采样。读 manitou_sway_tree1.csv 和 manitou_sway_tree2.csv 的 acc_30min_hz 列，这是以拍摄开始时刻为中心、跨度 30 分钟的测量值。两棵树的观测依次为 C2、A1、B1、A2、C1、B2。视频测量列 vvs_avg_hz 和 vvs_hist_hz 不作为真值。
+同一数据表的短时测量 acc_30sec_hz 依次为 0.37、0.29、0.27、0.37、0.29、0.39 Hz。短窗口的瞬时谱峰会波动，本题指定较长时间的测量为参考，考查树干较稳定的主摆频率。仅在当前题组检查了短片对这一参考量的可恢复性。
+分别取 manitou-a.MP4、manitou-b.MP4、manitou-c.MP4。树 1 截取左上角 (346,384)，树 2 截取 (661,391)，尺寸均为 128×192。源录像 903 帧，帧率 30000/1001。最终保留零起算的第 0、3、6、…、900 帧，301 帧以 10000/1001 fps 播放，历时约 30.13 秒。
+
+仅用成片核查
+从六格中心的 30×80 像素分别取灰度序列，去除线性趋势、加 Hann 窗，再在 0.20–0.45 Hz 区间按 0.001 Hz 步长搜索像素平均功率的峰值。结果为 [0.374,0.293,0.299,0.385,0.305,0.371] Hz，最大绝对误差 0.015 Hz。搜索步长不代表频率测量精度。该验证方法在样题上调试过，尚未进行受训人类实验。
+
+运行 python reproduce.py 从公开原片重建。若同一目录已有题目文件 input.mp4，可运行 python reproduce.py --verify 只分析成片。需要 Python 3.10+、NumPy、SciPy、opencv-python-headless 4.11、curl 和 FFmpeg。
+
+Joseph Ammatelli, Sidney Bush, Holly Barnard, Jessica Lundquist. Video and accelerometer tree sway data for two ponderosa pine trees in the Manitou Experimental Forest, Colorado. Zenodo.
+https://doi.org/10.5281/zenodo.7988227
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从观测塔的三次实拍取局部，按树分格后重新编排，每三帧取一帧保留原速，静音并转码。

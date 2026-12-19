@@ -1,0 +1,10 @@
+The image contains two 640×480 photographs placed side by side, taken before and after moving a camera. Estimate the surface depth Z along the first camera's optical axis in millimeters at the following eight locations in the left photograph. Each target is the median depth in a centered 9×9 pixel window. Both images have zero-based local coordinates from the top left, x right and y down.
+
+In order, use (37,439), (167,381), (247,148), (79,405), (154,336), (124,296), (407,398), (169,347).
+
+Both photographs use fx=517.3, fy=516.5, cx=318.6, cy=255.3 in pixels. OpenCV distortion coefficients (k1,k2,p1,p2,k3)=(0.2624,-0.9531,-0.0054,0.0026,1.1633).
+The camera-space 3D column vectors satisfy P_right=R P_left+t, with t in millimeters.
+R=[[0.99949026,0.03178592,0.00297795],[-0.03170254,0.99919009,-0.02478115],[-0.00376322,0.02467411,0.99968846]]
+t=[23.68486,-227.70356,59.19526]ᵀ
+
+Return only a JSON array of eight integers in order. Each estimate must be within 20 mm.

@@ -1,0 +1,5 @@
+Ten independent monocular excerpts from the same indoor drone flight appear consecutively. Each playback second contains 16 frames in original capture order. Playback frame spacing has been made uniform.
+
+In each segment, fourteen of the fifteen original frame intervals were approximately 33 ms, and exactly one was approximately 66 ms. Infer which interval was longer solely from visual evidence. Flight acceleration and rotation can make the largest pixel displacement misleading.
+
+Number the frames within each segment from 1 to 16. Report k if the longer gap was between frames k and k+1. Return only a JSON array of ten integers from 1 to 15 in playback order.

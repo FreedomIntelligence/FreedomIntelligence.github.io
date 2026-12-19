@@ -1,0 +1,25 @@
+标准答案（度）
+[2.430,2.040,4.868,-3.260,0.083,0.792,-3.780,-2.038,1.471,-2.970,-4.702,2.361]
+
+参考值保留三位小数。对各分量独立比较，绝对误差不超过 0.90 度计为正确，12 项全对通过。相机本身相对场景转动的方向与静止点坐标变换方向相反，题面采用后者。
+
+真值来源
+取 TUM Freiburg 1 XYZ 的 rgb.txt 有效行，以零为首帧。各段的首帧编号、首尾时刻（秒）如下，每段含 10 个连续实拍帧。
+左上　231　1305031109.875306 至 1305031110.175641
+右上　539　1305031120.148157 至 1305031120.447417
+左下　143　1305031106.943439 至 1305031107.243378
+右下　297　1305031112.079339 至 1305031112.379360
+四个片段分别取 x 为 0 至 639、y 为 152 至 471 的区域，保持原尺寸并排，统一按 30 fps 回放。首尾实际间隔均约为 0.300 秒。以外部运动捕捉系统的 groundtruth.txt 为独立真值，选离首尾拍摄时间最近的四元数 (qx,qy,qz,qw)，转成相机到世界系旋转矩阵 Q。求 R=Q末ᵀ Q起，取主旋转向量并换算为度。
+
+成片复核
+用首尾帧特征点和双向金字塔光流获得对应关系，去畸变后拟合本质矩阵，将分解得到的相对旋转转成旋转向量。22 次改变匹配顺序，逐分量取中位数。在 OpenCV 4.11 下由成片和题给标定得 [1.627,1.764,4.838,-3.099,0.152,0.851,-4.078,-1.784,1.414,-3.223,-5.517,2.370]。最大绝对误差约 0.815 度。片段经可恢复性筛选，程序与编解码器版本可能影响验证结果。
+
+原始下载 https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz
+相机参数与坐标约定 https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats
+运行 python reproduce.py 需要 Python 3.10+、NumPy、SciPy、opencv-python-headless 4.11、curl 与 FFmpeg。
+
+J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012. TUM RGB-D, Freiburg 1 XYZ.
+https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download
+https://www.eth3d.net/slam_datasets
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从四个不同时间段各选十个连续 RGB 帧，裁去顶部 152 行与底部 8 行，拼成四格静音视频后转码。

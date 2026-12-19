@@ -1,0 +1,5 @@
+A continuous sequence of 128 frames from one real water pour has been split into eight equal clips with no gaps or overlaps. Time runs forward inside every clip. Only a small patch of the lower glass is shown. Reconstruct the original chronological order from the continuity of bubbles, flow patterns and refraction.
+
+All eight clips play at once, with 16 frames per clip. Number the panels 1 through 4 across the top row and 5 through 8 across the bottom row, left to right.
+
+Return only a JSON array of eight integers listing panel numbers from earliest to latest. Use each number from 1 to 8 exactly once.

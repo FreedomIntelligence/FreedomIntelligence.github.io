@@ -1,0 +1,5 @@
+Both speakers and the dummy head move. Estimate the horizontal bearing of the dominant speaker relative to the head in each of 20 windows. Straight ahead is 0°, positive angles point right, and negative angles point left. The target is the mean relative angle over each excerpt. All targets lie in or near the frontal half-plane.
+
+The eight-second file consists of 20 shuffled, 0.4-second slots. Each contains a 0.25-second recording centered between 75 ms of silence on either side. Use all four channels of the 48 kHz WAV. Channels 1 and 2 are at the left ear, 3 and 4 at the right. Corresponding microphones are 15.7 cm apart across ears. At each ear the second microphone is 9 mm behind the first. Head diffraction affects arrival-time differences.
+
+Return only a JSON array of 20 signed integer angles in degrees, in playback order. An estimate is correct within 7° of the integer reference.

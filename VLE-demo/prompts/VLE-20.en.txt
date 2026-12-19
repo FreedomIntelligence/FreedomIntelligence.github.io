@@ -1,0 +1,5 @@
+This 672×384 montage shows observations of Venus crossing the Sun in two passbands. Four rows each contain three pairs. Each pair consists of a yellow image on the left and a red one on the right, both 112×96 pixels. The two images in a pair use the same crop origin, which varies across pairs.
+
+Estimate each red image's published sequence frame number minus the yellow image's frame number. The released sequences have the same index step here. The silhouette moves right as the index increases, by approximately 2.86 pixels per frame. There is a small registration bias. For equal frame numbers, the red silhouette's center is typically about 1.4 pixels left of the yellow one.
+
+Each difference is an integer from −4 to 4 inclusive. Values may repeat. Return only a JSON array of 12 integers in row-major order, from left to right and top to bottom.
