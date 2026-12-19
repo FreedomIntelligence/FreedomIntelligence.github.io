@@ -1,0 +1,11 @@
+A camera is aimed at the same gray door surface throughout. A person walks in a room outside the camera's field of view. Only tiny variations in indirect light reach the door. Infer the person's net direction of motion in each clip.
+
+The 4 × 4 grid contains 16 real recordings from different times. Each 128 × 128 panel plays at 25 fps, simultaneously. The first row provides four calibration examples from left to right.
+1   +X
+2   +Y
+3   −X
+4   −Y
+
+X and Y are normalized top-view coordinates of the room. Use the calibration examples to define the directions, independently of the image axes. Subtract the mean position during the first 5 frames from that during the last 5 frames. The component with the greater absolute magnitude and its sign determine the class. Preserve all original frames, without resizing or recompression.
+
+Starting from the second row, read the panels left to right and then top to bottom. Return only a flat JSON array of 12 integers from 1 to 4. Exclude the calibration row.

@@ -195,4 +195,57 @@ Sascha Grollmisch, Jakob Abeßer, Judith Liebetrau, Hanna Lukashevich. IDMT-ISA-
 https://doi.org/10.5281/zenodo.7551261
 Zenodo 记录列 CC BY-NC-ND 4.0，https://creativecommons.org/licenses/by-nc-nd/4.0/ 。包内说明另列 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/ 。本题仅非商业研究展示，直接选用发布者预切的 3 秒 WAV，匿名重命名并排序，音频文件字节完全未变。请保留归属与许可说明。
 
+VLE-35  门板背后的脚步
+Yihao Wang, Zhigang Wang, Bin Zhao, Dong Wang, Mulin Chen, Xuelong Li. Propagate And Calibrate: Real-time Passive Non-line-of-sight Tracking. CVPR 2023. NLOS-Track, real-shot subset.
+https://againstentropy.github.io/NLOS-Track/
+https://www.kaggle.com/datasets/againstentropy1/nlos-track
+数据许可为 CC BY-NC 4.0，https://creativecommons.org/licenses/by-nc/4.0/
+仅取实拍门板视频，截取 16 段、重排拼成 4×4 同步播放画面，按原帧率静音转码。未放大像素波动。保留署名和修改说明，仅限非商业使用。
+
+VLE-36  门板里的电网指纹
+Samuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database (2020). Zenodo.
+https://doi.org/10.5281/zenodo.3549379
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+取室内实拍中八个时间窗，裁出同一区域，等比缩小，静音重排成八格并转码。配套市电波形仅转换为短时频率记录。
+
+VLE-37  四格皮肤测脉搏
+Paloma Jimeno Sánchez-Patón, Inmaculada Luengo López, Diego Fuentes Moro, José Ignacio Ortiz Canepa (2024). AIVA Project Dataset: Remote Photoplethysmography for Heart Rate and Blood Pressure Estimation. Zenodo.
+https://doi.org/10.5281/zenodo.14764535
+Zenodo 页面标示 CC BY 4.0，压缩包内 README_AIVA.md 指定 CC BY-NC 4.0。本题按后者限非商业用途。
+https://creativecommons.org/licenses/by-nc/4.0/
+四段 RGB 实录像各截 24 秒，裁取额头局部，按整数倍放大并排为四格，去声转码。未做脉动增强。
+
+VLE-38  钢板亚像素测力
+Martin Frátrik. DIC data of Thin-Walled Laser-Welded Butt Weld Joints of S960MC. Zenodo.
+https://doi.org/10.5281/zenodo.20286285
+https://zenodo.org/records/20286285/files/Svar_01_E1.mp4
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+只截取原实验相机视野内无标注的灰度散斑窄带。统一旋转、分段重排、静音转码。未使用伪彩应变图作输入。
+
+VLE-39  微振反推隐藏斜撑
+Gaetano Miraglia, Marco Civera, Pierpaolo Dragonetti. CAMELOT benchmark for Structural Health Monitoring, Politecnico di Torino, EEDLab. https://doi.org/10.5281/zenodo.10412857
+P. Dragonetti, M. Civera, G. Miraglia, R. Ceravolo. A Benchmark Dataset for the Validation of Phase-Based Motion Magnification-Based Experimental Modal Analysis. Data 10(4), 45, 2025. https://doi.org/10.3390/data10040045
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+截取六次冲击试验的原速实拍，仅保留顶层局部，静音、调换排列、并排拼接并转码。未对运动作放大。
+
+VLE-40  布朗运动测时
+Thorsten Wagner, Martin Wiemann, Hans-Gerd Lipinski (2014). Video recording of freely diffusing 100nm / 200nm polystyrene nanoparticles using nanoparticle tracking analysis. Figshare.
+https://doi.org/10.6084/m9.figshare.879651.v1
+https://doi.org/10.6084/m9.figshare.879662.v2
+CC BY 4.0，依 DataCite 两份版本记录。https://creativecommons.org/licenses/by/4.0/
+取原始显微录像的局部，按不同时间间隔抽帧，拼成四行三列，统一展示速度并转码。未插值或生成粒子轨迹。
+
+VLE-41  鱼群闪光的时间方向
+Palina Bartashevich, James E. Herbert-Read, Matthew Hansen, Félicie Dhellemmes, Paolo Domenici, Jens Krause, Pawel Romanczuk (2024). Footage of a school of Pacific sardines evading striped marlin attacks. Zenodo.
+https://doi.org/10.5281/zenodo.13355844
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从原始航拍视频裁取海面局部，等比缩小、调整部分片段的时间方向，统一展示帧率并拼成十六格静音视频。原始拍摄于 2021 年 11 月的墨西哥下加利福尼亚半岛近海。
+
+VLE-42  行星凌星计时
+NASA Kepler Mission, Q1 short-cadence target-pixel observations of KIC 11446443, in the Mikulski Archive for Space Telescopes (MAST), STScI. Funding for the Kepler mission was provided by NASA’s Science Mission Directorate.
+https://archive.stsci.edu/missions/kepler/target_pixel_files/0114/011446443/kplr011446443-2009166044711_spd-targ.fits.gz
+科研成像扩展。将公开的逐次光学曝光序列截取、以固定比例量化灰度并整数倍放大，八个时间窗拼接成延时视频。保留 NASA、Kepler 与 MAST 署名。原始观测资料及说明按发布方使用规定处理。
+https://archive.stsci.edu/publishing
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
 各项素材保留各自使用条件。请保留原始署名和修改说明。部分仅限研究或非商业使用。原作者与发布机构未必参与本次选题。

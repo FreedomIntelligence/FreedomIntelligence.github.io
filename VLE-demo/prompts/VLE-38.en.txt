@@ -1,0 +1,7 @@
+A steel specimen is gradually loaded in tension. The eight horizontal bands are shuffled time windows from the same camera and identical region. Each band contains 23 frames, is 24 pixels tall and 760 pixels wide, and directly touches its neighbors. All panels were rotated the same way. In this region the speckle texture moves to the right as loading increases. The feature displacement between the extremes is less than a pixel.
+
+Match each band to its testing-machine force at the middle frame, in newtons.
+1   511.1     2   781.4     3   951.9     4   1014.4
+5   1165.7    6   1200.3    7   1303.3    8   1594.5
+
+Return only a flat JSON array of eight integers from the top band to the bottom. Use every candidate ID from 1 to 8 exactly once.
