@@ -1,0 +1,89 @@
+{
+  "VLE-01": {
+    "answer": {
+      "notes": [
+        69,
+        72,
+        76,
+        81,
+        93,
+        96,
+        100,
+        105
+      ],
+      "last": 72,
+      "spread_bin": "C"
+    },
+    "rule": "chord"
+  },
+  "VLE-02": {
+    "answer": [
+      392,
+      262,
+      294,
+      330,
+      330,
+      262,
+      392,
+      294
+    ],
+    "rule": "choice",
+    "choices": [
+      262,
+      294,
+      330,
+      392
+    ]
+  },
+  "VLE-03": {
+    "answer": [
+      4,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      4
+    ],
+    "rule": "choice",
+    "choices": [
+      4,
+      5
+    ]
+  },
+  "VLE-04": {
+    "answer": [
+      0.747,
+      0.997,
+      0.611,
+      0.854
+    ],
+    "reference": [
+      0.747077,
+      0.996566,
+      0.611029,
+      0.85352
+    ],
+    "tolerance": 0.02,
+    "unit": "Hz",
+    "integer": false,
+    "rule": "tolerance"
+  },
+  "VLE-05": {
+    "answer": [
+      -152,
+      156,
+      40,
+      -172,
+      12,
+      148,
+      -244,
+      152
+    ],
+    "tolerance": 16,
+    "unit": "ms",
+    "integer": true,
+    "rule": "tolerance"
+  }
+}

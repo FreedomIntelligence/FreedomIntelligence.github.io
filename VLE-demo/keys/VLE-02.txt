@@ -1,0 +1,21 @@
+标准答案
+[392,262,294,330,330,262,392,294]
+
+每条按候选频率精确匹配，8 条全对通过。各竖条对应 8 个独立时间窗，同一时间窗内保留逐行曝光时序。输入只有像素，没有音轨。
+
+原始素材与测量
+源视频为 KitKat-60Hz-RollingShutter-Mary_MIDI-input.avi，参照为实验播放音频 KitKat-60Hz-RollingShutter-Mary_MIDI-input.wav。原始录像的起始帧号（从 0 开始）依次为 545、665、155、335、725、1055、515、935。各取 22 帧，每帧保留最左侧的 192×720 像素，按指定顺序水平拼接为 1536×720，去声并转码为 H.264。
+
+原始播放音频内对应的取样中心依次为 7.25、9.25、0.75、3.75、10.25、15.75、6.75、13.75 秒。以各中心前后 150 毫秒为窗口，加 Hann 窗后比较四个候选频率处的幅值，选出最强者，得到上方独立真值。该时间对应为片段级近似对齐，不能用于测量亚帧同步误差。
+
+仅用成片核验
+先从每帧减去时间均值，再按均值图像的水平梯度加权逐行求和，在题目给定的近似行时间下比较 261.63、293.66、329.63、392.00 Hz 处的非均匀傅里叶幅值。所得 8 项均与播放参考一致。扫描速率为经验近似值，片段按可恢复性筛选过。
+
+来源与改动
+Abe Davis, Michael Rubinstein, Neal Wadhwa, Gautham J. Mysore, Frédo Durand, William T. Freeman. The Visual Microphone: Passive Recovery of Sound from Video. SIGGRAPH 2014.
+https://data.csail.mit.edu/vidmag/VisualMic/
+https://data.csail.mit.edu/vidmag/VisualMic/RollingShutter/KitKat-60Hz-RollingShutter-Mary_MIDI-input.avi
+https://data.csail.mit.edu/vidmag/VisualMic/RollingShutter/KitKat-60Hz-RollingShutter-Mary_MIDI-input.wav
+本研究示例仅摘用上述窄条并作重排。项目页未标明原片的通用再许可，原始资料权利归原权利人。另行使用前请核实授权。
+
+复现时将上面两份文件分别保存为 Mary_MIDI-input.avi 和 Mary_MIDI-input.wav，安装 NumPy、SciPy 和 ffmpeg 后运行 python build_mic.py。

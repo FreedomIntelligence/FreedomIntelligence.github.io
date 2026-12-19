@@ -1,0 +1,5 @@
+This silent video shows eight equal vertical strips, all of the same part of a wrapper near a loudspeaker at different moments of a performance. Each strip consists of 22 consecutive frames. All strips play simultaneously. Infer the melody pitch for each strip from the tiny vibrations.
+
+Each strip is 192 pixels wide and 720 pixels high. The rolling shutter scans top to bottom at about 61,920 rows per second. The frame rate is 59.941 fps. Using zero-based frame n and row y, the relative sampling time is approximately n/59.941 + y/61920 seconds. Preserve all frames at native resolution.
+
+Choose only among 262, 294, 330 and 392 Hz. Ignore bass accompaniment. Frequencies may repeat. Return only a JSON array of eight integer frequencies in Hz from left to right.

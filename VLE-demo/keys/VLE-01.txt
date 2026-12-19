@@ -1,0 +1,26 @@
+{"notes":[69,72,76,81,93,96,100,105],"last":72,"spread_bin":"C"}
+
+评分可按琴键集合、最后一键、时差档位分别给分，三项全部正确算整题通过。键数 8 由数组长度得到。不要把音色中的倍频当成真实的单独触键。
+
+真值来自 PianoVAM 的同步 MIDI，另用其 TSV 事件表逐一核对。首键为 105，最后一键为 72。首尾时间差为 34.375 毫秒。力度值最大的是 81 号键，MIDI velocity 95。第一与第二次触键仅相差约 1.04 毫秒，且 MIDI velocity 不等于音量，因此这两项留作诊断，不计入主分。
+
+原始起音时刻（秒） / MIDI 音高 / MIDI velocity
+6.684375   105  92
+6.685417    96  87
+6.688542   100  91
+6.691667    69  77
+6.692708    93  93
+6.694792    81  95
+6.702083    76  85
+6.718750    72  64
+
+来源为 Yonghyun Kim, Junhyung Park, Joonhyung Bae, Kirak Kim, Taegyun Kwon, Alexander Lerch, Juhan Nam. PianoVAM: A Multimodal Piano Performance Dataset. ISMIR 2025, v1.2. E. Grieg, Piano Concerto, solo practice. 录制编号 2024-02-14_19-10-09。
+数据页 https://huggingface.co/datasets/PianoVAM/PianoVAM_v1
+录音 https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Audio/2024-02-14_19-10-09.wav
+录像 https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Video/2024-02-14_19-10-09.mp4
+MIDI https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/MIDI/2024-02-14_19-10-09.mid
+事件表 https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/blob/main/TSV/2024-02-14_19-10-09.tsv
+素材按 CC BY-NC 4.0 署名与非商业条款使用。https://creativecommons.org/licenses/by-nc/4.0/
+改动为截取 [6.500, 7.100) 秒，WAV 原样保留 44,100 Hz、16 位、单声道 PCM 的 26,460 个采样。视频从左上角 (64,304) 裁出 1792×368 的键盘区域，保留 60 fps 共 36 帧，去除音轨，H.264 编码。两个文件均去除源元数据。
+
+复核流程见 prepare_piano.py。实测原视频内嵌音轨和原 WAV 按相同时间窗的归一化互相关为 0.99952，最大峰无采样点偏移。WAV 首次超过满量程 1% 的时刻比首个 MIDI 事件早约 3.65 毫秒。两者是不同观测量，不能强求声波起点与 MIDI 事件逐毫秒一致。原始 MIDI 与事件表在六位小数精度上一致。片段来源属于作者公开训练集，本题适合演示，不能视作未公开测试集。
