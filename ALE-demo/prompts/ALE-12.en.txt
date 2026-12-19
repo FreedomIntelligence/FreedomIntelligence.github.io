@@ -1,0 +1,5 @@
+A loudspeaker was placed 1.5 m from a four-microphone array at successive azimuths 5° apart. All clips feature the same type of percussion instrument. Identify the direction of each of the final eight recordings.
+
+Each second of the 16-second, four-channel WAV is a separate slot containing 0.75 s of recorded sound at its center. The first eight seconds give references at 25°, 30°, 35°, 40°, 45°, 50°, 55° and 60° in that order. From 8 seconds onward, a different set of recordings uses each of those eight directions exactly once, in shuffled order. Use the references to define the angle convention. Preserve all four channels in the original order at 16 kHz.
+
+Exclude the references and return only a JSON array of eight integer angles in degrees, in playback order. Each must match exactly.

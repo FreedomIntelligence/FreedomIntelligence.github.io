@@ -1,0 +1,38 @@
+标准答案
+[1,0,1,-1,-1,0,0,-1,1,0,1,-1]
+
+按顺序逐项精确匹配，共 12 项。-1 表示左侧来车，0 表示无目标来车，1 表示右侧来车。前三个示范槽不计分。
+
+真值与切片
+使用 ovad_dataset_samples.zip 的 samples/SampleLog.csv。场景仅选 SA1 固定设备工况，用 Class 字段为准，另核对目录名、录制编号中的工况字段。全部 15 段 Recording ID 互不重复。未使用 front 样本。本题只判定来车工况，未逐帧测量首次可见时间。
+
+原始样本 ID　场地　Recording ID　Class　目标值（头三行为示范）
+1_00_0003 SA1 58 left -1
+2_00_0008 SA1 46 none 0
+3_00_0001 SA1 37 right 1
+3_00_0010 SA1 10 right 1
+2_00_0007 SA1 44 none 0
+3_00_0008 SA1 3 right 1
+1_00_0001 SA1 39 left -1
+1_00_0008 SA1 5 left -1
+2_00_0001 SA1 33 none 0
+2_00_0010 SA1 55 none 0
+1_00_0007 SA1 1 left -1
+3_00_0003 SA1 48 right 1
+2_00_0003 SA1 45 none 0
+3_00_0007 SA1 29 right 1
+1_00_0010 SA1 12 left -1
+
+保留原始 56 路中下标 1、5、10、14、24、30、38、53 的通道（从 0 计数）。源文件采样率 47,998 Hz。300–4500 Hz 四阶 Butterworth 双向滤波，按原一秒时长重采样为 16,000 点，取 0.15 至 0.85 秒，每槽两侧各留 50 毫秒静音。
+
+成品核验
+对各段用 512 点 Hann 窗、128 点步长处理，取频点下标 14 至 114，各麦克风对以互功率谱除以自功率谱的几何均值。按复相干特征与三个参考的均方距离就近归类。复测 12/12。示范选取、通道选取和参数在本记录上试调过，成绩仅反映本批样题可解性，未经跨路口测试或受训人类实验。
+
+复现
+python reproduce.py 需要 Python 3.10+、NumPy、SciPy 与 curl，分段读取约 115 MB。python reproduce.py --verify 文件名.wav 可对成品做本地复测。
+录音 https://data.4tu.nl/file/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f/c3395755-74e0-43ab-92d9-d265297fdcca
+说明 https://github.com/tudelft-iv/occluded_vehicle_acoustic_detection
+
+Yannick Schulz, Avinash Kini Mattar, Thomas Hehn, Julian Kooij. OVAD — Occluded Vehicle Acoustic Detection dataset, version 1, 4TU.ResearchData, 2024. https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1
+原始录音及本题改编录音均按 CC BY-NC-SA 4.0 提供。https://creativecommons.org/licenses/by-nc-sa/4.0/
+从 56 路中选择 8 路，带通滤波、重采样、截取、逐段整体增益归一、边界淡化、重排并补静音。仅限非商业使用，改编录音按同一许可共享。

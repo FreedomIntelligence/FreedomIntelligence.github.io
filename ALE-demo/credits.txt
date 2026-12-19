@@ -1,0 +1,75 @@
+Audio’s Last Exam · FreedomIntelligence
+原始署名、素材处理与使用条件
+
+ALE-01  GuitarSet v1.1.0 · Zenodo 2019
+Qingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou Ye, Juan P. Bello.
+https://doi.org/10.5281/zenodo.3371780
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+单麦录音截短、去直流、边界淡化、响度调整、重排并补静音。
+
+ALE-02  Multimodal Birds Song Dataset: TwoRadioBirds v1 · Zenodo 2022
+Richard H. R. Hahnloser.
+https://doi.org/10.5281/zenodo.7253729
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+取笼内麦克风通道，按组截取原始实录，带通滤波、边界淡化、增益调整、重排并补静音。
+
+ALE-03  听水声辨杯高
+Piyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.
+https://huggingface.co/datasets/bpiyush/sound-of-water
+摘取现场注水录音，混为单声道、重采样、去直流、统一均方根、短淡化并重排。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。
+
+ALE-04  四重奏起音
+B. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.
+https://labsites.rochester.edu/air/projects/URMP.html
+https://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl
+分别录制的乐器按原项目对齐混音。仅摘用 6 个半秒分析窗，首尾淡化、统一电平、重排补静音。原项目页未列明通用再许可。仅作研究分析，其他使用请另行核实授权。
+
+ALE-05  听声估敲击力
+ObjectFolder-Real, Stanford University. Source recording and measurement collection.
+https://objectfolder.stanford.edu/objectfolder-real-download.html
+原始实录取自同一实物不同敲击点。截取、去直流、淡化边缘、统一均方根并打乱顺序。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。
+
+ALE-06  容器与颗粒声
+A. Xompero, R. Sanchez-Matilla, R. Mazzon, A. Cavallaro et al., CORSMAL Containers Manipulation. Queen Mary University of London.
+https://corsmal.github.io/containers_manip.html
+CC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/
+从官网三条八声道示范提取第一路，分段截取、调节电平、淡化边缘、打乱并加静音。仅限非商业使用。
+
+ALE-07  路边听车速
+Slobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.
+https://slobodan.ucg.ac.me/science/vs13/
+研究样例截取八段短时过车声，混为单声道、带通滤波、匹配响度、淡化边缘、重排并补静音。原站未列通用开放转载许可，原始作品权利归权利人。另行使用请先核实授权。
+
+ALE-08  电机三种工况
+Sascha Grollmisch, Jakob Abeßer, Judith Liebetrau, Hanna Lukashevich. IDMT-ISA-ELECTRIC-ENGINE, Fraunhofer IDMT.
+https://doi.org/10.5281/zenodo.7551261
+Zenodo 记录列 CC BY-NC-ND 4.0，https://creativecommons.org/licenses/by-nc-nd/4.0/ 。包内说明另列 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/ 。本题仅非商业研究展示，直接选用发布者预切的 3 秒 WAV，匿名重命名并排序，音频文件字节完全未变。请保留归属与许可说明。
+
+ALE-09  移动人头定位
+Christine Evers, Heinrich Loellmann, Heinrich Mellmann, Alexander Schmidt, Hendrik Barfuss, Patrick A. Naylor, Walter Kellermann. Data Corpus for the IEEE-AASP Challenge on Acoustic Source Localization and Tracking (LOCATA), Zenodo, 2020. https://doi.org/10.5281/zenodo.3630471
+Contains information from LOCATA made available under the Open Data Commons Attribution License (ODC-By). https://opendatacommons.org/licenses/by/1-0/
+数据库许可按发布页标示。四通道录音短时截取、同增益归一、淡入淡出、重排、补静音及转为 16 位 PCM。保留各通道间的相对电平和相位。
+
+ALE-10  盲区来车
+Yannick Schulz, Avinash Kini Mattar, Thomas Hehn, Julian Kooij. OVAD — Occluded Vehicle Acoustic Detection dataset, version 1, 4TU.ResearchData, 2024. https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1
+原始录音及本题改编录音均按 CC BY-NC-SA 4.0 提供。https://creativecommons.org/licenses/by-nc-sa/4.0/
+从 56 路中选择 8 路，带通滤波、重采样、截取、逐段整体增益归一、边界淡化、重排并补静音。仅限非商业使用，改编录音按同一许可共享。
+
+ALE-11  滑轨故障识别
+Harsh Purohit, Ryo Tanabe, Kenji Ichige, Takashi Endo, Yuki Nikaido, Kaori Suefusa, Yohei Kawaguchi. MIMII Dataset, public 1.0. Hitachi, Ltd., 2019.
+https://doi.org/10.5281/zenodo.3384388
+原数据及本题改编录音均采用 CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/
+录音经截短、去直流、匹配电平、淡化边缘和重新排序拼接。八通道顺序和采样率保持不变。
+
+ALE-12  五度声源定位
+Xinyuan Qian, Bidisha Sharma, Amine El Abridi, Haizhou Li. SLoClas: A Database for Joint Sound Localization and Classification. Zenodo, 2021. https://doi.org/10.5281/zenodo.5211296
+相关论文 https://arxiv.org/abs/2108.02539
+Zenodo 标示 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），作者同时注明仅供研究用途。本示例用于研究。保留原四通道与采样率，短时截取、逐段整体增益归一、边界淡化、重排并补静音。
+
+ALE-13  PianoVAM v1.2 · ISMIR 2025
+Yonghyun Kim, Junhyung Park, Joonhyung Bae, Kirak Kim, Taegyun Kwon, Alexander Lerch, Juhan Nam.
+https://huggingface.co/datasets/PianoVAM/PianoVAM_v1
+CC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/
+截取 0.6 秒的同一演奏。俯拍视频裁至键盘区域，静音转码，另提供对应的单声道无损录音。仅限非商业使用。
+
+本套题供研究演示使用。各项素材使用条件不同，请保留署名和修改说明，另行使用前核实相应许可。各原始机构未必参与本次选题。

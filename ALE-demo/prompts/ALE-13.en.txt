@@ -1,0 +1,8 @@
+The original-speed WAV recording and silent overhead video capture the same piano chord. Identify every key struck, the last key to sound, and the time bin for the interval from the first to the last onset. Use piano MIDI Note On events as the target. Exclude overtones and notes ringing from earlier events.
+
+A   0 ≤ Δt < 15 ms
+B   15 ≤ Δt < 30 ms
+C   30 ≤ Δt < 45 ms
+D   Δt ≥ 45 ms
+
+Return only a JSON object with exactly three fields. "notes" is a sorted ascending array of distinct integer MIDI pitches (middle C = 60), "last" is the last pitch to start as an integer, and "spread_bin" is one of "A", "B", "C", "D".

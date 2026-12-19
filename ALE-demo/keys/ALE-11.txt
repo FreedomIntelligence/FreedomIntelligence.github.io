@@ -1,0 +1,25 @@
+标准答案
+[1,0,0,1,1,0,1,0]
+逐段匹配，正常记 0，异常记 1，八项均对通过。只考工况标签，没有细分具体损坏形式。
+
+独立真值
+来源 https://zenodo.org/records/3384388/files/-6_dB_slider.zip?download=1
+所有样本来自 slider/id_00/，按实验者标记的 normal、abnormal 目录区分。取下列文件的原始区间 [0, 1) 秒，除去直流后对每段所有通道使用相同的增益，统一总均方根电平，首尾各作 5 毫秒渐变。保留 16 kHz、八通道和原时序。
+三个参考为 normal/00000000.wav、normal/00000001.wav、normal/00000002.wav。
+八个测试段依次为
+abnormal/00000004.wav
+normal/00000009.wav
+normal/00000005.wav
+abnormal/00000008.wav
+abnormal/00000003.wav
+normal/00000013.wav
+abnormal/00000006.wav
+normal/00000007.wav
+
+可解性检查
+对成品八通道取均值，以 2048 点 Welch 估计功率谱。在 4–8 kHz 对数功率谱上减去频带均值，计算各段与前三段平均谱的欧氏距离。依序为 20.948、14.640、15.052、21.016、18.891、10.517、25.004、16.095，按大于 18 判异常得到八项全对。阈值和片段经样题试调，不能当作盲测成绩。每段所在原文件均不同。
+运行 python reproduce.py 分段下载并重建。已有 input.wav 可运行 python reproduce.py --verify 复测，无需联网。依赖 Python 3.10+、NumPy、SciPy、curl。
+Harsh Purohit, Ryo Tanabe, Kenji Ichige, Takashi Endo, Yuki Nikaido, Kaori Suefusa, Yohei Kawaguchi. MIMII Dataset, public 1.0. Hitachi, Ltd., 2019.
+https://doi.org/10.5281/zenodo.3384388
+原数据及本题改编录音均采用 CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/
+录音经截短、去直流、匹配电平、淡化边缘和重新排序拼接。八通道顺序和采样率保持不变。
