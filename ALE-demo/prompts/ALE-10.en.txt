@@ -1,0 +1,5 @@
+At an intersection with obstructed visibility, a vehicle-mounted microphone array recorded three conditions at the same site. Use −1 for a vehicle approaching from the left, 0 for no target vehicle approaching, and 1 for one approaching from the right.
+
+The 12-second, eight-channel WAV contains fifteen 0.8-second slots. Each slot has 0.7 seconds of real sound at its center. The first three slots demonstrate left, none, and right, respectively. The remaining 12 slots are independent recordings beginning at 2.4 seconds. Use all eight channels at 16 kHz. Their order is consistent across clips.
+
+Return only a JSON array of 12 integers in playback order, each −1, 0 or 1. Exclude the three demonstrations.

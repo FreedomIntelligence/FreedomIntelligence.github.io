@@ -1,0 +1,3 @@
+The 11-second WAV has eight synchronous microphone channels. Each second is a separate excerpt from a slide rail with the same machine ID. Recorded machine sound is mixed with real factory background sound in the −6 dB condition. The first three one-second slots are examples of normal operation. The eight test slots run from 3–4 s through 10–11 s.
+
+Classify each test excerpt in time order. Use 0 for normal and 1 for abnormal. Return only a JSON array of eight integers, omitting the three references. Use the original eight-channel WAV to avoid player downmixing.

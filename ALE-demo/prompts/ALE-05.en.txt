@@ -1,0 +1,6 @@
+The same metal tool was struck seven times at different locations. Use the attack, spectrum and ringing to classify the peak contact force recorded by a force sensor for each impact.
+
+1  Peak force below 5 N
+2  Peak force at least 5 N
+
+The seven-second recording contains one impact per second. Each excerpt has been RMS-normalized separately. Return only a JSON array of seven integers, each 1 or 2, in playback order.

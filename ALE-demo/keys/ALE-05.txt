@@ -1,0 +1,13 @@
+[2,1,2,1,2,2,1]
+
+七次分别按小于 5 N 或至少 5 N 判分。ObjectFolder-Real 41 号实物的原始敲击点依次为 27、8、5、34、2、20、15。striking_force.yaml 的峰值力为 6.10、2.42、9.89、3.24、7.77、8.31、1.48 N。对照 Force.wav 的峰值计数为 11572、4583、18768、6140、14738、15765、2806。测力记录与话筒相互独立。
+
+同一实物的不同打击点也会改变共振。原方案中的网格位置与冲量缺少逐点可验证的坐标及完整标定，本题改测有独立标定的峰值接触力。仅取每个 mic.wav 的第 0.90 至 1.50 秒，放入每秒的第 0.20 至 0.80 秒。保留原始 48 kHz 单声道。该次实验在每秒第 0.30 秒附近触发。
+
+复核时从每个触发点开始取 1000 个样本，用功率加权频率的均方根作为特征，9.3 kHz 二分阈值在七段成片上得到 7/7。该阈值和选段使用了当前实验信息，不能外推为通用估力模型，尚未测量受训人类表现。
+
+原始分包 https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz
+独立复现使用 python reproduce.py，按范围下载分包开头 912 MB 即可，原包约 40.8 GB。仅验证成片时运行 python reproduce.py --verify，无需下载原始分包。
+ObjectFolder-Real, Stanford University. Source recording and measurement collection.
+https://objectfolder.stanford.edu/objectfolder-real-download.html
+原始实录取自同一实物不同敲击点。截取、去直流、淡化边缘、统一均方根并打乱顺序。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。

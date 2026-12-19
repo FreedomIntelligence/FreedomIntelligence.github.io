@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ALE-01",
+    "title": "同一个音，弹的是哪根弦？",
+    "modality": "audio",
+    "name": "GuitarSet v1.1.0",
+    "origin": "https://zenodo.org/records/3371780",
+    "media": [
+      [
+        "单麦录音包",
+        "https://zenodo.org/records/3371780/files/audio_mono-mic.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "JAMS 标注包",
+        "https://zenodo.org/records/3371780/files/annotation.zip?download=1"
+      ],
+      [
+        "原始六弦分轨",
+        "https://zenodo.org/records/3371780/files/audio_hex-pickup_original.zip?download=1"
+      ],
+      [
+        "去串音六弦分轨",
+        "https://zenodo.org/records/3371780/files/audio_hex-pickup_debleeded.zip?download=1"
+      ]
+    ],
+    "locator": "曲目 02_SS2-88-F_solo，取 _mic.wav 中单音的延音段。弦号依据 .jams 的 note_midi 声源字段，用两套六弦分轨复核。",
+    "ground_truth": "六路分弦拾音器与 JAMS 标注",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-01.txt",
+    "credits": "ALE-01  GuitarSet v1.1.0 · Zenodo 2019\nQingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou Ye, Juan P. Bello.\nhttps://doi.org/10.5281/zenodo.3371780\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n单麦录音截短、去直流、边界淡化、响度调整、重排并补静音。",
+    "original_id": "VLE-03"
+  },
+  {
+    "id": "ALE-02",
+    "title": "两只鸟的叫声相差多少毫秒？",
+    "modality": "audio",
+    "name": "TwoRadioBirds",
+    "origin": "https://zenodo.org/records/7253729",
+    "media": [
+      [
+        "麦克风与传感器原始包",
+        "https://zenodo.org/records/7253729/files/TwoRadiobirds.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "同包双鸟独立传感器与发声标注",
+        "https://zenodo.org/records/7253729/files/TwoRadiobirds.zip?download=1"
+      ]
+    ],
+    "locator": "b8p2male-b10o15female_aligned 目录，2018-08-22 的 87、89 号 W64。用该日 female_voc 和 male_voc 两个 CSV 核对。",
+    "ground_truth": "两只鸟的背部振动传感器与校订标注",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-02.txt",
+    "credits": "ALE-02  Multimodal Birds Song Dataset: TwoRadioBirds v1 · Zenodo 2022\nRichard H. R. Hahnloser.\nhttps://doi.org/10.5281/zenodo.7253729\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n取笼内麦克风通道，按组截取原始实录，带通滤波、边界淡化、增益调整、重排并补静音。",
+    "original_id": "VLE-05"
+  },
+  {
+    "id": "ALE-03",
+    "title": "两次注水，能听出是同一只杯子吗？",
+    "modality": "audio",
+    "name": "The Sound of Water",
+    "origin": "https://huggingface.co/datasets/bpiyush/sound-of-water",
+    "media": [
+      [
+        "原始注水录像 1",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193309_2.8_11.3.mp4"
+      ],
+      [
+        "原始注水录像 2",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192734_4.3_17.5.mp4"
+      ],
+      [
+        "原始注水录像 3",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193410_3.1_11.9.mp4"
+      ],
+      [
+        "原始注水录像 4",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192925_2.3_19.3.mp4"
+      ],
+      [
+        "原始注水录像 5",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193454_2.9_11.0.mp4"
+      ],
+      [
+        "原始注水录像 6",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193002_2.7_24.5.mp4"
+      ],
+      [
+        "原始注水录像 7",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192808_2.7_10.7.mp4"
+      ],
+      [
+        "原始注水录像 8",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193244_2.6_11.9.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "容器编号与实测净高 · CSV",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/splits/train.csv"
+      ]
+    ],
+    "locator": "同一场地 vgg-mrcr 的 8 段 VID_20240211 录像，按 video_id 对应训练表中的容器编号及 measurements.net_height。",
+    "ground_truth": "容器编号与实测净高",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-03.txt",
+    "credits": "ALE-03  听水声辨杯高\nPiyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.\nhttps://huggingface.co/datasets/bpiyush/sound-of-water\n摘取现场注水录音，混为单声道、重采样、去直流、统一均方根、短淡化并重排。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。",
+    "original_id": "VLE-25"
+  },
+  {
+    "id": "ALE-04",
+    "title": "四重奏里，谁先起音，谁最后跟上？",
+    "modality": "audio",
+    "name": "URMP · 37 Rondeau",
+    "origin": "https://labsites.rochester.edu/air/projects/URMP.html",
+    "media": [
+      [
+        "四重奏混音 · WAV",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuMix_37_Rondeau_fl_vn_va_cl.wav"
+      ]
+    ],
+    "truth": [
+      [
+        "长笛起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_1_fl_37_Rondeau.txt"
+      ],
+      [
+        "小提琴起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_2_vn_37_Rondeau.txt"
+      ],
+      [
+        "中提琴起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_3_va_37_Rondeau.txt"
+      ],
+      [
+        "单簧管起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_4_cl_37_Rondeau.txt"
+      ],
+      [
+        "长笛分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_1_fl_37_Rondeau.wav"
+      ],
+      [
+        "小提琴分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_2_vn_37_Rondeau.wav"
+      ],
+      [
+        "中提琴分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_3_va_37_Rondeau.wav"
+      ],
+      [
+        "单簧管分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_4_cl_37_Rondeau.wav"
+      ]
+    ],
+    "locator": "曲目 37_Rondeau_fl_vn_va_cl，公开镜像中取 24.25、53.09、94.60、109.30、88.80、35.41 秒前后各 250 毫秒。",
+    "ground_truth": "分轨起音表，并以四条独立录音复核混音",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-04.txt",
+    "credits": "ALE-04  四重奏起音\nB. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.\nhttps://labsites.rochester.edu/air/projects/URMP.html\nhttps://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl\n分别录制的乐器按原项目对齐混音。仅摘用 6 个半秒分析窗，首尾淡化、统一电平、重排补静音。原项目页未列明通用再许可。仅作研究分析，其他使用请另行核实授权。",
+    "original_id": "VLE-26"
+  },
+  {
+    "id": "ALE-05",
+    "title": "抹去响度线索，还能听出敲击力吗？",
+    "modality": "audio",
+    "name": "ObjectFolder-Real · 41 号实物",
+    "origin": "https://objectfolder.stanford.edu/objectfolder-real-download.html",
+    "media": [
+      [
+        "41–50 号实物分包 · mic.wav",
+        "https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz"
+      ]
+    ],
+    "truth": [
+      [
+        "峰值力及独立测力波形 · 同包",
+        "https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz"
+      ]
+    ],
+    "locator": "41/audio/点位/mic.wav。七个位置分别为 27、8、5、34、2、20、15，各取 0.90–1.50 秒。对应同目录 striking_force.yaml 与 Force.wav。",
+    "ground_truth": "敲击实验测力记录及力传感器波形",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-05.txt",
+    "credits": "ALE-05  听声估敲击力\nObjectFolder-Real, Stanford University. Source recording and measurement collection.\nhttps://objectfolder.stanford.edu/objectfolder-real-download.html\n原始实录取自同一实物不同敲击点。截取、去直流、淡化边缘、统一均方根并打乱顺序。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。",
+    "original_id": "VLE-27"
+  },
+  {
+    "id": "ALE-06",
+    "title": "不透明茶盒的声音藏在哪两段？",
+    "modality": "audio",
+    "name": "CORSMAL · Containers Manipulation",
+    "origin": "https://corsmal.github.io/containers_manip.html",
+    "media": [
+      [
+        "场景 1 实录音轨",
+        "https://corsmal.github.io/resources/red_cup/s0_fi0_fu0_b0_l0_audio.wav"
+      ],
+      [
+        "场景 2 实录音轨",
+        "https://corsmal.github.io/resources/wine_glass/s1_fi2_fu1_b1_l1_audio.wav"
+      ],
+      [
+        "场景 3 实录音轨",
+        "https://corsmal.github.io/resources/tea_box/s2_fi1_fu2_b0_l1_audio.wav"
+      ]
+    ],
+    "truth": [
+      [
+        "实验场景与装量设定",
+        "https://corsmal.github.io/containers_manip.html"
+      ]
+    ],
+    "locator": "作者的三个公开场景 red_cup、wine_glass 和 tea_box，原文件名记录容器与填充工况。",
+    "ground_truth": "CORSMAL 三组实验装填及动作记录",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-06.txt",
+    "credits": "ALE-06  容器与颗粒声\nA. Xompero, R. Sanchez-Matilla, R. Mazzon, A. Cavallaro et al., CORSMAL Containers Manipulation. Queen Mary University of London.\nhttps://corsmal.github.io/containers_manip.html\nCC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/\n从官网三条八声道示范提取第一路，分段截取、调节电平、淡化边缘、打乱并加静音。仅限非商业使用。",
+    "original_id": "VLE-28"
+  },
+  {
+    "id": "ALE-07",
+    "title": "八次过车，能从胎噪还原每次车速吗？",
+    "modality": "audio",
+    "name": "VS13 · Peugeot 307",
+    "origin": "https://slobodan.ucg.ac.me/science/vs13/",
+    "media": [
+      [
+        "实录 WAV 与标注 · ZIP",
+        "https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/Peugeot307.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同名车速标签 TXT · 同包",
+        "https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/Peugeot307.zip"
+      ],
+      [
+        "速度标注说明 · PDF",
+        "https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/%20Description%20%28audio%2Bannotations%29.pdf"
+      ]
+    ],
+    "locator": "Peugeot307/ 目录下的成对 WAV 和 TXT。按每次路过录音的同名文件核对巡航速度。",
+    "ground_truth": "VS13 同名速度记录和巡航控制设定",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-07.txt",
+    "credits": "ALE-07  路边听车速\nSlobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.\nhttps://slobodan.ucg.ac.me/science/vs13/\n研究样例截取八段短时过车声，混为单声道、带通滤波、匹配响度、淡化边缘、重排并补静音。原站未列通用开放转载许可，原始作品权利归权利人。另行使用请先核实授权。",
+    "original_id": "VLE-29"
+  },
+  {
+    "id": "ALE-08",
+    "title": "听出电机在重载，还是在模拟故障？",
+    "modality": "audio",
+    "name": "IDMT-ISA-ELECTRIC-ENGINE",
+    "origin": "https://zenodo.org/records/7551261",
+    "media": [
+      [
+        "原始电机录音 · ZIP",
+        "https://zenodo.org/records/7551261/files/IDMT-ISA-ELECTRIC-ENGINE.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "电机与工况子目录 · 同包",
+        "https://zenodo.org/records/7551261/files/IDMT-ISA-ELECTRIC-ENGINE.zip?download=1"
+      ]
+    ],
+    "locator": "test_cut/ 下按实验条件分组的 atmo_high_*.wav，取原始 3 秒文件，未改音频。",
+    "ground_truth": "Fraunhofer IDMT 供电与负载实验记录",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-08.txt",
+    "credits": "ALE-08  电机三种工况\nSascha Grollmisch, Jakob Abeßer, Judith Liebetrau, Hanna Lukashevich. IDMT-ISA-ELECTRIC-ENGINE, Fraunhofer IDMT.\nhttps://doi.org/10.5281/zenodo.7551261\nZenodo 记录列 CC BY-NC-ND 4.0，https://creativecommons.org/licenses/by-nc-nd/4.0/ 。包内说明另列 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/ 。本题仅非商业研究展示，直接选用发布者预切的 3 秒 WAV，匿名重命名并排序，音频文件字节完全未变。请保留归属与许可说明。",
+    "original_id": "VLE-34"
+  },
+  {
+    "id": "ALE-09",
+    "title": "听者也在移动，声音来自哪个方向？",
+    "modality": "array",
+    "name": "LOCATA · Task 6",
+    "origin": "https://zenodo.org/records/3630471",
+    "media": [
+      [
+        "开发集录音 · ZIP",
+        "https://zenodo.org/records/3630471/files/dev.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "OptiTrack 位置和姿态 · 同包",
+        "https://zenodo.org/records/3630471/files/dev.zip?download=1"
+      ]
+    ],
+    "locator": "dev/task6/recording6/dummy/ 下的 audio_array_dummy.wav、position_array_dummy.txt 和 position_source_talker*.txt。",
+    "ground_truth": "OptiTrack 阵列姿态与说话人位置，近讲麦克风核对发声者",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-09.txt",
+    "credits": "ALE-09  移动人头定位\nChristine Evers, Heinrich Loellmann, Heinrich Mellmann, Alexander Schmidt, Hendrik Barfuss, Patrick A. Naylor, Walter Kellermann. Data Corpus for the IEEE-AASP Challenge on Acoustic Source Localization and Tracking (LOCATA), Zenodo, 2020. https://doi.org/10.5281/zenodo.3630471\nContains information from LOCATA made available under the Open Data Commons Attribution License (ODC-By). https://opendatacommons.org/licenses/by/1-0/\n数据库许可按发布页标示。四通道录音短时截取、同增益归一、淡入淡出、重排、补静音及转为 16 位 PCM。保留各通道间的相对电平和相位。",
+    "original_id": "VLE-30"
+  },
+  {
+    "id": "ALE-10",
+    "title": "盲角后是左侧来车、右侧来车，还是没有车？",
+    "modality": "array",
+    "name": "OVAD · 盲区来车实录",
+    "origin": "https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1",
+    "media": [
+      [
+        "OVAD 一秒实录样本包",
+        "https://data.4tu.nl/file/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f/c3395755-74e0-43ab-92d9-d265297fdcca"
+      ]
+    ],
+    "truth": [
+      [
+        "工况记录 SampleLog.csv · 同包",
+        "https://data.4tu.nl/file/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f/c3395755-74e0-43ab-92d9-d265297fdcca"
+      ],
+      [
+        "作者格式说明",
+        "https://github.com/tudelft-iv/occluded_vehicle_acoustic_detection"
+      ]
+    ],
+    "locator": "ovad_dataset_samples.zip 中场地 SA1 的固定设备场景。按 samples/SampleLog.csv 的 Class、Recording ID 栏核对。",
+    "ground_truth": "OVAD 采集工况与 SampleLog 场景记录",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-10.txt",
+    "credits": "ALE-10  盲区来车\nYannick Schulz, Avinash Kini Mattar, Thomas Hehn, Julian Kooij. OVAD — Occluded Vehicle Acoustic Detection dataset, version 1, 4TU.ResearchData, 2024. https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1\n原始录音及本题改编录音均按 CC BY-NC-SA 4.0 提供。https://creativecommons.org/licenses/by-nc-sa/4.0/\n从 56 路中选择 8 路，带通滤波、重采样、截取、逐段整体增益归一、边界淡化、重排并补静音。仅限非商业使用，改编录音按同一许可共享。",
+    "original_id": "VLE-31"
+  },
+  {
+    "id": "ALE-11",
+    "title": "工厂噪声里，哪些滑轨运行异常？",
+    "modality": "array",
+    "name": "MIMII · Slider",
+    "origin": "https://zenodo.org/records/3384388",
+    "media": [
+      [
+        "−6 dB 滑轨录音 · ZIP",
+        "https://zenodo.org/records/3384388/files/-6_dB_slider.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "正常与异常工况标签 · 同包",
+        "https://zenodo.org/records/3384388/files/-6_dB_slider.zip?download=1"
+      ]
+    ],
+    "locator": "slider/id_00/ 的 normal 和 abnormal 子目录，八通道 WAV 每段取第 0–1 秒。",
+    "ground_truth": "MIMII 同一滑轨编号的原始工况标签",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-11.txt",
+    "credits": "ALE-11  滑轨故障识别\nHarsh Purohit, Ryo Tanabe, Kenji Ichige, Takashi Endo, Yuki Nikaido, Kaori Suefusa, Yohei Kawaguchi. MIMII Dataset, public 1.0. Hitachi, Ltd., 2019.\nhttps://doi.org/10.5281/zenodo.3384388\n原数据及本题改编录音均采用 CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/\n录音经截短、去直流、匹配电平、淡化边缘和重新排序拼接。八通道顺序和采样率保持不变。",
+    "original_id": "VLE-32"
+  },
+  {
+    "id": "ALE-12",
+    "title": "只相隔 5° 的八个声源能一一归位吗？",
+    "modality": "array",
+    "name": "SLoClas · 声源定位",
+    "origin": "https://zenodo.org/records/5211296",
+    "media": [
+      [
+        "声源阵列录音 · ZIP",
+        "https://zenodo.org/records/5211296/files/SoClas_database.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "原始角度目录与 Read_Me.txt · 同包",
+        "https://zenodo.org/records/5211296/files/SoClas_database.zip?download=1"
+      ]
+    ],
+    "locator": "SoClas_database/Segmented_Sound/class04/ 下各方位子目录，085 号录音为参考，084 号为测试。",
+    "ground_truth": "SLoClas 实验台的扬声器摆位记录",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-12.txt",
+    "credits": "ALE-12  五度声源定位\nXinyuan Qian, Bidisha Sharma, Amine El Abridi, Haizhou Li. SLoClas: A Database for Joint Sound Localization and Classification. Zenodo, 2021. https://doi.org/10.5281/zenodo.5211296\n相关论文 https://arxiv.org/abs/2108.02539\nZenodo 标示 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），作者同时注明仅供研究用途。本示例用于研究。保留原四通道与采样率，短时截取、逐段整体增益归一、边界淡化、重排并补静音。",
+    "original_id": "VLE-33"
+  },
+  {
+    "id": "ALE-13",
+    "title": "和弦里，哪一键最后响起？",
+    "modality": "av",
+    "name": "PianoVAM v1.2",
+    "origin": "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1",
+    "media": [
+      [
+        "俯拍原视频 MP4",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Video/2024-02-14_19-10-09.mp4"
+      ],
+      [
+        "独立录音 WAV",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Audio/2024-02-14_19-10-09.wav"
+      ]
+    ],
+    "truth": [
+      [
+        "同步演奏 MIDI",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/MIDI/2024-02-14_19-10-09.mid"
+      ],
+      [
+        "琴键事件 TSV",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/TSV/2024-02-14_19-10-09.tsv"
+      ]
+    ],
+    "locator": "录制编号 2024-02-14_19-10-09，截取 6.500 至 7.100 秒。使用同步 MIDI 的 Note On 时刻与 TSV 事件表交叉核对。",
+    "ground_truth": "同步 MIDI 与事件表",
+    "verification": "https://freedomintelligence.github.io/ALE-demo/keys/ALE-13.txt",
+    "credits": "ALE-13  PianoVAM v1.2 · ISMIR 2025\nYonghyun Kim, Junhyung Park, Joonhyung Bae, Kirak Kim, Taegyun Kwon, Alexander Lerch, Juhan Nam.\nhttps://huggingface.co/datasets/PianoVAM/PianoVAM_v1\nCC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/\n截取 0.6 秒的同一演奏。俯拍视频裁至键盘区域，静音转码，另提供对应的单声道无损录音。仅限非商业使用。",
+    "original_id": "VLE-01"
+  }
+]

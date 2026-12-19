@@ -1,0 +1,11 @@
+Each second contains a different excerpt of a quartet mix. Each part starts exactly one target note within 90 ms either side of the midpoint of that second. For each group identify the first and last part to start its target note. Ignore notes held over from earlier.
+
+The parts are 1 flute, 2 violin, 3 viola, 4 clarinet. The target frequencies in Hz in that order are
+1   794,529,391,166
+2   796,532,263,331
+3   531,333,222,445
+4   897,566,335,220
+5   705,596,445,294
+6   709,444,222,295
+
+Return only one flat JSON array of 12 integers from 1 to 4. Give the earliest and latest part for each group in order.

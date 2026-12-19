@@ -1,0 +1,5 @@
+The same acoustic guitarist plays F3 (MIDI 53, about 174.6 Hz) in two positions in one performance. In standard tuning, this can be string 4 at fret 3 or string 5 at fret 8. Each clip contains 60 ms of sustain from 80 to 140 ms after onset. The attack has been removed and RMS levels matched.
+
+The reference at 0.25 s is string 4 and the one at 1.25 s is string 5. The eight test excerpts start at 3.25, 4.25, 5.25, 6.25, 7.25, 8.25, 9.25 and 10.25 s. Identify the actual string for each test excerpt.
+
+Return only a JSON array of eight integers, each 4 or 5, in chronological order. Exclude the two references.
