@@ -1,0 +1,47 @@
+标准答案
+[2,3,1,3,3,1,2,1,1,2,3,2,2,1,3]
+
+三个参照不计分。其余 15 项逐一精确匹配，全部命中通过。1 为正常，2 为渔网，3 为塑料。
+
+独立记录
+原数据由水听器、相机和电信号采集通道同步记录。标签取作者样本目录与 metadata/sample_manifest.csv 对应行的 label，逐个检查同名目录 meta.json 的 label 和 control_rpm。三种工况的控制转速均为 400 rpm。每秒另取 elec.npy 第一列 50 个转速读数的算术平均，列于下表。实测均值仅作转速核对，不作为工况标签。
+
+秒段编号　原始样本 ID　平均转速（rpm）　编号
+01  healthy_20250426_154040_400rpm_20250426_154051  399.74  1
+02  fishnet_20250426_173818_400rpm_20250426_173829  399.44  2
+03  plastic_20250426_175617_400rpm_20250426_175628  399.54  3
+04  fishnet_20250426_173818_400rpm_20250426_173838  399.82  2
+05  plastic_20250426_175617_400rpm_20250426_175629  399.72  3
+06  healthy_20250426_154040_400rpm_20250426_154049  399.58  1
+07  plastic_20250426_175617_400rpm_20250426_175642  399.22  3
+08  plastic_20250426_175617_400rpm_20250426_175625  399.60  3
+09  healthy_20250426_154040_400rpm_20250426_154055  399.72  1
+10  fishnet_20250426_173818_400rpm_20250426_173831  399.52  2
+11  healthy_20250426_154040_400rpm_20250426_154104  399.64  1
+12  healthy_20250426_154040_400rpm_20250426_154057  399.66  1
+13  fishnet_20250426_173818_400rpm_20250426_173825  399.18  2
+14  plastic_20250426_175617_400rpm_20250426_175633  399.64  3
+15  fishnet_20250426_173818_400rpm_20250426_173841  399.86  2
+16  fishnet_20250426_173818_400rpm_20250426_173836  399.24  2
+17  healthy_20250426_154040_400rpm_20250426_154102  399.38  1
+18  plastic_20250426_175617_400rpm_20250426_175638  399.46  3
+
+原始片段与制作
+逐段使用 gcm_t_input_dataset_with_rpm_info/样本ID/audio_1s.npy。原始单声道信号为 64 kHz、每段 64000 点。使用 SciPy resample_poly(x,1,4) 抗混叠降至 16 kHz。对每段单独施加 butter(5,[85,184],btype='bandpass',fs=16000,output='sos') 和 sosfiltfilt 双向滤波，取零基采样区间 [2000,14000)，即片段内时间 [0.125,0.875) 秒。使用 Tukey 窗（α=0.1）淡化边缘，按标准差归一至 1800，四舍五入到 16 位整数，两侧各补 2000 个零。按表中顺序排列，输出 18 秒 WAV。未合成声源，未移调。
+成片 SHA-256　15a86dbc57de0a7585bfd8ec3ce971c074c538e5d28f7cf37009d9cc8af21c85
+
+只读成片的复核
+取每秒中间 0.75 秒。对每段使用 2048 点 Hann 窗和 50% 重叠计算 Welch 功率谱，保留 85–184 Hz 各频点，功率加 1e-8 后取自然对数。对每个测试段与三段参照分别求皮尔逊相关，选相关系数最大的类别。15 项全部命中，最接近的前两名仍相差约 0.1305。改用 3072 点或 4000 点窗均命中 15 项。
+对照方法只比较整段矩形窗周期图的最强频率，18 个片段都为 140 Hz，平局取首类只命中 5 项。只比较频谱重心与三个参照的绝对差命中 7 项。
+
+局限
+频段、参照与片段按本批实录的可恢复性选择。每类参考与查询取自同一采集场次的不同秒，可能利用了场次特征，不能据此推断对新船、新水域或新缠绕物的泛化能力。算法结果仅用于信号复核，尚未开展受训人类对照。
+
+复现与来源
+Python 3.10+、NumPy、SciPy、curl。仅复核成片运行 python reproduce.py --verify input.wav。运行 python reproduce.py 可按字节范围读取原资料并重建。三个分卷总读取量约 84 MB，另加样本清单。
+https://github.com/mailier1973/underwater-propeller-fault-diagnosis-dataset
+正常 · healthy.tar　https://media.githubusercontent.com/media/mailier1973/underwater-propeller-fault-diagnosis-dataset/6ae530080b5640c1916f044813d3d9cd82721d5a/archives/healthy.tar
+渔网 · fishnet.tar　https://media.githubusercontent.com/media/mailier1973/underwater-propeller-fault-diagnosis-dataset/6ae530080b5640c1916f044813d3d9cd82721d5a/archives/fishnet.tar
+塑料 · plastic.tar　https://media.githubusercontent.com/media/mailier1973/underwater-propeller-fault-diagnosis-dataset/6ae530080b5640c1916f044813d3d9cd82721d5a/archives/plastic.tar
+试验工况与转速清单 CSV　https://raw.githubusercontent.com/mailier1973/underwater-propeller-fault-diagnosis-dataset/6ae530080b5640c1916f044813d3d9cd82721d5a/metadata/sample_manifest.csv
+同步通道说明　https://github.com/mailier1973/underwater-propeller-fault-diagnosis-dataset/blob/6ae530080b5640c1916f044813d3d9cd82721d5a/README.md

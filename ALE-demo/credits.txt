@@ -72,4 +72,90 @@ https://huggingface.co/datasets/PianoVAM/PianoVAM_v1
 CC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/
 截取 0.6 秒的同一演奏。俯拍视频裁至键盘区域，静音转码，另提供对应的单声道无损录音。仅限非商业使用。
 
+ALE-14  听车声查故障
+RashmiKarunarathne, MyDataSet, Hugging Face, 2025.
+https://huggingface.co/datasets/RashmiKarunarathne/MyDataSet
+截取十六个源文件的中央片段，合并声道、重采样、去直流、淡化边缘、调整响度及拼接。数据卡未列明通用再许可，仅供研究演示，其他使用请核实授权。
+
+ALE-15  硬币碰撞辨面额
+羅禾筑、王天佑、王振權，國立東華大學資訊工程系，硬幣聲音辨識（2024）。GitHub 公开项目 yoyoandop/Coin_sound_recognition，版本 2790dc78a802ee968a0365c129332118d09d02f1。
+https://github.com/yoyoandop/Coin_sound_recognition
+https://github.com/yoyoandop/Coin_sound_recognition/tree/2790dc78a802ee968a0365c129332118d09d02f1/Recognition/data
+从 21 份投币录音各取约 4 毫秒，合并左右声道、去均值、加窗、均衡电平并分组排列，实录总时长约 84 毫秒。原仓库未列明通用再许可，仅供研究演示。原始权利归原权利人，另行使用前请核实授权。
+
+ALE-16  回声测麦克风高度
+Yoichi Haneda and Yi Ren (2026). 3D Meshgrid Room Impulse Response Dataset – Part 0 (Raw Measurements). Zenodo. https://doi.org/10.5281/zenodo.19656813
+CC BY 4.0，https://creativecommons.org/licenses/by/4.0/
+取扬声器 1 在同一竖直线上 26 个测点的实测房间脉冲响应。截短、边缘淡化、直达声峰值对齐、逐段调整增益、补静音、打乱次序并量化为单声道 PCM16。房间与设备坐标见 https://yh-audio.github.io/meshgrid-ir.html 。
+
+ALE-17  听水声辨缠绕物
+Ze Yu, Wenfeng Zhao, Jixin Liu, Shuang Gao, Bo He. Quality-aware gated cross-modal transformer for noise-robust underwater propeller fault diagnosis. Mechanical Systems and Signal Processing, 114265 (2026). https://doi.org/10.1016/j.ymssp.2026.114265
+Underwater Propeller Fault Diagnosis Dataset, mailier1973, revision 6ae530080b5640c1916f044813d3d9cd82721d5a.
+https://github.com/mailier1973/underwater-propeller-fault-diagnosis-dataset
+摘取真实水听器录音，降采样、带通滤波、裁切、淡化边缘、匹配电平、重排并补静音。原仓库未列通用再许可，本题仅作研究演示。其他使用请另行核实授权，原始权利归原权利人。
+
+ALE-18  听旋翼辨电流
+Wageesha Nilmini Manamperi, Thushara Abhayapala. Motor Current-Specific Drone Noise Dataset. Zenodo, 2025.
+https://doi.org/10.5281/zenodo.16196947
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从六组电机电流实验的实录中提取第一路，截短、去直流、首尾淡化、统一均方根电平、重排并加静音，转为单声道 PCM16。
+
+ALE-19  四旋翼双转速
+Martin Strauss, Pol Mordel, Victor Miguet, Antoine Deleforge. DREGON: Dataset and Methods for UAV-Embedded Sound Source Localization. IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2018.
+https://doi.org/10.1109/IROS.2018.8593581
+https://dregon.inria.fr/datasets/dregon/
+DREGON 数据页限定个人、教育及学术使用。保留原作者署名及限制。本学术演示取室内自由飞行录音第八路，截取 12 段，去直流、首尾淡化、统一电平、重排、补静音并转为单声道 PCM16。
+
+ALE-20  蝙蝠超声时差
+Laura Stidsholt, Mark Johnson, Kristian Beedholm, Lasse Jakobsen, Kathrin Kugler, Signe Brinkløv, Angeles Salles, Cynthia F. Moss, Peter Teglberg Madsen (2018). Data from: A 2.6‐g sound and movement tag for studying the acoustic scene and kinematics of echolocating bats. Dryad / Zenodo.
+https://doi.org/10.5061/dryad.s1r7qr3
+https://zenodo.org/records/4996412
+CC0 1.0，按 Zenodo 元数据。https://creativecommons.org/publicdomain/zero/1.0/
+使用丹麦南部大学飞行室的九路阵列实录。截取十二个脉冲，保留四路，逐段施加同一跨声道增益，重排并补静音。保留采样值的先后次序，以 12.5 倍时间展开试听。
+
+ALE-21  底噪与电网对时
+G. Hua et al., ENF-WHU Dataset. Detection of electric network frequency in audio recordings – From theory to practical detectors.
+https://github.com/ghua-ac/ENF-WHU-Dataset
+从 H1/003.wav 无损截取并重排，配套 003_ref.wav 用于制作候选记录。未见通用再许可说明，仅供研究演示，其他用途请核实原作者许可。
+
+ALE-22  涡扇录音时间配对
+Fadi Karkafi 与 Mohammed El Badaoui（Safran Tech），Vibroacoustic dataset of DGEN 380 turbofan test bench (snapshots)，Zenodo（2026）。
+https://doi.org/10.5281/zenodo.23578363
+CC BY 4.0，https://creativecommons.org/licenses/by/4.0/
+截取完整导向叶片配置下三路实测麦克风信号，去均值、均衡电平、短淡化、重排并依次导出为单声道 PCM16。每一段保留原始采样率。
+
+ALE-23  摇骰盅猜点数
+公开演示原帖署名 @weiyux2021，原帖位置由转载文章给出。冷月清谈转载页及其视频文件为实际取材来源。
+https://www.xinfinite.net/t/topic/24645
+https://raw.xinfinite.net/wct-cr-img/6e860447b765defe99d284e1422efc2b.mp4
+截取初始朝向和一次摇动，裁掉预测栏，保留摇动时含配乐的混音。未见开放许可，仅作研究演示。另行使用请核实授权。
+
+ALE-24  听撞击猜骰面
+Rasmus Lindahl, DiceBench: A Post-Human Level Benchmark, becose, 2024.
+https://dice-bench.vercel.app/
+https://github.com/mrconter1/dice-bench/tree/main/public/dataset
+https://github.com/mrconter1/dice-bench/blob/main/README.md
+原项目 README 标注 MIT。源文件为公开研究样本，下列文字按该项目 README 链接的 MIT 许可模板列示并注明原作者。摘取八次桌面实掷的画面和声音，缩放、分轨、截短、音频调整电平、补黑屏及静音。录音和画面保持同一顺序。
+
+Copyright (c) 2024 Rasmus Lindahl
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+ALE-25  掷骰声画配对
+Rasmus Lindahl, DiceBench: A Post-Human Level Benchmark, becose, 2024.
+https://dice-bench.vercel.app/
+https://github.com/mrconter1/dice-bench/tree/main/public/dataset
+https://github.com/mrconter1/dice-bench/blob/main/README.md
+原项目 README 标注 MIT。源文件为公开研究样本，下列文字按该项目 README 链接的 MIT 许可模板列示并注明原作者。摘取八次桌面实掷的画面和声音，缩放、分轨、截短、音频调整电平、补黑屏及静音。将八段录音重新排列，视频和音频在各自每秒起始处独立填入。
+
+Copyright (c) 2024 Rasmus Lindahl
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 本套题供研究演示使用。各项素材使用条件不同，请保留署名和修改说明，另行使用前核实相应许可。各原始机构未必参与本次选题。

@@ -1,0 +1,5 @@
+A drone was recorded at six motor current levels of 600, 720, 810, 900, 990 and 1020 mA. Infer the current setting for each test excerpt from rotor noise. Use the in-clip calibration. Each label denotes the supply current level assigned to a recording run.
+
+The 12-second clip has half-second slots. Each contains just 110 ms of real single-microphone audio in the center, normalized to the same RMS level. The first six slots, covering 0–3 s, demonstrate the six currents in ascending order. The following 18 slots use different time windows from those runs in shuffled order. Each current occurs three times.
+
+Return only a flat JSON array of 18 integers in playback order. Report current values in mA, excluding the six references.

@@ -1,0 +1,5 @@
+A turbofan engine is idling on a test bench. Three microphones A, B and C at different positions recorded it simultaneously. The same ten time windows were taken from each microphone. Which excerpts of the nearly steady roar were recorded at the same time?
+
+The mono recording lasts 15 seconds. There is one excerpt every half second. The first five seconds are group A, the next five group B, and the last five group C. Each group has been shuffled independently. Number its excerpts 1 through 10 in playback order. Each excerpt contains 0.4 seconds of recorded audio with 0.05 seconds of silence on either side. The original sample rate is 40,960 Hz. RMS levels were equalized. The microphones capture different propagation paths and reflections.
+
+Return only a flat JSON array of 20 integers. For B1 through B10, give the indices of their matches in A. Then do the same for C1 through C10. Each half of the answer must be a permutation of 1 through 10.

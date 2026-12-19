@@ -1,0 +1,13 @@
+An array of synchronized microphones recorded 12 short echolocation calls from a bat approaching a target. You receive only four channels. Predict the arrival time at each of two withheld microphones E and F relative to the central microphone A, in microseconds.
+
+The microphones lie in a vertical plane. The following pairs are horizontal and vertical coordinates in that plane, in meters. The bat is off the plane. Approximate each call as originating at a point in 3D space. Use a sound speed of 344 m/s.
+Channel 1   A (0, 0)
+Channel 2   B (−1.03, 0)
+Channel 3   C (1.15, 0)
+Channel 4   D (0, 1.03)
+Withheld    E (−0.57, 0)
+Withheld    F (0, −0.39)
+
+The six-second audio has one call in each 0.5-second block. Blocks have been shuffled. The original 250,000 Hz samples are played at 20,000 Hz for audibility, slowing time by 12.5×. The actual physical sample interval is 4 microseconds. Use the original four-channel file. Report signed physical delays in microseconds, positive for arrival later than A and negative for earlier.
+
+Return only a flat JSON array of 24 integers in playback order, E−A and F−A for call 1, then E−A and F−A for call 2, and so on through call 12. Each delay has a tolerance of ±20 microseconds.

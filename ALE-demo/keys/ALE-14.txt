@@ -1,0 +1,33 @@
+标准答案
+[3, 1, 4, 4, 2, 1, 2, 3, 1, 4, 3, 2]
+只评第 5–16 格。每个标签与数据集一致得 1 项，十二项均正确通过。
+
+原始录音与真值
+https://huggingface.co/datasets/RashmiKarunarathne/MyDataSet
+采集者将手机录音分为 healthy、belt_issue、tappet_issue、misfire。依次对应正常、皮带系统异响、气门挺柱异响和失火。标签来自原始资料的文件前缀，并未提供每辆车的故障码、拆检或维修凭据，无法进一步判定失火的具体原因。本题评测已标记场景分类，不用于车辆维修决策。
+
+源文件目录 https://huggingface.co/datasets/RashmiKarunarathne/MyDataSet/resolve/07bb22b36e86762d9b06e3652ea00194b1b89cec/MyDataSet/
+01   healthy_001.wav
+02   belt_issue_001.wav
+03   tappet_issue_053.wav
+04   misfire_048.wav
+05   tappet_issue_042.wav
+06   healthy_009.wav
+07   misfire_019.wav
+08   misfire_009.wav
+09   belt_issue_042.wav
+10   healthy_033.wav
+11   belt_issue_016.wav
+12   tappet_issue_033.wav
+13   healthy_019.wav
+14   misfire_033.wav
+15   tappet_issue_055.wav
+16   belt_issue_026.wav
+
+制作
+每个源文件混为单声道，多相滤波重采样至 16000 Hz。长度为 N 时从零基 (N−2048)//2 起取连续 2048 点。去直流，首尾各 64 点乘正弦平方淡入淡出窗，均方根调至 1800 个 PCM16 单位。每格左补 1600 个零，右补 4352 个零。
+
+成片复核
+取每格有声部分，用 1024 点 Hann 窗、50% 重叠估计 Welch 功率谱。取 60 至 7400 Hz 范围的 44 个对数间隔频带，计算各带平均功率的分贝值并去掉沿频带的均值。与四个参照比较欧氏距离，最近参照命中 12/12。改用 256 或 512 点窗时为 11/12，只比最强频率为 9/12。
+从 48 个备选文件中依匹配稳定性挑选了参照与样本，结果只能复核这道题的信号。数据未逐车划分，设备、车辆或录音环境也可能参与匹配。未做受训人类对照。
+复现需要 Python 3、NumPy、SciPy 和 curl。运行 python reproduce.py 下载并构建。python reproduce.py --verify input.wav 可离线复核。

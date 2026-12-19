@@ -1,0 +1,5 @@
+A quadrotor is flying freely indoors. A single onboard microphone recorded all four motors running simultaneously. Recover the mean speed of the slower and faster rotor pairs in each excerpt, in revolutions per minute (rpm).
+
+The 12-second clip has twelve one-second slots. Each contains a different 0.5-second flight excerpt centered between two 0.25-second silences. Audio plays at the original rate of 44,100 Hz. For each excerpt, first average the rotational speed of each rotor over that half-second and sort the four means. Average the two lower means for the slow pair, and the two higher means for the fast pair. The two rotation frequencies are roughly 69–81 Hz and 81–93 Hz. The recording contains components at rotation frequencies and their harmonics.
+
+Return only a flat JSON array of 24 integers. Give the slow-pair rpm followed by the fast-pair rpm for each excerpt in order. The absolute tolerance is 25 rpm per item against the rounded measured reference.

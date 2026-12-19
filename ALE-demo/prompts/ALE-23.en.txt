@@ -1,0 +1,5 @@
+Exploratory audiovisual task. A single six-sided die is inside the blue cup. Combine its starting orientation with hand motion, the tilt of the cup and impact sounds to predict the upper face when the die comes to rest.
+
+The video and audio last 4 seconds. The first second is a silent close-up before covering the die. A cut leads to one shake with the cup closed. The published soundtrack includes music. Do not mistake the beat for impacts. The reveal is withheld. The edited footage may be insufficient to determine the answer uniquely. Give your best single prediction.
+
+Return only a JSON array of length one containing an integer from 1 through 6.

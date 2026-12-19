@@ -1,0 +1,1 @@
+Use only the silent video. Each second starts with 0.5 seconds of footage followed by black frames. There are eight tabletop rolls, one per second, each with one six-sided die. Predict each most likely upper face at rest. Return only a JSON array of eight integers from 1 to 6 in order. Repetitions are allowed.
