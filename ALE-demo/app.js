@@ -142,6 +142,29 @@ byId('copy').onclick=async()=>{
  catch{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);cap.textContent=document.execCommand('copy')?'已复制':'请手动复制'}
  clearTimeout(timer);timer=setTimeout(()=>cap.textContent='复制题面',1600);
 };
+const srcToggle=byId('sourceToggle');
+function expandSources(on){
+ byId('sourceDetail').hidden=!on;
+ srcToggle.setAttribute('aria-expanded',String(on));
+ srcToggle.querySelector('span').textContent=on?'收起来源':'原始文件 · '+active.originals.length;
+}
+srcToggle.onclick=()=>expandSources(byId('sourceDetail').hidden);
+function showSources(t){
+ const anchor=byId('dataset');
+ anchor.href=t.origin;
+ anchor.querySelector('span').textContent=t.dataset;
+ byId('sourceLocator').textContent=t.locator;
+ byId('sourceBasis').textContent=t.basis;
+ for(const [target,parts] of [['sourceFiles',t.originals],['truthFiles',t.truth]]){
+  byId(target).replaceChildren(...parts.map(([name,url])=>{
+    const a=document.createElement('a');
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent=name+' ↗';
+    return a;
+  }));
+ }
+ expandSources(false);
+}
 function render(t,condition='av'){
  view=condition;
  const extra=variants.find(v=>v.id===t.id&&v.condition===condition);
@@ -164,6 +187,7 @@ function render(t,condition='av'){
  byId('title').textContent=t.title;
  byId('taskId').textContent=t.id+'　/　'+t.label;
  byId('source').href='sources/#'+t.id;
+ showSources(t);
  byId('format').textContent=sound.muted?'仅画面 · 静音':t.format;
  byId('duration').textContent=t.stamp;
  byId('duration').hidden=t.ch>1||t.wav.length>1;

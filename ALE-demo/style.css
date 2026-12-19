@@ -183,3 +183,27 @@ pre{overflow:auto}
 @media(max-width:1050px){.stat{display:none}.tabs{gap:4px}}
 @media(max-width:820px){.tabs{flex-wrap:wrap;gap:3px}.menu{overflow-x:auto}.tabs button{font-size:13px;padding:6px 8px}.compare{gap:6px}.tools{flex-wrap:wrap}}
 @media(max-width:550px){.hero .tools{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}.hero .tools .primary:nth-last-child(3){grid-column:1/-1}.hero .tools a:only-child{grid-column:1/-1}.hero .tools .btn{padding:8px 6px}.compare button{font-size:12px;padding:5px 7px}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{padding:6px 3px;text-align:center}.hero p{line-height:1.65}.menu{position:relative}}
+
+.provenance{background:#f5f5fc;border:1px solid #e6e6f3;padding:11px 15px;border-radius:11px;margin:0 0 16px;overflow-wrap:anywhere;color:var(--text);font-size:14px}
+.originline,.source-downloads{display:flex;gap:8px 14px;align-items:baseline;flex-wrap:wrap}
+.originline>span,.refblock>strong{font-size:13px;color:#595c74;font-weight:570}
+#dataset{flex:1;min-width:120px;font-size:14px;line-height:1.55}
+#dataset svg,.originline button svg{width:14px;height:14px;vertical-align:-2px}
+.originline button{color:var(--main);margin-left:auto;font-size:13px;font-weight:560;white-space:nowrap}
+.originline button[aria-expanded=true] svg{transform:rotate(180deg)}
+#sourceDetail{margin-top:11px;border-top:1px solid #e0e1ed;padding-top:11px}
+#sourceLocator,#sourceBasis{line-height:1.7;color:#494b64}
+.refblock{margin-top:11px;display:grid;grid-template-columns:max-content 1fr;gap:14px;align-items:baseline}
+.refblock .links{gap:4px 16px;margin:0;font-size:13px}
+#truthFiles{margin-top:4px}
+.sourceHint{margin-top:11px;padding-top:9px;border-top:1px solid #e0e1ed;font-size:12px;color:#64667d}
+.source-downloads{margin:16px 0 10px;gap:8px 18px;font-size:14px}
+@media(max-width:640px){
+ .provenance{padding:10px 12px}
+ .originline{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 8px}
+ #dataset{grid-column:1/-1;grid-row:2}
+ #sourceToggle{grid-column:2;grid-row:1}
+ .refblock{grid-template-columns:1fr;gap:4px}
+ .originline>span,.originline button{font-size:12px}
+ .source-downloads{gap:6px 12px;font-size:13px}
+}
