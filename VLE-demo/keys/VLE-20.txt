@@ -1,0 +1,20 @@
+标准答案
+[-4,2,-1,4,1,-3,-2,3,0,-2,1,-4]
+
+逐项精确匹配，全部正确才通过。本题属于科研成像扩展，使用太阳动力学天文台 AIA 的两个极紫外波段所发布的伪彩色视频。时间标尺固定为 NASA 发布短片中的帧序号，不推断观测仪器的绝对曝光时间。
+
+取帧真值
+黄图来自 AIA171A_WholeSun.mp4，红图来自 AIA304A_WholeSun.mp4。两部短片分辨率都是 1080×1080，共 337 帧。以零为首帧，黄图编号为 [133,178,104,219,90,201,149,117,158,124,175,195]。红图编号为 [129,180,103,223,91,198,147,120,158,122,176,191]。每对在完全相同的原始像素范围截取。答案由取帧记录直接相减得到。
+
+交付图复核
+题面给出的是当前弧段观测到的平均横移和近似配准偏差。用红色通道定位暗斑中心，限定局部圆域后对红色强度小于 20 的像素取水平坐标均值。用红图中心减去黄图中心，加 1.4 后除以 2.86。估计值依次为 −4.056、1.981、−0.893、3.778、1.150、−2.738、−1.835、3.024、−0.103、−2.042、0.959、−3.953。四舍五入后 12 项均与取样日志一致。该方法使用了指定的近似配准参数。
+
+复现
+使用 curl、NumPy 和 opencv-python-headless 运行 python reproduce.py。取自
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003940/AIA171A_WholeSun.mp4
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003940/AIA304A_WholeSun.mp4
+
+NASA Scientific Visualization Studio, Tom Bridgman, Venus Transit 2012 from Solar Dynamics Observatory, ID 3940. Data courtesy of NASA/SDO and the AIA science team.
+https://svs.gsfc.nasa.gov/3940/
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+从两部 NASA 发布的科学观测短片截取原分辨率局部并重排。沿用原有伪彩色，仅供科学教育演示。NASA 未参与本题制作。

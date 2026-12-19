@@ -1,0 +1,7 @@
+This video shows eight separate indoor drone flights from one recording, one segment per playback second. Each segment contains 20 consecutive frames in acquisition order. The original time steps can vary. Do not count transitions between segments. The two halves show simultaneous left and right views.
+
+Each rectified view is 480×320 pixels. Optical axes are parallel. Baseline is 0.079621 m. Within each half the principal point is (240,160) and fx = fy = 215 pixels. Horizontal disparity is the left x coordinate minus the corresponding right x coordinate.
+
+For each segment, estimate the net 3D rotation between the first and last camera frames in degrees. Use the minimum single rotation taking the starting camera orientation to the ending orientation, in [0°,180°]. Include rotations around all axes. Do not sum the magnitudes of incremental rotations.
+
+Return only a JSON array of eight numbers in playback order. The absolute tolerance is 6 degrees per item.

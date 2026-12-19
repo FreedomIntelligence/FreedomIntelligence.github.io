@@ -1,0 +1,18 @@
+标准答案（度）
+[50,30,55,45,25,60,40,35]
+
+逐项精确匹配。8 项全对通过。
+
+独立真值与切片
+实验把扬声器放在距阵列 1.5 米的不同角度。参考原始 ZIP 的 Read_Me.txt，取 Segmented_Sound 中 class04（铜钹），按角度目录核对摆位。各角度的第 085 号录音作参考，第 084 号录音作查询。文件名模板为 SoClas_database/Segmented_Sound/class04/class04_AA/class04_AA_NNN.wav，其中 AA 为以度表示的角度，NNN 为录音序号。参考按角度递增，查询依次为 50、30、55、45、25、60、40、35 度。每段从 16 kHz 四通道原声截取采样下标 [800,12800)，时间为 [0.05,0.80) 秒。各槽前后各补 0.125 秒静音。保持各通道之间的相对电平和时延。
+
+成品核验
+按 512 点 Hann 窗、128 点步长，对各段中心 12,000 点取频点下标 12 至 209。计算六对麦克风的归一化互功率谱，比较各查询与参考之间的复相干特征均方距离。各项分别取最近方位，无需一一匹配约束即可得到 8/8。示例和参数曾在这批材料上筛选，结果只用于验证可解性，尚无受训人类实验。
+
+复现
+python reproduce.py 需要 Python 3.10+、NumPy、SciPy 与 curl。按 ZIP 范围读取约 3 MB，核对每个使用的录音成员。python reproduce.py --verify 文件名.wav 可对成品做本地复测。
+原始录音 https://zenodo.org/records/5211296/files/SoClas_database.zip?download=1
+
+Xinyuan Qian, Bidisha Sharma, Amine El Abridi, Haizhou Li. SLoClas: A Database for Joint Sound Localization and Classification. Zenodo, 2021. https://doi.org/10.5281/zenodo.5211296
+相关论文 https://arxiv.org/abs/2108.02539
+Zenodo 标示 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），作者同时注明仅供研究用途。本示例用于研究。保留原四通道与采样率，短时截取、逐段整体增益归一、边界淡化、重排并补静音。

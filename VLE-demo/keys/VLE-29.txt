@@ -1,0 +1,25 @@
+标准答案
+[69,35,88,50,103,56,40,60]
+按顺序逐项核对车速，八项全对通过。每个数在题面给定的列表中恰好出现一次。
+
+独立真值
+原始压缩包 https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/Peugeot307.zip
+说明 https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/%20Description%20%28audio%2Bannotations%29.pdf
+每段取自 Peugeot307/Peugeot307_车速.wav，同名 TXT 的第一列为车速（km/h），第二列是通过相机时刻的人工近似定位（秒）。只以实验记录的巡航控制速度判分。人工时刻只用于切片。
+
+组　车速　定位时刻　WAV 左闭右开区间（秒）
+1　69　4.85　[4.10, 5.90)
+2　35　5.55　[4.80, 6.60)
+3　88　4.94　[4.19, 5.99)
+4　50　5.18　[4.43, 6.23)
+5　103　5.86　[5.11, 6.91)
+6　56　5.45　[4.70, 6.50)
+7　40　5.02　[4.27, 6.07)
+8　60　6.33　[5.58, 7.38)
+
+处理与复核
+左右声道取均值后作 350–12000 Hz 零相位带通，保留 48 kHz 时基。每段统一均方根电平，首尾各淡化 10 毫秒，补静音后转 16 位 PCM。成品中提取 6400–11000 Hz 能量包络，按 10 毫秒分块、50 毫秒标准差的高斯核平滑，统计超过各自峰值 20% 的块数。所得 74、118、62、93、55、85、101、79。按持续时间从长到短匹配从慢到快的车速，八项均符合记录。样本和分析频带在制作中筛选过，这个结果仅说明当前片段可解，不能外推至任意路况。
+运行 python reproduce.py 分段下载并重建。已有 input.wav 可运行 python reproduce.py --verify 复测，无需联网。依赖 Python 3.10+、NumPy、SciPy、curl。
+Slobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.
+https://slobodan.ucg.ac.me/science/vs13/
+研究样例截取八段短时过车声，混为单声道、带通滤波、匹配响度、淡化边缘、重排并补静音。原站未列通用开放转载许可，原始作品权利归权利人。另行使用请先核实授权。

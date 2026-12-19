@@ -1,0 +1,6 @@
+Six silent views show independent strikes at different locations on the same metal tool. Each panel contains 30 frames of original-speed footage lasting one second. Use wrist and striker motion, contact and rebound to classify peak contact force for each impact.
+
+1  Peak force below 5 N
+2  Peak force at least 5 N
+
+Read the top row and then the bottom row, left to right in each. Return only a JSON array of six integers, each 1 or 2.

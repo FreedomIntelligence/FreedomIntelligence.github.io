@@ -1,0 +1,3 @@
+The silent video contains two rows of four panels. Each is a different real pass by the same car approaching a stationary camera on the same road at constant speed. Brightness represents the absolute difference from the clear road in the same recording. Spatial scale is consistent. Each panel contains 22 consecutive original-speed frames at about 29.97 fps. Starting positions may differ.
+
+The cruise-control speeds are 35, 43, 50, 59, 69, 79, 88, 94 km/h, each used exactly once. Return only a JSON array of eight integers, reading the top row from left to right and then the bottom row from left to right.

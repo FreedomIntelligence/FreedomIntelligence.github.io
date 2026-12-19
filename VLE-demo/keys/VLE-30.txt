@@ -1,0 +1,39 @@
+标准答案（度）
+[-53,50,-11,-88,39,80,-12,89,63,-7,-8,45,55,59,85,-39,84,-47,64,89]
+
+每项与上述参考整数绝对差 ≤7° 计 1 项，20 项全对通过。正值向右。
+
+真值和切片
+LOCATA dev.zip 中的 dev/task6/recording6/dummy/。输入只使用 audio_array_dummy.wav。原始阵列音频首采样与位置首行同为 19:20:26.465。先用 VAD_dummy_talker1/2 确认主说话人活动占比超过 45%，另一人低于 2%，再用两条 audio_source_talker 近讲录音确认主说话人的 RMS 大于另一人的 1.25 倍。由 position_source_talker 和 position_array_dummy 的光学定位记录，在各个时刻以说话人坐标减去阵列中心坐标，将行向量右乘该时刻的阵列旋转矩阵，得到头部坐标。对局部 x（向右）和 y（向前）取 atan2(x,y)，转换为度。每段内所有采样时刻的角度算术平均后取最近整数。每段角度跨度低于 10°。
+
+原始起止时刻（秒，左闭右开）　说话人　平均角　参考整数　发声占比
+ 18.4 18.65   2   -53.351    -53   1.000
+ 25.2 25.45   1    50.107     50   1.000
+ 15.5 15.75   2   -11.017    -11   1.000
+ 50.8 51.05   2   -87.805    -88   1.000
+ 41.4 41.65   2    39.261     39   1.000
+  1.7  1.95   1    80.223     80   1.000
+ 60.5 60.75   2   -12.441    -12   0.471
+  7.2  7.45   1    89.271     89   0.991
+ 52.5 52.75   1    62.677     63   0.988
+ 15.2 15.45   2    -6.913     -7   0.768
+ 11.9 12.15   2    -8.234     -8   1.000
+ 38.8 39.05   1    44.829     45   0.494
+ 25.6 25.85   1    55.037     55   1.000
+ 36.0 36.25   1    58.868     59   0.556
+  2.9  3.15   1    84.700     85   1.000
+  9.0  9.25   2   -38.678    -39   1.000
+  2.6  2.85   1    84.019     84   1.000
+ 18.1 18.35   2   -47.337    -47   0.719
+ 29.0 29.25   1    63.974     64   0.776
+  7.7  7.95   1    89.357     89   1.000
+
+成片核验
+每槽中段 12,000 点，分别合并两耳内部的两个通道，计算 300–2800 Hz 广义互相关相位变换，峰值时延按八倍插值，再以经验最大时延 30.5 个采样估计角度。成品预测为 [-49,49,-8,-90,36,76,-10,90,65,-5,-8,43,53,60,90,-38,83,-42,65,90]，最大误差 5°。选段及参数用过此记录，仅说明这些片段包含可恢复的线索。未做跨场景盲测或受训人类实验。
+
+复现
+python reproduce.py 需要 Python 3.10+、NumPy、SciPy 与 curl，从 https://zenodo.org/records/3630471/files/dev.zip?download=1 分段读取约 32.51 MB。python reproduce.py --verify 文件名.wav 只复测本地成品。
+
+Christine Evers, Heinrich Loellmann, Heinrich Mellmann, Alexander Schmidt, Hendrik Barfuss, Patrick A. Naylor, Walter Kellermann. Data Corpus for the IEEE-AASP Challenge on Acoustic Source Localization and Tracking (LOCATA), Zenodo, 2020. https://doi.org/10.5281/zenodo.3630471
+Contains information from LOCATA made available under the Open Data Commons Attribution License (ODC-By). https://opendatacommons.org/licenses/by/1-0/
+数据库许可按发布页标示。四通道录音短时截取、同增益归一、淡入淡出、重排、补静音及转为 16 位 PCM。保留各通道间的相对电平和相位。

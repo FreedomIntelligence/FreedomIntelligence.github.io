@@ -1,0 +1,7 @@
+The four tiles contain separate real handheld camera clips, each 640×320 pixels with 10 frames. Both translation and rotation occur. For each tile estimate the relative rotation vector from the first to the last frame.
+
+Use camera coordinates with x right, y down, z forward. For a static point in space let P_last = R P_first + t relate its first- and last-frame camera coordinates. Report the Rodrigues rotation vector of R in degrees. Its direction is the right-handed rotation axis and its norm is the shortest rotation angle. Do not use Euler angles.
+
+For each tile the origin is its top-left pixel. The intrinsics in pixels are fx=517.3, fy=516.5, cx=318.6, cy=103.3. OpenCV distortion coefficients (k1,k2,p1,p2,k3)=(0.2624,-0.9531,-0.0054,0.0026,1.1633).
+
+List the x, y, z components in that order for top left, top right, bottom left and bottom right. Return only a flat JSON array of 12 numbers. Each component must be within 0.90 degrees.

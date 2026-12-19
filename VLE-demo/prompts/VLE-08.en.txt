@@ -1,0 +1,3 @@
+The red sand in this sloping chute was supplied at three mass flow rates. The four rows of three tiles play simultaneously. Each tile shows only a central patch of the moving sand, excluding the funnel and the full channel edges. The first row contains known references. From left to right, levels 1, 2 and 3 correspond to 7.7, 17.0 and 27.0 g/s.
+
+Classify the other nine clips. All tiles have the same crop, spatial scale and timing. Each retains 40 consecutive source frames played at 20 fps. Look at subtle motion in the granular texture. Starting with the second row, read left to right and top to bottom. Return only a JSON array of nine integers, each 1, 2 or 3. Exclude the first row.

@@ -1,0 +1,7 @@
+Six excerpts come from three real container-handling trials. Two non-overlapping windows come from each trial. Distinguish these conditions from container motion, rubbing, and granular impacts.
+
+1  An empty plastic cup.
+2  Rice being poured into a stemmed glass. The target level for the trial is 50%.
+3  A person moving with an opaque tea box filled to 90% with pasta.
+
+The 6-second recording contains one level-normalized, 560 ms single-microphone excerpt centered in each second. Return only a JSON array of six integers in chronological order, using 1, 2 or 3.

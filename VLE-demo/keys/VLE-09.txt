@@ -1,0 +1,21 @@
+标准答案
+[4,1,5,3,2]
+
+从左至右的名义激振频率为 13.7、10.6、14.8、12.7、11.6 Hz。每项按候选编号精确匹配，五项全部正确通过。
+
+独立真值
+原作者在补充影片 1–5 的说明中分别列出激振频率 10.6、11.6、12.7、13.7、14.8 Hz 以及对应的次谐波现象。题面中各竖条依次来自影片 4、1、5、3、2。相机记录速率为 120 fps。各片按解码帧号而非播放器秒数截取从零起算的 82 至 189 帧，含首尾共 108 帧。裁剪左上角均为 (892,526)，各保留 200×400 像素，格间分隔宽 4 像素。成片 30 fps，播放时间为实验时间的四倍。画面只覆盖液槽的一部分，不能直接数出完整波形的波瓣数。
+
+成片复核
+每条沿空间两轴每 4 个像素取一个点，按 120 fps 计算物理时间。对每个采样点拟合常数项和一个正弦、余弦对，拟合频率为候选驱动频率的一半。从 10.1 至 15.4 Hz 以 0.01 Hz 步长扫描驱动频率，选取解释总能量最高的一项。成片估计值依次约为 13.79、10.60、14.81、12.69、11.59 Hz，按最近名义值判定为五项全对。第一个竖条的估计与原始设置相差约 0.09 Hz，不能将拟合值当作激振台直接测量结果，因此只考名义频率配对。
+
+在空目录中运行 python reproduce.py 可重建、核验，依赖 Python、NumPy、curl 和 FFmpeg。下列原始影片按发布次序列出。
+https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup001.m4v
+https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup002.m4v
+https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup003.m4v
+https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup004.m4v
+https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup005.m4v
+Alessandro Bongarzone, Baptiste Jouron, Francesco Viola, François Gallaire. A revised gap-averaged Floquet analysis of Faraday waves in Hele-Shaw cells. Journal of Fluid Mechanics, supplementary movies 1–5.
+https://doi.org/10.1017/jfm.2023.986
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+从五段实验录像截取液面局部，灰度化、重排、并排拼接，统一为 30 fps 并静音转码。改编片沿用 CC BY 4.0。

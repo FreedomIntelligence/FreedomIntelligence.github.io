@@ -1,0 +1,5 @@
+The static panel contains five rows and three columns of real photographs. Each row shows one style of vessel under three different conditions, exactly once each. The vessel is empty, filled with water to 50% of capacity, or filled to 90%. Camera angle, hand occlusion and background vary.
+
+Infer each filling condition from refraction, the meniscus, highlights and vessel shape. A fraction of volume need not equal a fraction of height.
+
+Read top to bottom and left to right within each row. Return only a flat JSON array of 15 integers, each 0, 50 or 90. The video repeats a single panel.

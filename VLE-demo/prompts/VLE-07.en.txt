@@ -1,0 +1,10 @@
+The same professional batter hits two pitches in the same ballpark. Window 1 is on the left and window 2 on the right. Each shows 35 frames at the original 59.94 fps. Brightness represents the absolute difference from the local static background at the same pixel. The ball can form a streak. Frame zero does not indicate a common release event.
+
+For each quantity, identify the window with the greater value. The two alternatives for each item are unordered.
+1. Pitch release speed (94.3 or 99.0 mph)
+2. Exit velocity from the bat (108.8 or 117.9 mph)
+3. Initial launch angle of the hit above horizontal (24° or 31°)
+4. Height of the incoming ball above the ground at the reference plane about 50 ft from home plate (5.45 or 6.18 ft)
+5. Absolute horizontal deviation of the hit from straightaway center, using the official field sectors (center field or left field)
+
+Return only a JSON array of five integers in order, each 1 or 2.

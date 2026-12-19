@@ -1,0 +1,22 @@
+标准答案（毫米）
+[871,940,1420,894,1005,1022,874,990]
+
+答案取整后逐项允许 ±20 毫米。要求八项全对。相机光轴深度与直线距离不同。
+
+真值
+使用 Freiburg 1 XYZ 序列的 rgb/1305031119.047172.png 和 rgb/1305031119.715232.png，横拼为 1280×480。仅第一张的顶部 58 行置黑。第一帧对应的独立红外深度图为 depth/1305031119.047180.png，时间差约为 8 微秒。深度图已配准到 RGB，原始读数除以 5 得毫米，八个 9×9 区域的中位数依次为 871.4、939.8、1420.4、893.6、1005.2、1022.2、873.6、990.2。向模型提供相机内参与由 groundtruth.txt 两个最近时刻的运动捕捉位姿计算的相对外参，未提供深度图。
+
+信号复核
+在左图每个目标周围取 13×13 像素，按题给内外参将以 2 毫米为步长的候选深度投影到右图，用归一化互相关寻找对应位置。仅凭成图和标定得到 872、948、1424、902、1014、1038、888、996 毫米。最大偏差 16 毫米。各点按深度有效性与可匹配性选取。该测试核验在标定条件下的可恢复性，未测试受训人类。
+
+复现
+原始下载 https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz
+格式与内参 https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats
+在配有 curl、NumPy、SciPy 和 opencv-python-headless 的 Python 3.10+ 环境运行 python reproduce.py。脚本仅从压缩包中读取所需文件。
+
+来源与许可
+J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012. TUM RGB-D, Freiburg 1 XYZ.
+https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download
+https://www.eth3d.net/slam_datasets
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+选取原始 RGB 帧，遮去第一帧上部人物区域，左右无损拼接。

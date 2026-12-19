@@ -1,0 +1,5 @@
+Identify the glass in each of eight water-pouring recordings. The net internal heights of the four glasses are 70, 90, 95 and 130 millimeters. Each occurs exactly twice in the test. Pouring rates may differ between takes.
+
+The first 8 seconds contain one reference every 2 seconds, ordered by the listed heights. Starting at 8 seconds, there are eight consecutive 4.5-second test slots, each containing a 4-second recording with 0.25 seconds of silence at either end. Reference and test segments do not overlap.
+
+Return only a JSON array of eight integer heights in millimeters, in test playback order. Identical values denote the same glass.

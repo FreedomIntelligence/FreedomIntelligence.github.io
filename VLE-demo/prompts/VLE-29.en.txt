@@ -1,0 +1,3 @@
+The same car passes a stationary microphone eight times, each time at constant speed on the same road. The 16-second mono file has eight two-second slots. Each contains 1.8 seconds of original-speed audio with 0.1 seconds of silence on each side. Levels have been matched. The closest approach need not coincide with the center of a slot.
+
+The speeds in km/h are 35, 40, 50, 56, 60, 69, 88, 103. Use each exactly once. Return only a JSON array of eight integers in recording order.

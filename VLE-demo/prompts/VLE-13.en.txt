@@ -1,0 +1,3 @@
+Five excerpts show the same violinist. Each is cropped into two disjoint regions. A central strip is missing. The five top panels show where the bow tip passes and the five bottom panels show where the bow hand passes. Each panel plays 27 original-speed frames simultaneously. The tip or hand can briefly leave its region.
+
+The rows have been shuffled separately. Use motion direction, rhythm and reversals to match top and bottom panels from the same time. Number each row from 1 to 5 left to right. Return only a flat JSON array of the corresponding bottom indices in top-row order. Use each index once.

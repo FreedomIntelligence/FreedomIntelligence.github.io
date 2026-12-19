@@ -1,0 +1,3 @@
+Red sand moves horizontally from left to right in the original close-up recording. Twelve vertical strips were cut from the flowing region, shuffled and played simultaneously. Each strip is 48 pixels wide. A 30-pixel gap between each pair of originally adjacent strips was removed. The black bars are only separators. All strips preserve the same rows, orientation and 60 consecutive source frames, in exact synchronization.
+
+Number the displayed strips 1 through 12 from left to right. Recover their original order from upstream to downstream. Grain texture moves downstream between consecutive frames. Return only a JSON array of twelve integers. The first entry must be the current index of the strip that was originally farthest upstream. Use each index exactly once.

@@ -1,0 +1,10 @@
+This video shows eight separate indoor drone flights from one recording, one segment per playback second. Each segment contains 20 consecutive frames in acquisition order. The original time steps can vary. Do not count transitions between segments. The two halves show simultaneous left and right views.
+
+Each rectified view is 480×320 pixels. Optical axes are parallel. Baseline is 0.079621 m. Within each half the principal point is (240,160) and fx = fy = 215 pixels. Horizontal disparity is the left x coordinate minus the corresponding right x coordinate.
+
+Match the 3D path length flown from the first to the last frame of each segment to one of the following candidates in metres. Integrate along the flight path, allowing for turns.
+
+1 = 0.70, 2 = 1.33, 3 = 1.67, 4 = 2.16
+5 = 2.70, 6 = 3.10, 7 = 3.86, 8 = 4.38
+
+Return only a JSON array of eight candidate IDs in playback order. Use each integer from 1 to 8 exactly once.

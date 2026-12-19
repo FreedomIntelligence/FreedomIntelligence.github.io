@@ -1,0 +1,5 @@
+These six recordings are from an observation tower in a forest. Estimate the dominant sway frequency in Hz of the pine tree at the center of each view. The clips are approximately 30 seconds long and play at their original speed. Each tile is 128×192 pixels. Focus on its central 30×80 pixels to suppress other trees. Search in the 0.20–0.45 Hz band.
+
+The reference is the dominant sway frequency measured by a separate trunk-mounted accelerometer over 30 minutes centered on the start of each recording. The short video is a sample of this persistent characteristic. Some views may show the same tree. Values may repeat.
+
+Return only a JSON array of six numbers to three decimal places, left to right across the first row and then the second row. Each absolute error must be at most 0.016 Hz.

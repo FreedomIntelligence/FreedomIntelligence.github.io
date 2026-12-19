@@ -1,5 +1,7 @@
 'use strict';
 const rubrics = JSON.parse(document.getElementById('rubric').textContent);
+const visual = new Set(JSON.parse(document.getElementById('vision-ids').textContent));
+const scope = document.getElementById('scope');
 const field = document.getElementById('pred');
 const result = document.getElementById('result');
 function evaluate(p, r) {
@@ -27,18 +29,24 @@ document.getElementById('mark').onclick = () => {
     const pred = JSON.parse(field.value);
     if (!pred || Array.isArray(pred) || typeof pred !== 'object') throw new Error();
     let points = 0;
-    const lines = Object.entries(rubrics).map(([id,r])=>{
+    const entries = Object.entries(rubrics).filter(([id])=>scope.value==='all'||(scope.value==='vision'&&visual.has(id))||(scope.value==='other'&&!visual.has(id))||(scope.value==='answered'&&pred[id]!=null));
+    if(!entries.length){result.textContent='此范围内尚无可评分的答案。';return;}
+    const lines = entries.map(([id,r])=>{
       const [s,n] = evaluate(pred[id],r);
       points += Number(s===n);
       return id + '　' + s + ' / ' + n + (pred[id]==null ? '　未答' : s===n ? '　通过' : '　未通过');
     });
     result.style.whiteSpace = 'pre-line';
-    result.textContent = '整题得分　'+points+' / 5\n'+lines.join('\n');
+    result.textContent = '整题得分　'+points+' / '+entries.length+'\n'+lines.join('\n');
   } catch {
     result.textContent = '无法解析，请按模板填写以题号为键的 JSON 对象，检查引号和逗号。';
   }
 };
 document.getElementById('reset').onclick = () => {
   field.value = field.defaultValue;
+  scope.value='all';
   result.hidden = true;
 };
+
+scope.onchange=()=>{if(!result.hidden)document.getElementById('mark').click();};
+field.addEventListener('input',()=>{result.hidden=true;});
