@@ -1,0 +1,5 @@
+The eight panels are genuine time-lapse observations of the same star at different epochs. An unresolved planet transits the star once in each panel, lowering total stellar brightness by roughly 1–2%. Estimate the frame nearest the center of symmetry of each transit. The darkest individual frame can be affected by noise.
+
+Each 120×120 panel contains 6×6 actual detector samples, each enlarged to a 20×20 square using a fixed intensity scale. All panels contain 300 consecutive exposures sampled about 58.85 s apart. The transit lasts about 110 frames with unobscured observations on both sides.
+
+Read the four top panels from left to right, then the four bottom panels. Count frames from 1. Return only a flat JSON array of eight integers. Tolerance is three frames per answer.

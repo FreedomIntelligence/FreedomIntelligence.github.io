@@ -1,0 +1,5 @@
+Each quadrant shows a small patch of forehead from a separate real RGB recording. All four clips run at their original speed for 24 seconds at 9 frames per second. Each 96 × 48 source patch has been enlarged by a factor of two in each dimension.
+
+Using the video alone, estimate the mean heart rate in beats per minute (bpm) for each quadrant over these 24 seconds. The reference is the arithmetic mean of finger pulse oximeter readings logged every three seconds during the corresponding window.
+
+Return only a flat JSON array of four numbers in this order — top left, top right, bottom left, bottom right. Decimals are allowed. All four estimates must be within 3 bpm of their respective references, inclusive.

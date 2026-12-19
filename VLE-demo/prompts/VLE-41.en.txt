@@ -1,0 +1,5 @@
+An aerial camera recorded striped marlin attacking a school of Pacific sardines. Many short-lived silver highlights appear on the sea surface. The video contains a 4-by-4 grid. Each panel is 288 pixels wide and 216 pixels tall, showing ten consecutive frames at a common display rate of 10 fps. Some panels have their original frame order reversed.
+
+The selection criterion is that in chronological order, after removing the common translation, highlights that can be tracked between adjacent frames exhibit a very weak average expansion. Individual highlights appear and vanish. Do not assume that every glint is a distinct fish. Use the collective motion to infer each panel's time direction.
+
+Return only a flat JSON array of 16 integers, left to right within each row and rows top to bottom. Use 0 for chronological and 1 for reversed.

@@ -1,0 +1,1284 @@
+[
+  {
+    "id": "VLE-01",
+    "title": "和弦里，哪一键最后响起？",
+    "modality": "av",
+    "name": "PianoVAM v1.2",
+    "origin": "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1",
+    "media": [
+      [
+        "俯拍原视频 MP4",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Video/2024-02-14_19-10-09.mp4"
+      ],
+      [
+        "独立录音 WAV",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Audio/2024-02-14_19-10-09.wav"
+      ]
+    ],
+    "truth": [
+      [
+        "同步演奏 MIDI",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/MIDI/2024-02-14_19-10-09.mid"
+      ],
+      [
+        "琴键事件 TSV",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/TSV/2024-02-14_19-10-09.tsv"
+      ]
+    ],
+    "locator": "录制编号 2024-02-14_19-10-09，截取 6.500 至 7.100 秒。使用同步 MIDI 的 Note On 时刻与 TSV 事件表交叉核对。",
+    "ground_truth": "同步 MIDI 与事件表",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-01.txt",
+    "credits": "01  PianoVAM v1.2 · ISMIR 2025\nYonghyun Kim, Junhyung Park, Joonhyung Bae, Kirak Kim, Taegyun Kwon, Alexander Lerch, Juhan Nam.\nhttps://huggingface.co/datasets/PianoVAM/PianoVAM_v1\nCC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/\n截取 0.6 秒的同一演奏。俯拍视频裁至键盘区域，静音转码，另提供对应的单声道无损录音。仅限非商业使用。"
+  },
+  {
+    "id": "VLE-02",
+    "title": "无声的包装袋在「唱」什么？",
+    "modality": "video",
+    "name": "MIT Visual Microphone",
+    "origin": "https://data.csail.mit.edu/vidmag/VisualMic/",
+    "media": [
+      [
+        "卷帘快门原片 AVI",
+        "https://data.csail.mit.edu/vidmag/VisualMic/RollingShutter/KitKat-60Hz-RollingShutter-Mary_MIDI-input.avi"
+      ]
+    ],
+    "truth": [
+      [
+        "实验播放音频 WAV",
+        "https://data.csail.mit.edu/vidmag/VisualMic/RollingShutter/KitKat-60Hz-RollingShutter-Mary_MIDI-input.wav"
+      ]
+    ],
+    "locator": "Rolling Shutter 组的 KitKat-60Hz-RollingShutter-Mary_MIDI-input。八个时间窗各取连续 22 帧，真值取自原始播放音频。",
+    "ground_truth": "实验播放音频",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-02.txt",
+    "credits": "02  The Visual Microphone: Passive Recovery of Sound from Video · SIGGRAPH 2014\nAbe Davis, Michael Rubinstein, Neal Wadhwa, Gautham J. Mysore, Frédo Durand, William T. Freeman.\nhttps://data.csail.mit.edu/vidmag/VisualMic/\n卷帘快门实验录像。取包装袋边缘的 8 个窄条时间窗，重排拼接、去声转码。仅作研究示例。原项目页未标明原片的通用再许可，权利归原权利人，另行使用前请核实授权。"
+  },
+  {
+    "id": "VLE-03",
+    "title": "同一个音，弹的是哪根弦？",
+    "modality": "audio",
+    "name": "GuitarSet v1.1.0",
+    "origin": "https://zenodo.org/records/3371780",
+    "media": [
+      [
+        "单麦录音包",
+        "https://zenodo.org/records/3371780/files/audio_mono-mic.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "JAMS 标注包",
+        "https://zenodo.org/records/3371780/files/annotation.zip?download=1"
+      ],
+      [
+        "原始六弦分轨",
+        "https://zenodo.org/records/3371780/files/audio_hex-pickup_original.zip?download=1"
+      ],
+      [
+        "去串音六弦分轨",
+        "https://zenodo.org/records/3371780/files/audio_hex-pickup_debleeded.zip?download=1"
+      ]
+    ],
+    "locator": "曲目 02_SS2-88-F_solo，取 _mic.wav 中单音的延音段。弦号依据 .jams 的 note_midi 声源字段，用两套六弦分轨复核。",
+    "ground_truth": "六路分弦拾音器与 JAMS 标注",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-03.txt",
+    "credits": "03  GuitarSet v1.1.0 · Zenodo 2019\nQingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou Ye, Juan P. Bello.\nhttps://doi.org/10.5281/zenodo.3371780\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n单麦录音截短、去直流、边界淡化、响度调整、重排并补静音。"
+  },
+  {
+    "id": "VLE-04",
+    "title": "看小艇起伏，测出入射波频率",
+    "modality": "video",
+    "name": "CNR-INM CK14-e 系泊试验",
+    "origin": "https://zenodo.org/records/17315035",
+    "media": [
+      [
+        "GoPro 视频包",
+        "https://zenodo.org/records/17315035/files/ck14gopro_videos.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "波高仪 MAT 数据",
+        "https://zenodo.org/records/17315035/files/ck14postprocessed.zip?download=1"
+      ],
+      [
+        "船载姿态与探针原始数据",
+        "https://zenodo.org/records/17315035/files/ck14rawdata.zip?download=1"
+      ]
+    ],
+    "locator": "源片 GH010196.MP4，取 200 至 370 秒间的四段。读取 ck14pp_c18_1 至 _4 的 Kenek_fwd 波高仪通道，用船载俯仰角对时。",
+    "ground_truth": "船前方独立波高仪",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-04.txt",
+    "credits": "04  Data from moored tests on Codevintec CK14-e at CNR-INM \"Emilio Castagneto\" towing tank · Zenodo 2025\nGiorgio Palma, with Ivan Santic, Matteo Diez and Andrea Serani.\nhttps://doi.org/10.5281/zenodo.17315035\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n四段实拍经截取、裁剪、静音、重排、四格拼接、加字母和转码，保持原速。"
+  },
+  {
+    "id": "VLE-05",
+    "title": "两只鸟的叫声相差多少毫秒？",
+    "modality": "audio",
+    "name": "TwoRadioBirds",
+    "origin": "https://zenodo.org/records/7253729",
+    "media": [
+      [
+        "麦克风与传感器原始包",
+        "https://zenodo.org/records/7253729/files/TwoRadiobirds.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "同包双鸟独立传感器与发声标注",
+        "https://zenodo.org/records/7253729/files/TwoRadiobirds.zip?download=1"
+      ]
+    ],
+    "locator": "b8p2male-b10o15female_aligned 目录，2018-08-22 的 87、89 号 W64。用该日 female_voc 和 male_voc 两个 CSV 核对。",
+    "ground_truth": "两只鸟的背部振动传感器与校订标注",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-05.txt",
+    "credits": "05  Multimodal Birds Song Dataset: TwoRadioBirds v1 · Zenodo 2022\nRichard H. R. Hahnloser.\nhttps://doi.org/10.5281/zenodo.7253729\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n取笼内麦克风通道，按组截取原始实录，带通滤波、边界淡化、增益调整、重排并补静音。"
+  },
+  {
+    "id": "VLE-06",
+    "title": "三个机位里，哪段液流与左上角同步？",
+    "modality": "video",
+    "name": "NORCE Test 10 · Block C",
+    "origin": "https://zenodo.org/records/19432056",
+    "media": [
+      [
+        "机位 0 高速原片",
+        "https://zenodo.org/records/19432056/files/Test10_Cam0_HighSpeed.mp4?download=1"
+      ],
+      [
+        "机位 1 高速原片",
+        "https://zenodo.org/records/19432056/files/Test10_Cam1_HighSpeed.mp4?download=1"
+      ],
+      [
+        "机位 2 高速原片",
+        "https://zenodo.org/records/19432056/files/Test10_Cam2_HighSpeed.mp4?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "原实验同步说明",
+        "https://zenodo.org/records/19432056"
+      ],
+      [
+        "对时基准机位原始时间轴",
+        "https://zenodo.org/records/19432056/files/Test10_Cam0_HighSpeed.mp4?download=1"
+      ]
+    ],
+    "locator": "Test10_Cam0、Cam1、Cam2 同步录制于 120 fps。沿三路共用时间轴，以原始帧号核对各窗口。",
+    "ground_truth": "NORCE Test 10 同步三机位录像的原始帧号和裁剪记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-06.txt",
+    "credits": "VLE-06  三机位液流对时\nAvar Lalo, Kasper Maeland, Miguel Jose Martins Ferreira. Supplementary videos for Test 10 (Block C), NORCE, v1, Zenodo (2026).\nhttps://doi.org/10.5281/zenodo.19432056\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n对三个同步机位作裁剪、灰度化、缩放、等间隔抽帧与重排，拼接后以 12 fps 静音转码。改编片沿用 CC BY 4.0。"
+  },
+  {
+    "id": "VLE-07",
+    "title": "来球更快，击出也更快吗？",
+    "modality": "video",
+    "name": "MLB Statcast",
+    "origin": "https://www.mlb.com/statcast",
+    "media": [
+      [
+        "6 月 10 日原片 MP4",
+        "https://mlb-cuts-diamond.mlb.com/FORGE/2025/2025-06/10/210929fd-2c26cbbf-53b22f61-csvm-diamondgcp-asset_1280x720_59_4000K.mp4"
+      ],
+      [
+        "6 月 11 日原片 MP4",
+        "https://mlb-cuts-diamond.mlb.com/FORGE/2025/2025-06/11/4c755dfe-312fed40-eb81bdd1-csvm-diamondgcp-asset_1280x720_59_4000K.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "场次 777572 逐球记录",
+        "https://statsapi.mlb.com/api/v1.1/game/777572/feed/live"
+      ],
+      [
+        "场次 777551 逐球记录",
+        "https://statsapi.mlb.com/api/v1.1/game/777551/feed/live"
+      ]
+    ],
+    "locator": "2025 年 6 月 10、11 日，打者 592450。两段原片分别取第 273–307 帧和 253–287 帧，以比赛 JSON 内 pitchData 和 hitData 核对。",
+    "ground_truth": "MLB Statcast 逐球追踪及官方击球区记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-07.txt",
+    "credits": "VLE-07  棒球来球与离棒\nMLB / Statcast，2025 年 6 月 10 日与 11 日的两次打击。https://www.mlb.com/statcast\n仅取各 35 帧局部作静态背景差分，去声、屏蔽比分、并排显示。仅用于运动测量研究示例，不含原转播连续画面或解说。原素材权利归原权利人，未见通用开放许可。原视频链接和数值核对见评测者材料，另行使用请先确认授权。"
+  },
+  {
+    "id": "VLE-08",
+    "title": "只看沙流中心，能认出每秒进了多少沙吗？",
+    "modality": "video",
+    "name": "Rocha 等 · 颗粒流实验",
+    "origin": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/selfchannelisation-and-levee-formation-in-monodisperse-granular-flows/603350CAA781E16A918A4394A404482E",
+    "media": [
+      [
+        "补充影片 3 · MP4",
+        "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0022112019005184/resource/name/S0022112019005184sup003.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "补充影片 3 的进料设定说明",
+        "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/selfchannelisation-and-levee-formation-in-monodisperse-granular-flows/603350CAA781E16A918A4394A404482E#:~:text=Rocha%20et%20al.%20supplementary%20movie%203"
+      ]
+    ],
+    "locator": "Supplementary Movie 3，原片 12 至 122 秒间三个稳定期共取十二个窗口，每窗连续 40 帧。进料设定见原作者的影片说明。",
+    "ground_truth": "Rocha 等补充影片 3 记录的三档进料设定",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-08.txt",
+    "credits": "VLE-08  红沙流量辨识\nF. M. Rocha, C. G. Johnson, J. M. N. T. Gray. Self-channelisation and levee formation in monodisperse granular flows. Journal of Fluid Mechanics (2019), supplementary movie 3.\nhttps://doi.org/10.1017/jfm.2019.518\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n同一实拍影片截取等长片段，固定裁至流道中央，重排为四行三列，统一以 20 fps 静音转码。改编片沿用 CC BY 4.0。"
+  },
+  {
+    "id": "VLE-09",
+    "title": "只看一小段液面，激振台每秒振动几次？",
+    "modality": "video",
+    "name": "Bongarzone 等 · Faraday 波",
+    "origin": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/revised-gapaveraged-floquet-analysis-of-faraday-waves-in-heleshaw-cells/57D8A834813C38326863391E06D54760",
+    "media": [
+      [
+        "补充影片 1 · M4V",
+        "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup001.m4v"
+      ],
+      [
+        "补充影片 2 · M4V",
+        "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup002.m4v"
+      ],
+      [
+        "补充影片 3 · M4V",
+        "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup003.m4v"
+      ],
+      [
+        "补充影片 4 · M4V",
+        "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup004.m4v"
+      ],
+      [
+        "补充影片 5 · M4V",
+        "https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0022112023009862/resource/name/S0022112023009862sup005.m4v"
+      ]
+    ],
+    "truth": [
+      [
+        "补充影片 1–5 的实验设定说明",
+        "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/revised-gapaveraged-floquet-analysis-of-faraday-waves-in-heleshaw-cells/57D8A834813C38326863391E06D54760#:~:text=Bongarzone%20et%20al.%20supplementary%20movie%201"
+      ]
+    ],
+    "locator": "Supplementary Movies 1–5，各取第 82–189 帧。录制帧率为 120 fps，实验驱动参数见各影片说明。",
+    "ground_truth": "Bongarzone 等补充影片 1–5 的激振频率设定",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-09.txt",
+    "credits": "VLE-09  液面反演激振频率\nAlessandro Bongarzone, Baptiste Jouron, Francesco Viola, François Gallaire. A revised gap-averaged Floquet analysis of Faraday waves in Hele-Shaw cells. Journal of Fluid Mechanics, supplementary movies 1–5.\nhttps://doi.org/10.1017/jfm.2023.986\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n从五段实验录像截取液面局部，灰度化、重排、并排拼接，统一为 30 fps 并静音转码。改编片沿用 CC BY 4.0。"
+  },
+  {
+    "id": "VLE-10",
+    "title": "高速转弯时，穿越机究竟飞了多远？",
+    "modality": "video",
+    "name": "UZH-FPV · Indoor Forward 7",
+    "origin": "https://fpv.ifi.uzh.ch/datasets/",
+    "media": [
+      [
+        "Snapdragon v3 相机数据包",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_7_snapdragon_with_gt.zip"
+      ],
+      [
+        "双目标定文件",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv/calib/indoor_forward_calib_snapdragon.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同包位置参考轨迹",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_7_snapdragon_with_gt.zip"
+      ],
+      [
+        "Leica 原始轨迹包",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/raw/indoor_forward_7.zip"
+      ]
+    ],
+    "locator": "Indoor Forward 7，八段各 20 对图像。按左右图像的时间戳对齐 groundtruth.txt 的 500 Hz 位置轨迹，并以原始测距记录复核排序。",
+    "ground_truth": "UZH-FPV v3 的 500 Hz 位置参考轨迹",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-10.txt",
+    "credits": "VLE-10  双目飞行测距\nJ. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza. Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset. ICRA 2019.\nhttps://fpv.ifi.uzh.ch/　https://fpv.ifi.uzh.ch/datasets/\n原素材及本题改编视频适用 CC BY-NC-SA 3.0。https://creativecommons.org/licenses/by-nc-sa/3.0/\n取双目同步原始灰度照片，作立体校正、水平拼接、分段重排、统一展示时基及静音转码。"
+  },
+  {
+    "id": "VLE-11",
+    "title": "俯冲、抬头再急转，净转角是多少？",
+    "modality": "video",
+    "name": "UZH-FPV · Indoor Forward 7",
+    "origin": "https://fpv.ifi.uzh.ch/datasets/",
+    "media": [
+      [
+        "Snapdragon v3 相机数据包",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_7_snapdragon_with_gt.zip"
+      ],
+      [
+        "双目标定文件",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv/calib/indoor_forward_calib_snapdragon.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同包姿态与陀螺仪记录",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_7_snapdragon_with_gt.zip"
+      ]
+    ],
+    "locator": "Indoor Forward 7，八段各 20 对图像。使用 groundtruth.txt 的四元数，另用 imu.txt 中的陀螺仪读数独立复核。",
+    "ground_truth": "UZH-FPV v3 的 500 Hz 姿态四元数",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-11.txt",
+    "credits": "VLE-11  飞行姿态反演\nJ. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza. Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset. ICRA 2019.\nhttps://fpv.ifi.uzh.ch/　https://fpv.ifi.uzh.ch/datasets/\n原素材及本题改编视频适用 CC BY-NC-SA 3.0。https://creativecommons.org/licenses/by-nc-sa/3.0/\n取双目同步原始灰度照片，作立体校正、水平拼接、分段重排、统一展示时基及静音转码。"
+  },
+  {
+    "id": "VLE-12",
+    "title": "飞行中哪两帧之间少了一次采样？",
+    "modality": "video",
+    "name": "UZH-FPV · Indoor Forward 7",
+    "origin": "https://fpv.ifi.uzh.ch/datasets/",
+    "media": [
+      [
+        "Snapdragon v3 相机数据包",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_7_snapdragon_with_gt.zip"
+      ],
+      [
+        "双目标定文件",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv/calib/indoor_forward_calib_snapdragon.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同包相机原始时间戳",
+        "https://rpg.ifi.uzh.ch/datasets/uzh-fpv-newer-versions/v3/indoor_forward_7_snapdragon_with_gt.zip"
+      ]
+    ],
+    "locator": "Indoor Forward 7，十段各 16 帧。取 left_images.txt 和 right_images.txt 的共有时间戳，按原始采样时刻核对。",
+    "ground_truth": "双目相机原始采集时间戳",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-12.txt",
+    "credits": "VLE-12  相机采样间隙\nJ. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza. Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset. ICRA 2019.\nhttps://fpv.ifi.uzh.ch/　https://fpv.ifi.uzh.ch/datasets/\n原素材及本题改编视频适用 CC BY-NC-SA 3.0。https://creativecommons.org/licenses/by-nc-sa/3.0/\n取左相机原始灰度照片，作去畸变、分段重排、统一展示时基及静音转码。"
+  },
+  {
+    "id": "VLE-13",
+    "title": "把弓尖和持弓的手重新配对",
+    "modality": "video",
+    "name": "URMP · Rondeau",
+    "origin": "https://labsites.rochester.edu/air/projects/URMP.html",
+    "media": [
+      [
+        "曲目 37 原片 MP4（公开镜像）",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Vid_37_Rondeau_fl_vn_va_cl.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "同一原片的帧时间轴",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Vid_37_Rondeau_fl_vn_va_cl.mp4"
+      ]
+    ],
+    "locator": "曲目 37_Rondeau_fl_vn_va_cl，从 9 秒处开始解码。五个时段各取连续 27 帧，两组不相交区域通过原始帧号对齐。",
+    "ground_truth": "同一实拍机位的原始帧序号",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-13.txt",
+    "credits": "VLE-13  弓尖与手的配对\nB. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.\nhttps://labsites.rochester.edu/air/projects/URMP.html\nhttps://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl\n将五个 27 帧的极短时间窗裁成不相交的局部，静音并重排。原项目页未列出通用再许可，仅作研究分析，其他使用请核实授权。"
+  },
+  {
+    "id": "VLE-14",
+    "title": "没有琴声，能从右手读出十六个音吗？",
+    "modality": "video",
+    "name": "PianoVAM v1.2",
+    "origin": "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1",
+    "media": [
+      [
+        "俯拍原视频 MP4",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/Video/2024-02-14_19-10-09.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "同步演奏 MIDI",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/MIDI/2024-02-14_19-10-09.mid"
+      ],
+      [
+        "琴键事件 TSV",
+        "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/TSV/2024-02-14_19-10-09.tsv"
+      ]
+    ],
+    "locator": "录制编号 2024-02-14_19-10-09，从零基帧 31619 起取 115 帧。以自动钢琴的 MIDI Note On 事件及同步 TSV 核对。",
+    "ground_truth": "自动钢琴的同步 MIDI 事件记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-14.txt",
+    "credits": "VLE-14  静音钢琴快奏\nPianoVAM v1.2 · ISMIR 2025\nYonghyun Kim, Junhyung Park, Joonhyung Bae, Kirak Kim, Taegyun Kwon, Alexander Lerch, Juhan Nam.\nhttps://huggingface.co/datasets/PianoVAM/PianoVAM_v1\nCC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/\n截取 115 帧，仅保留键盘区域，静音转码。仅限非商业使用。"
+  },
+  {
+    "id": "VLE-15",
+    "title": "手指挡住了杯壁，水究竟装了几成？",
+    "modality": "video",
+    "name": "C-CCM 容器操作实验",
+    "origin": "https://zenodo.org/records/4642577",
+    "media": [
+      [
+        "RGB 图像包 009000–010216",
+        "https://zenodo.org/records/4642577/files/c_ccm_rgb_009000_010216.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "容器与装量标注 JSON",
+        "https://zenodo.org/records/4642577/files/c_ccm_annotations.json?download=1"
+      ]
+    ],
+    "locator": "图像 ID 为 9035、9085、9135、9158、9172、9540、9572、9601、9641、9670、9795、9946、9958、10012、10104。以 annotations 中的装量字段核对。",
+    "ground_truth": "C-CCM 容器实验装量记录及其校验标注",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-15.txt",
+    "credits": "VLE-15  折射与装量\nRicardo Sanchez-Matilla, Alessio Xompero, Apostolos Modas, Pascal Frossard et al., Crop - CORSMAL Containers Manipulation (C-CCM), 2021.\nhttps://doi.org/10.5281/zenodo.4642577\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n截取 15 幅实拍画面的容器区域，等比缩放，按杯型分组后拼成静态面板，并编码为静音短视频。"
+  },
+  {
+    "id": "VLE-16",
+    "title": "只看 22 帧车身轮廓，能还原八次车速吗？",
+    "modality": "video",
+    "name": "VS13 · Peugeot 307",
+    "origin": "https://slobodan.ucg.ac.me/science/vs13/",
+    "media": [
+      [
+        "Peugeot 307 原始录像包",
+        "https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/Peugeot307.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同包每次通过的速度 TXT",
+        "https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/Peugeot307.zip"
+      ],
+      [
+        "视频标注格式说明",
+        "https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/%20Description%20%28video%2Bannotations%29.pdf"
+      ]
+    ],
+    "locator": "Peugeot307 目录，八段 MP4 各截 22 帧。读取同名 TXT 第一列巡航设定，按第二列的通过时刻定位。",
+    "ground_truth": "VS13 视频对应的巡航控制速度记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-16.txt",
+    "credits": "VLE-16  车身轮廓测速\nSlobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.\nhttps://slobodan.ucg.ac.me/science/vs13/\n利用短时实拍帧计算空路面背景灰度绝对差，平滑去细节、裁剪、增强对比度、拼接八格并静音转码。原站未列通用开放转载许可，原始作品权利归权利人。本题仅展示研究用短时测量图，另行使用请先核实授权。"
+  },
+  {
+    "id": "VLE-17",
+    "title": "12 帧里，哪片车影属于哪辆驶来的车？",
+    "modality": "video",
+    "name": "VS13 · Peugeot 307",
+    "origin": "https://slobodan.ucg.ac.me/science/vs13/",
+    "media": [
+      [
+        "Peugeot 307 原始录像包",
+        "https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/Peugeot307.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同包实拍帧时间轴",
+        "https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/Peugeot307.zip"
+      ],
+      [
+        "视频标注格式说明",
+        "https://slobodan.ucg.ac.me/science/vs13/video%2Bannotations/%20Description%20%28video%2Bannotations%29.pdf"
+      ]
+    ],
+    "locator": "Peugeot307 目录，五段 MP4 各截取 12 帧。车身与路面来自同一文件的不同区域，共用原始帧号。",
+    "ground_truth": "同一原片内两个不相邻区域的同步帧号",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-17.txt",
+    "credits": "VLE-17  车身与影子配对\nSlobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.\nhttps://slobodan.ucg.ac.me/science/vs13/\n取五次实拍中各 12 帧，测量两个不相邻区域相对空路面的亮度变化，平滑、增强对比度、静音、重排并分栏拼接。原站未列通用开放转载许可，原始作品权利归权利人。本题仅展示研究用短时测量图，另行使用请先核实授权。"
+  },
+  {
+    "id": "VLE-18",
+    "title": "缺了近四成画面，能把十二条沙流拼回原位吗？",
+    "modality": "video",
+    "name": "Rocha et al. · 颗粒流实验",
+    "origin": "https://doi.org/10.1017/jfm.2019.518",
+    "media": [
+      [
+        "补充影片 2 · MP4",
+        "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0022112019005184/resource/name/S0022112019005184sup002.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "原始画面空间坐标 · 同一原片",
+        "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0022112019005184/resource/name/S0022112019005184sup002.mp4"
+      ]
+    ],
+    "locator": "补充影片 2 的第 750–809 帧。原图自横坐标 27、纵坐标 6 起，按 78 像素间距取 12 条竖带。",
+    "ground_truth": "原始微距录像的水平坐标和裁剪置换表",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-18.txt",
+    "credits": "VLE-18  十二条沙流重排\nF. M. Rocha, C. G. Johnson, J. M. N. T. Gray. Self-channelisation and levee formation in monodisperse granular flows. Journal of Fluid Mechanics (2019), supplementary movie 2.\nhttps://doi.org/10.1017/jfm.2019.518\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n截取一段真实微距实验，裁出等间距竖带，移除中间像素并重排，添加分隔线，以 20 fps 静音转码。改编片沿用 CC BY 4.0。"
+  },
+  {
+    "id": "VLE-19",
+    "title": "隔着两张照片，能量出桌上八处的深度吗？",
+    "modality": "image",
+    "name": "TUM RGB-D · Freiburg 1 XYZ",
+    "origin": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download",
+    "media": [
+      [
+        "RGB 实拍帧 · TGZ",
+        "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz"
+      ]
+    ],
+    "truth": [
+      [
+        "配准红外深度图 · 同包 depth/",
+        "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz"
+      ],
+      [
+        "深度比例及标定参数",
+        "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats"
+      ]
+    ],
+    "locator": "RGB 时间戳 1305031119.047172 和 1305031119.715232，参照 depth/1305031119.047180.png。",
+    "ground_truth": "同步 Kinect 红外结构光深度图",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-19.txt",
+    "credits": "VLE-19  桌面毫米测距\nJ. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012. TUM RGB-D, Freiburg 1 XYZ.\nhttps://cvg.cit.tum.de/data/datasets/rgbd-dataset/download\nhttps://www.eth3d.net/slam_datasets\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n选取原始 RGB 帧，遮去第一帧上部人物区域，左右无损拼接。"
+  },
+  {
+    "id": "VLE-20",
+    "title": "金星的两个剪影相差几帧？",
+    "modality": "image",
+    "name": "NASA SDO/AIA · 金星凌日",
+    "origin": "https://svs.gsfc.nasa.gov/3940/",
+    "media": [
+      [
+        "171 Å 原片",
+        "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003940/AIA171A_WholeSun.mp4"
+      ],
+      [
+        "304 Å 原片",
+        "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003940/AIA304A_WholeSun.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "171 Å 原始帧序号",
+        "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003940/AIA171A_WholeSun.mp4"
+      ],
+      [
+        "304 Å 原始帧序号",
+        "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a003900/a003940/AIA304A_WholeSun.mp4"
+      ]
+    ],
+    "locator": "AIA171A 与 AIA304A 的 WholeSun 版本，各 337 帧。从零开始编号，按两部发布视频的取帧记录比对。",
+    "ground_truth": "NASA 两条原始发布序列的取帧记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-20.txt",
+    "credits": "VLE-20  双波段金星凌日\nNASA Scientific Visualization Studio, Tom Bridgman, Venus Transit 2012 from Solar Dynamics Observatory, ID 3940. Data courtesy of NASA/SDO and the AIA science team.\nhttps://svs.gsfc.nasa.gov/3940/\nhttps://www.nasa.gov/nasa-brand-center/images-and-media/\n从两部 NASA 发布的科学观测短片截取原分辨率局部并重排。沿用原有伪彩色，仅供科学教育演示。NASA 未参与本题制作。"
+  },
+  {
+    "id": "VLE-21",
+    "title": "看树冠轻晃，能还原树干主振频率吗？",
+    "modality": "video",
+    "name": "Manitou · 黄松摆动实测",
+    "origin": "https://zenodo.org/records/7988227",
+    "media": [
+      [
+        "观测塔录像 A",
+        "https://zenodo.org/records/7988227/files/manitou-a.MP4?download=1"
+      ],
+      [
+        "观测塔录像 B",
+        "https://zenodo.org/records/7988227/files/manitou-b.MP4?download=1"
+      ],
+      [
+        "观测塔录像 C",
+        "https://zenodo.org/records/7988227/files/manitou-c.MP4?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "树 1 加速度计记录",
+        "https://zenodo.org/records/7988227/files/manitou_sway_tree1.csv?download=1"
+      ],
+      [
+        "树 2 加速度计记录",
+        "https://zenodo.org/records/7988227/files/manitou_sway_tree2.csv?download=1"
+      ]
+    ],
+    "locator": "三次拍摄各取零基 0–900 帧，每三帧取一帧。对应两份传感器 CSV 的 acc_30min_hz 列。",
+    "ground_truth": "固定在树干上的三轴加速度计",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-21.txt",
+    "credits": "VLE-21  风中的松树\nJoseph Ammatelli, Sidney Bush, Holly Barnard, Jessica Lundquist. Video and accelerometer tree sway data for two ponderosa pine trees in the Manitou Experimental Forest, Colorado. Zenodo.\nhttps://doi.org/10.5281/zenodo.7988227\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n从观测塔的三次实拍取局部，按树分格后重新编排，每三帧取一帧保留原速，静音并转码。"
+  },
+  {
+    "id": "VLE-22",
+    "title": "画面只晃了 0.3 秒，三轴各转了多少度？",
+    "modality": "video",
+    "name": "TUM RGB-D · Freiburg 1 XYZ",
+    "origin": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download",
+    "media": [
+      [
+        "RGB 实拍帧 · TGZ",
+        "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz"
+      ]
+    ],
+    "truth": [
+      [
+        "姿态轨迹 · 同包 groundtruth.txt",
+        "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz"
+      ],
+      [
+        "相机参数与坐标约定",
+        "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats"
+      ]
+    ],
+    "locator": "按 rgb.txt 的有效行从零起算，四段分别从 231、539、143、297 帧开始，各取 10 帧。用 groundtruth.txt 的同步四元数复核。",
+    "ground_truth": "外部运动捕捉系统测得的相机姿态",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-22.txt",
+    "credits": "VLE-22  手持相机姿态反演\nJ. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems, IROS 2012. TUM RGB-D, Freiburg 1 XYZ.\nhttps://cvg.cit.tum.de/data/datasets/rgbd-dataset/download\nhttps://www.eth3d.net/slam_datasets\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n从四个不同时间段各选十个连续 RGB 帧，裁去顶部 152 行与底部 8 行，拼成四格静音视频后转码。"
+  },
+  {
+    "id": "VLE-23",
+    "title": "只剩杯底的气泡，八段水流如何接回去？",
+    "modality": "video",
+    "name": "The Sound of Water",
+    "origin": "https://huggingface.co/datasets/bpiyush/sound-of-water",
+    "media": [
+      [
+        "注水原片 · MP4",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192808_2.7_10.7.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "原始连续时间轴 · 同一原片",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192808_2.7_10.7.mp4"
+      ]
+    ],
+    "locator": "VID_20240211_192808_2.7_10.7.mp4 的第 111–238 帧，按原始时间顺序分成 8 段。",
+    "ground_truth": "原实拍连续帧的时间顺序与剪辑日志",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-23.txt",
+    "credits": "VLE-23  杯底水流拼接\nPiyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.\nhttps://huggingface.co/datasets/bpiyush/sound-of-water\n摘取注水视频底部 80×56 像素区域，等分、重排、静音、近邻放大并转码。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。"
+  },
+  {
+    "id": "VLE-24",
+    "title": "仅看敲击与反弹，哪几次超过了 5 牛顿？",
+    "modality": "video",
+    "name": "ObjectFolder-Real · 41 号实物",
+    "origin": "https://objectfolder.stanford.edu/objectfolder-real-download.html",
+    "media": [
+      [
+        "41–50 号实物分包 · cam/video.mp4",
+        "https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz"
+      ]
+    ],
+    "truth": [
+      [
+        "峰值力及独立测力波形 · 同包",
+        "https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz"
+      ]
+    ],
+    "locator": "41/audio/点位/cam/video.mp4。六个位置分别为 2、34、20、5、33、27，各取第 14–43 帧。对应同目录 striking_force.yaml 与 Force.wav。",
+    "ground_truth": "独立测力数据和峰值记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-24.txt",
+    "credits": "VLE-24  无声敲击测力\nObjectFolder-Real, Stanford University. Source recording and measurement collection.\nhttps://objectfolder.stanford.edu/objectfolder-real-download.html\n原始实录取自同一实物不同敲击点。截取、裁剪、静音、重排、拼接并转码。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。"
+  },
+  {
+    "id": "VLE-25",
+    "title": "两次注水，能听出是同一只杯子吗？",
+    "modality": "audio",
+    "name": "The Sound of Water",
+    "origin": "https://huggingface.co/datasets/bpiyush/sound-of-water",
+    "media": [
+      [
+        "原始注水录像 1",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193309_2.8_11.3.mp4"
+      ],
+      [
+        "原始注水录像 2",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192734_4.3_17.5.mp4"
+      ],
+      [
+        "原始注水录像 3",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193410_3.1_11.9.mp4"
+      ],
+      [
+        "原始注水录像 4",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192925_2.3_19.3.mp4"
+      ],
+      [
+        "原始注水录像 5",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193454_2.9_11.0.mp4"
+      ],
+      [
+        "原始注水录像 6",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193002_2.7_24.5.mp4"
+      ],
+      [
+        "原始注水录像 7",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_192808_2.7_10.7.mp4"
+      ],
+      [
+        "原始注水录像 8",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/videos/VID_20240211_193244_2.6_11.9.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "容器编号与实测净高 · CSV",
+        "https://huggingface.co/datasets/bpiyush/sound-of-water/resolve/main/splits/train.csv"
+      ]
+    ],
+    "locator": "同一场地 vgg-mrcr 的 8 段 VID_20240211 录像，按 video_id 对应训练表中的容器编号及 measurements.net_height。",
+    "ground_truth": "容器编号与实测净高",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-25.txt",
+    "credits": "VLE-25  听水声辨杯高\nPiyush Bagad, Makarand Tapaswi, Cees G. M. Snoek, Andrew Zisserman. The Sound of Water: Inferring Physical Properties from Pouring Liquids.\nhttps://huggingface.co/datasets/bpiyush/sound-of-water\n摘取现场注水录音，混为单声道、重采样、去直流、统一均方根、短淡化并重排。作者数据页未标明通用再许可。仅用于研究演示，原始权利归原权利人，另行使用请核实授权。"
+  },
+  {
+    "id": "VLE-26",
+    "title": "四重奏里，谁先起音，谁最后跟上？",
+    "modality": "audio",
+    "name": "URMP · 37 Rondeau",
+    "origin": "https://labsites.rochester.edu/air/projects/URMP.html",
+    "media": [
+      [
+        "四重奏混音 · WAV",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuMix_37_Rondeau_fl_vn_va_cl.wav"
+      ]
+    ],
+    "truth": [
+      [
+        "长笛起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_1_fl_37_Rondeau.txt"
+      ],
+      [
+        "小提琴起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_2_vn_37_Rondeau.txt"
+      ],
+      [
+        "中提琴起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_3_va_37_Rondeau.txt"
+      ],
+      [
+        "单簧管起音表",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/Notes_4_cl_37_Rondeau.txt"
+      ],
+      [
+        "长笛分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_1_fl_37_Rondeau.wav"
+      ],
+      [
+        "小提琴分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_2_vn_37_Rondeau.wav"
+      ],
+      [
+        "中提琴分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_3_va_37_Rondeau.wav"
+      ],
+      [
+        "单簧管分轨",
+        "https://huggingface.co/datasets/Eredis02/URMP/resolve/main/37_Rondeau_fl_vn_va_cl/AuSep_4_cl_37_Rondeau.wav"
+      ]
+    ],
+    "locator": "曲目 37_Rondeau_fl_vn_va_cl，公开镜像中取 24.25、53.09、94.60、109.30、88.80、35.41 秒前后各 250 毫秒。",
+    "ground_truth": "分轨起音表，并以四条独立录音复核混音",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-26.txt",
+    "credits": "VLE-26  四重奏起音\nB. Li, X. Liu, K. Dinesh, Z. Duan, G. Sharma. University of Rochester Multi-Modal Music Performance Dataset (URMP), IEEE TMM 2018.\nhttps://labsites.rochester.edu/air/projects/URMP.html\nhttps://huggingface.co/datasets/Eredis02/URMP/tree/main/37_Rondeau_fl_vn_va_cl\n分别录制的乐器按原项目对齐混音。仅摘用 6 个半秒分析窗，首尾淡化、统一电平、重排补静音。原项目页未列明通用再许可。仅作研究分析，其他使用请另行核实授权。"
+  },
+  {
+    "id": "VLE-27",
+    "title": "抹去响度线索，还能听出敲击力吗？",
+    "modality": "audio",
+    "name": "ObjectFolder-Real · 41 号实物",
+    "origin": "https://objectfolder.stanford.edu/objectfolder-real-download.html",
+    "media": [
+      [
+        "41–50 号实物分包 · mic.wav",
+        "https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz"
+      ]
+    ],
+    "truth": [
+      [
+        "峰值力及独立测力波形 · 同包",
+        "https://download.cs.stanford.edu/viscam/ObjectFolder_Real/audio/audio_data_41_50.tar.gz"
+      ]
+    ],
+    "locator": "41/audio/点位/mic.wav。七个位置分别为 27、8、5、34、2、20、15，各取 0.90–1.50 秒。对应同目录 striking_force.yaml 与 Force.wav。",
+    "ground_truth": "敲击实验测力记录及力传感器波形",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-27.txt",
+    "credits": "VLE-27  听声估敲击力\nObjectFolder-Real, Stanford University. Source recording and measurement collection.\nhttps://objectfolder.stanford.edu/objectfolder-real-download.html\n原始实录取自同一实物不同敲击点。截取、去直流、淡化边缘、统一均方根并打乱顺序。来源页未标明原始数据的通用再许可。本题摘用少量片段仅作研究演示，另行使用请核实授权。"
+  },
+  {
+    "id": "VLE-28",
+    "title": "不透明茶盒的声音藏在哪两段？",
+    "modality": "audio",
+    "name": "CORSMAL · Containers Manipulation",
+    "origin": "https://corsmal.github.io/containers_manip.html",
+    "media": [
+      [
+        "场景 1 实录音轨",
+        "https://corsmal.github.io/resources/red_cup/s0_fi0_fu0_b0_l0_audio.wav"
+      ],
+      [
+        "场景 2 实录音轨",
+        "https://corsmal.github.io/resources/wine_glass/s1_fi2_fu1_b1_l1_audio.wav"
+      ],
+      [
+        "场景 3 实录音轨",
+        "https://corsmal.github.io/resources/tea_box/s2_fi1_fu2_b0_l1_audio.wav"
+      ]
+    ],
+    "truth": [
+      [
+        "实验场景与装量设定",
+        "https://corsmal.github.io/containers_manip.html"
+      ]
+    ],
+    "locator": "作者的三个公开场景 red_cup、wine_glass 和 tea_box，原文件名记录容器与填充工况。",
+    "ground_truth": "CORSMAL 三组实验装填及动作记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-28.txt",
+    "credits": "VLE-28  容器与颗粒声\nA. Xompero, R. Sanchez-Matilla, R. Mazzon, A. Cavallaro et al., CORSMAL Containers Manipulation. Queen Mary University of London.\nhttps://corsmal.github.io/containers_manip.html\nCC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/\n从官网三条八声道示范提取第一路，分段截取、调节电平、淡化边缘、打乱并加静音。仅限非商业使用。"
+  },
+  {
+    "id": "VLE-29",
+    "title": "八次过车，能从胎噪还原每次车速吗？",
+    "modality": "audio",
+    "name": "VS13 · Peugeot 307",
+    "origin": "https://slobodan.ucg.ac.me/science/vs13/",
+    "media": [
+      [
+        "实录 WAV 与标注 · ZIP",
+        "https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/Peugeot307.zip"
+      ]
+    ],
+    "truth": [
+      [
+        "同名车速标签 TXT · 同包",
+        "https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/Peugeot307.zip"
+      ],
+      [
+        "速度标注说明 · PDF",
+        "https://slobodan.ucg.ac.me/science/vs13/audio%2Bannotations/%20Description%20%28audio%2Bannotations%29.pdf"
+      ]
+    ],
+    "locator": "Peugeot307/ 目录下的成对 WAV 和 TXT。按每次路过录音的同名文件核对巡航速度。",
+    "ground_truth": "VS13 同名速度记录和巡航控制设定",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-29.txt",
+    "credits": "VLE-29  路边听车速\nSlobodan Djukanović, Nikola Bulatović, Ivana Čavor. A dataset for audio-video based vehicle speed estimation. TELFOR 2022, VS13.\nhttps://slobodan.ucg.ac.me/science/vs13/\n研究样例截取八段短时过车声，混为单声道、带通滤波、匹配响度、淡化边缘、重排并补静音。原站未列通用开放转载许可，原始作品权利归权利人。另行使用请先核实授权。"
+  },
+  {
+    "id": "VLE-30",
+    "title": "听者也在移动，声音来自哪个方向？",
+    "modality": "array",
+    "name": "LOCATA · Task 6",
+    "origin": "https://zenodo.org/records/3630471",
+    "media": [
+      [
+        "开发集录音 · ZIP",
+        "https://zenodo.org/records/3630471/files/dev.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "OptiTrack 位置和姿态 · 同包",
+        "https://zenodo.org/records/3630471/files/dev.zip?download=1"
+      ]
+    ],
+    "locator": "dev/task6/recording6/dummy/ 下的 audio_array_dummy.wav、position_array_dummy.txt 和 position_source_talker*.txt。",
+    "ground_truth": "OptiTrack 阵列姿态与说话人位置，近讲麦克风核对发声者",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-30.txt",
+    "credits": "VLE-30  移动人头定位\nChristine Evers, Heinrich Loellmann, Heinrich Mellmann, Alexander Schmidt, Hendrik Barfuss, Patrick A. Naylor, Walter Kellermann. Data Corpus for the IEEE-AASP Challenge on Acoustic Source Localization and Tracking (LOCATA), Zenodo, 2020. https://doi.org/10.5281/zenodo.3630471\nContains information from LOCATA made available under the Open Data Commons Attribution License (ODC-By). https://opendatacommons.org/licenses/by/1-0/\n数据库许可按发布页标示。四通道录音短时截取、同增益归一、淡入淡出、重排、补静音及转为 16 位 PCM。保留各通道间的相对电平和相位。"
+  },
+  {
+    "id": "VLE-31",
+    "title": "盲角后是左侧来车、右侧来车，还是没有车？",
+    "modality": "array",
+    "name": "OVAD · 盲区来车实录",
+    "origin": "https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1",
+    "media": [
+      [
+        "OVAD 一秒实录样本包",
+        "https://data.4tu.nl/file/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f/c3395755-74e0-43ab-92d9-d265297fdcca"
+      ]
+    ],
+    "truth": [
+      [
+        "工况记录 SampleLog.csv · 同包",
+        "https://data.4tu.nl/file/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f/c3395755-74e0-43ab-92d9-d265297fdcca"
+      ],
+      [
+        "作者格式说明",
+        "https://github.com/tudelft-iv/occluded_vehicle_acoustic_detection"
+      ]
+    ],
+    "locator": "ovad_dataset_samples.zip 中场地 SA1 的固定设备场景。按 samples/SampleLog.csv 的 Class、Recording ID 栏核对。",
+    "ground_truth": "OVAD 采集工况与 SampleLog 场景记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-31.txt",
+    "credits": "VLE-31  盲区来车\nYannick Schulz, Avinash Kini Mattar, Thomas Hehn, Julian Kooij. OVAD — Occluded Vehicle Acoustic Detection dataset, version 1, 4TU.ResearchData, 2024. https://doi.org/10.4121/07c5956a-fd5f-411f-9b4e-ffe7eb7dec5f.v1\n原始录音及本题改编录音均按 CC BY-NC-SA 4.0 提供。https://creativecommons.org/licenses/by-nc-sa/4.0/\n从 56 路中选择 8 路，带通滤波、重采样、截取、逐段整体增益归一、边界淡化、重排并补静音。仅限非商业使用，改编录音按同一许可共享。"
+  },
+  {
+    "id": "VLE-32",
+    "title": "工厂噪声里，哪些滑轨运行异常？",
+    "modality": "array",
+    "name": "MIMII · Slider",
+    "origin": "https://zenodo.org/records/3384388",
+    "media": [
+      [
+        "−6 dB 滑轨录音 · ZIP",
+        "https://zenodo.org/records/3384388/files/-6_dB_slider.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "正常与异常工况标签 · 同包",
+        "https://zenodo.org/records/3384388/files/-6_dB_slider.zip?download=1"
+      ]
+    ],
+    "locator": "slider/id_00/ 的 normal 和 abnormal 子目录，八通道 WAV 每段取第 0–1 秒。",
+    "ground_truth": "MIMII 同一滑轨编号的原始工况标签",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-32.txt",
+    "credits": "VLE-32  滑轨故障识别\nHarsh Purohit, Ryo Tanabe, Kenji Ichige, Takashi Endo, Yuki Nikaido, Kaori Suefusa, Yohei Kawaguchi. MIMII Dataset, public 1.0. Hitachi, Ltd., 2019.\nhttps://doi.org/10.5281/zenodo.3384388\n原数据及本题改编录音均采用 CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/\n录音经截短、去直流、匹配电平、淡化边缘和重新排序拼接。八通道顺序和采样率保持不变。"
+  },
+  {
+    "id": "VLE-33",
+    "title": "只相隔 5° 的八个声源能一一归位吗？",
+    "modality": "array",
+    "name": "SLoClas · 声源定位",
+    "origin": "https://zenodo.org/records/5211296",
+    "media": [
+      [
+        "声源阵列录音 · ZIP",
+        "https://zenodo.org/records/5211296/files/SoClas_database.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "原始角度目录与 Read_Me.txt · 同包",
+        "https://zenodo.org/records/5211296/files/SoClas_database.zip?download=1"
+      ]
+    ],
+    "locator": "SoClas_database/Segmented_Sound/class04/ 下各方位子目录，085 号录音为参考，084 号为测试。",
+    "ground_truth": "SLoClas 实验台的扬声器摆位记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-33.txt",
+    "credits": "VLE-33  五度声源定位\nXinyuan Qian, Bidisha Sharma, Amine El Abridi, Haizhou Li. SLoClas: A Database for Joint Sound Localization and Classification. Zenodo, 2021. https://doi.org/10.5281/zenodo.5211296\n相关论文 https://arxiv.org/abs/2108.02539\nZenodo 标示 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），作者同时注明仅供研究用途。本示例用于研究。保留原四通道与采样率，短时截取、逐段整体增益归一、边界淡化、重排并补静音。"
+  },
+  {
+    "id": "VLE-34",
+    "title": "听出电机在重载，还是在模拟故障？",
+    "modality": "audio",
+    "name": "IDMT-ISA-ELECTRIC-ENGINE",
+    "origin": "https://zenodo.org/records/7551261",
+    "media": [
+      [
+        "原始电机录音 · ZIP",
+        "https://zenodo.org/records/7551261/files/IDMT-ISA-ELECTRIC-ENGINE.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "电机与工况子目录 · 同包",
+        "https://zenodo.org/records/7551261/files/IDMT-ISA-ELECTRIC-ENGINE.zip?download=1"
+      ]
+    ],
+    "locator": "test_cut/ 下按实验条件分组的 atmo_high_*.wav，取原始 3 秒文件，未改音频。",
+    "ground_truth": "Fraunhofer IDMT 供电与负载实验记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-34.txt",
+    "credits": "VLE-34  电机三种工况\nSascha Grollmisch, Jakob Abeßer, Judith Liebetrau, Hanna Lukashevich. IDMT-ISA-ELECTRIC-ENGINE, Fraunhofer IDMT.\nhttps://doi.org/10.5281/zenodo.7551261\nZenodo 记录列 CC BY-NC-ND 4.0，https://creativecommons.org/licenses/by-nc-nd/4.0/ 。包内说明另列 CC BY-SA 4.0，https://creativecommons.org/licenses/by-sa/4.0/ 。本题仅非商业研究展示，直接选用发布者预切的 3 秒 WAV，匿名重命名并排序，音频文件字节完全未变。请保留归属与许可说明。"
+  },
+  {
+    "id": "VLE-35",
+    "title": "只看静止的门板，能判断看不见的人往哪走吗？",
+    "modality": "video",
+    "name": "NLOS-Track · Real-shot",
+    "origin": "https://againstentropy.github.io/NLOS-Track/",
+    "media": [
+      [
+        "Kaggle 实拍集",
+        "https://www.kaggle.com/datasets/againstentropy1/nlos-track"
+      ],
+      [
+        "0010 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0010%2Fvideo_128.npy"
+      ],
+      [
+        "0011 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0011%2Fvideo_128.npy"
+      ],
+      [
+        "0013 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0013%2Fvideo_128.npy"
+      ],
+      [
+        "0014 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0014%2Fvideo_128.npy"
+      ],
+      [
+        "0015 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0015%2Fvideo_128.npy"
+      ],
+      [
+        "0017 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0017%2Fvideo_128.npy"
+      ],
+      [
+        "0018 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0018%2Fvideo_128.npy"
+      ],
+      [
+        "0019 · video_128.npy",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0019%2Fvideo_128.npy"
+      ]
+    ],
+    "truth": [
+      [
+        "0010 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0010%2Froute.mat"
+      ],
+      [
+        "0011 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0011%2Froute.mat"
+      ],
+      [
+        "0013 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0013%2Froute.mat"
+      ],
+      [
+        "0014 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0014%2Froute.mat"
+      ],
+      [
+        "0015 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0015%2Froute.mat"
+      ],
+      [
+        "0017 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0017%2Froute.mat"
+      ],
+      [
+        "0018 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0018%2Froute.mat"
+      ],
+      [
+        "0019 · route.mat",
+        "https://www.kaggle.com/api/v1/datasets/download/againstentropy1/nlos-track/real-shot%2F0019%2Froute.mat"
+      ]
+    ],
+    "locator": "real-shot 目录。每次实拍的 video_128.npy 保存相机连续帧，同编号 route.mat 保存另一台俯视相机测得的轨迹。Kaggle 部分地区可能要求登录。",
+    "ground_truth": "独立俯视相机的 ArUco 位置记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-35.txt",
+    "credits": "VLE-35  门板背后的脚步\nYihao Wang, Zhigang Wang, Bin Zhao, Dong Wang, Mulin Chen, Xuelong Li. Propagate And Calibrate: Real-time Passive Non-line-of-sight Tracking. CVPR 2023. NLOS-Track, real-shot subset.\nhttps://againstentropy.github.io/NLOS-Track/\nhttps://www.kaggle.com/datasets/againstentropy1/nlos-track\n数据许可为 CC BY-NC 4.0，https://creativecommons.org/licenses/by-nc/4.0/\n仅取实拍门板视频，截取 16 段、重排拼成 4×4 同步播放画面，按原帧率静音转码。未放大像素波动。保留署名和修改说明，仅限非商业使用。"
+  },
+  {
+    "id": "VLE-36",
+    "title": "只看一扇静止的门，能对上电网的哪一秒？",
+    "modality": "video",
+    "name": "ENF Moving Video Database",
+    "origin": "https://zenodo.org/records/3549379",
+    "media": [
+      [
+        "门板原片 MP4",
+        "https://zenodo.org/records/3549379/files/MOV2_20190508_200450A.mp4?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "电压计 WAV",
+        "https://zenodo.org/records/3549379/files/b827ebd746d7_tensiunator2_20190508_200340.wav?download=1"
+      ]
+    ],
+    "locator": "原片 MOV2_20190508_200450A。同步依据为同楼的电压波形，用没有出题的时间段估计两台设备的时间偏移。",
+    "ground_truth": "独立记录的市电电压波形及原始裁剪时间窗",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-36.txt",
+    "credits": "VLE-36  门板里的电网指纹\nSamuel Fernández-Menduiña and Fernando Pérez-González, ENF Moving Video Database (2020). Zenodo.\nhttps://doi.org/10.5281/zenodo.3549379\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n取室内实拍中八个时间窗，裁出同一区域，等比缩小，静音重排成八格并转码。配套市电波形仅转换为短时频率记录。"
+  },
+  {
+    "id": "VLE-37",
+    "title": "只看四小块额头，能读出四组心率吗？",
+    "modality": "video",
+    "name": "AIVA Project Dataset",
+    "origin": "https://zenodo.org/records/14764535",
+    "media": [
+      [
+        "RGB 原片所在 ZIP",
+        "https://zenodo.org/records/14764535/files/aiva-dataset.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "指夹脉搏记录 JSON 所在 ZIP",
+        "https://zenodo.org/records/14764535/files/aiva-dataset.zip?download=1"
+      ],
+      [
+        "AIVA 采集方法及说明",
+        "https://zenodo.org/records/14764535"
+      ]
+    ],
+    "locator": "实验编号 1699961849、1686578640、1702467229、1699970568。MP4 与同名 JSON 对应。成片仅用局部皮肤，保留原始微弱色彩变化。",
+    "ground_truth": "AIVA 同次采集的指夹血氧仪心率记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-37.txt",
+    "credits": "VLE-37  四格皮肤测脉搏\nPaloma Jimeno Sánchez-Patón, Inmaculada Luengo López, Diego Fuentes Moro, José Ignacio Ortiz Canepa (2024). AIVA Project Dataset: Remote Photoplethysmography for Heart Rate and Blood Pressure Estimation. Zenodo.\nhttps://doi.org/10.5281/zenodo.14764535\nZenodo 页面标示 CC BY 4.0，压缩包内 README_AIVA.md 指定 CC BY-NC 4.0。本题按后者限非商业用途。\nhttps://creativecommons.org/licenses/by-nc/4.0/\n四段 RGB 实录像各截 24 秒，裁取额头局部，按整数倍放大并排为四格，去声转码。未做脉动增强。"
+  },
+  {
+    "id": "VLE-38",
+    "title": "八条近乎静止的钢板纹理，各承受多大拉力？",
+    "modality": "video",
+    "name": "S960MC · Steel tensile test",
+    "origin": "https://zenodo.org/records/20286285",
+    "media": [
+      [
+        "拉伸实验原片 MP4",
+        "https://zenodo.org/records/20286285/files/Svar_01_E1.mp4"
+      ]
+    ],
+    "truth": [
+      [
+        "同期试验机力值显示",
+        "https://zenodo.org/records/20286285/files/Svar_01_E1.mp4"
+      ]
+    ],
+    "locator": "Svar_01_E1.mp4。输入仅取未覆盖应变伪彩色图的右侧散斑窄带。原片右栏 Testing Machine: Force [N] 给出独立传感器读数。",
+    "ground_truth": "材料试验机的同步力读数，以源视频各时间窗中心帧的传感器示数为准",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-38.txt",
+    "credits": "VLE-38  钢板亚像素测力\nMartin Frátrik. DIC data of Thin-Walled Laser-Welded Butt Weld Joints of S960MC. Zenodo.\nhttps://doi.org/10.5281/zenodo.20286285\nhttps://zenodo.org/records/20286285/files/Svar_01_E1.mp4\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n只截取原实验相机视野内无标注的灰度散斑窄带。统一旋转、分段重排、静音转码。未使用伪彩应变图作输入。"
+  },
+  {
+    "id": "VLE-39",
+    "title": "只看楼顶一个接头，能找出藏在楼下的斜撑吗？",
+    "modality": "video",
+    "name": "CAMELOT · Structural Health Monitoring",
+    "origin": "https://zenodo.org/records/10412857",
+    "media": [
+      [
+        "试验原片 FOLDERS.zip",
+        "https://zenodo.org/records/10412857/files/FOLDERS.zip?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "加速度计记录所在 ZIP",
+        "https://zenodo.org/records/10412857/files/FOLDERS.zip?download=1"
+      ],
+      [
+        "实验论文记录 · Crossref",
+        "https://api.crossref.org/works/10.3390/data10040045"
+      ]
+    ],
+    "locator": "FOLDERS/C_Impulsive 下的相机录像及加速度计记录。六种三层框架配置，独立核对安装表与冲击后的传感器频谱。",
+    "ground_truth": "三层框架的斜撑安装记录和独立加速度计测量",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-39.txt",
+    "credits": "VLE-39  微振反推隐藏斜撑\nGaetano Miraglia, Marco Civera, Pierpaolo Dragonetti. CAMELOT benchmark for Structural Health Monitoring, Politecnico di Torino, EEDLab. https://doi.org/10.5281/zenodo.10412857\nP. Dragonetti, M. Civera, G. Miraglia, R. Ceravolo. A Benchmark Dataset for the Validation of Phase-Based Motion Magnification-Based Experimental Modal Analysis. Data 10(4), 45, 2025. https://doi.org/10.3390/data10040045\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n截取六次冲击试验的原速实拍，仅保留顶层局部，静音、调换排列、并排拼接并转码。未对运动作放大。"
+  },
+  {
+    "id": "VLE-40",
+    "title": "把布朗运动当作钟，能找回十二段录像的真实时间间隔吗？",
+    "modality": "video",
+    "name": "Nanosight · Brownian Motion",
+    "origin": "https://api.figshare.com/v2/articles/879651",
+    "media": [
+      [
+        "录像 A · 分卷 1",
+        "https://ndownloader.figshare.com/files/3128171"
+      ],
+      [
+        "录像 A · 分卷 2",
+        "https://ndownloader.figshare.com/files/3128168"
+      ],
+      [
+        "录像 A · 分卷 3",
+        "https://ndownloader.figshare.com/files/3128165"
+      ],
+      [
+        "录像 B · 分卷 1",
+        "https://ndownloader.figshare.com/files/3128198"
+      ],
+      [
+        "录像 B · 分卷 2",
+        "https://ndownloader.figshare.com/files/3128189"
+      ],
+      [
+        "录像 B · 分卷 3",
+        "https://ndownloader.figshare.com/files/3128195"
+      ],
+      [
+        "录像 B · 分卷 4",
+        "https://ndownloader.figshare.com/files/3128201"
+      ]
+    ],
+    "truth": [
+      [
+        "标称直径与拍摄条件 A",
+        "https://api.datacite.org/dois/10.6084/m9.figshare.879651.v1"
+      ],
+      [
+        "标称直径与拍摄条件 B",
+        "https://api.datacite.org/dois/10.6084/m9.figshare.879662.v2"
+      ]
+    ],
+    "locator": "两组聚苯乙烯标准微球的显微录像。按原始帧号和抽样间隔重建，保留实际布朗运动。原始文件为分卷 RAR，下载同组全部分卷后从第一卷解压。",
+    "ground_truth": "两份标准微球的标称直径与原始录像抽帧记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-40.txt",
+    "credits": "VLE-40  布朗运动测时\nThorsten Wagner, Martin Wiemann, Hans-Gerd Lipinski (2014). Video recording of freely diffusing 100nm / 200nm polystyrene nanoparticles using nanoparticle tracking analysis. Figshare.\nhttps://doi.org/10.6084/m9.figshare.879651.v1\nhttps://doi.org/10.6084/m9.figshare.879662.v2\nCC BY 4.0，依 DataCite 两份版本记录。https://creativecommons.org/licenses/by/4.0/\n取原始显微录像的局部，按不同时间间隔抽帧，拼成四行三列，统一展示速度并转码。未插值或生成粒子轨迹。"
+  },
+  {
+    "id": "VLE-41",
+    "title": "沙丁鱼群遇袭，哪些海面片段被倒放了？",
+    "modality": "video",
+    "name": "Pacific sardines evading striped marlins",
+    "origin": "https://zenodo.org/records/13355844",
+    "media": [
+      [
+        "DJI_1_f1355.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_1_f1355.mp4?download=1"
+      ],
+      [
+        "DJI_1_f1519.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_1_f1519.mp4?download=1"
+      ],
+      [
+        "DJI_2_f2586.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_2_f2586.mp4?download=1"
+      ],
+      [
+        "DJI_2_f3297.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_2_f3297.mp4?download=1"
+      ],
+      [
+        "DJI_2_f4782.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_2_f4782.mp4?download=1"
+      ],
+      [
+        "DJI_2_f4878.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_2_f4878.mp4?download=1"
+      ],
+      [
+        "DJI_3_f10577.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_3_f10577.mp4?download=1"
+      ],
+      [
+        "DJI_3_f4571.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_3_f4571.mp4?download=1"
+      ],
+      [
+        "DJI_3_f7153.mp4",
+        "https://zenodo.org/records/13355844/files/DJI_3_f7153.mp4?download=1"
+      ]
+    ],
+    "truth": [
+      [
+        "航拍原始帧序",
+        "https://zenodo.org/records/13355844"
+      ]
+    ],
+    "locator": "同一素材集内九个航拍文件，按真实连续帧序及裁剪时的正放、倒放记录判分。",
+    "ground_truth": "九段航拍原片的连续帧号与倒放记录",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-41.txt",
+    "credits": "VLE-41  鱼群闪光的时间方向\nPalina Bartashevich, James E. Herbert-Read, Matthew Hansen, Félicie Dhellemmes, Paolo Domenici, Jens Krause, Pawel Romanczuk (2024). Footage of a school of Pacific sardines evading striped marlin attacks. Zenodo.\nhttps://doi.org/10.5281/zenodo.13355844\nCC BY 4.0 · https://creativecommons.org/licenses/by/4.0/\n从原始航拍视频裁取海面局部，等比缩小、调整部分片段的时间方向，统一展示帧率并拼成十六格静音视频。原始拍摄于 2021 年 11 月的墨西哥下加利福尼亚半岛近海。"
+  },
+  {
+    "id": "VLE-42",
+    "title": "八次行星凌星，遮挡中心在第几帧？",
+    "modality": "video",
+    "name": "Kepler Q1 · TrES-2 b",
+    "origin": "https://archive.stsci.edu/missions/kepler/target_pixel_files/0114/011446443/",
+    "media": [
+      [
+        "短周期曝光序列 FITS.GZ",
+        "https://archive.stsci.edu/missions/kepler/target_pixel_files/0114/011446443/kplr011446443-2009166044711_spd-targ.fits.gz"
+      ]
+    ],
+    "truth": [
+      [
+        "地面观测历表 · 公式 3",
+        "https://arxiv.org/pdf/0905.1842"
+      ],
+      [
+        "NASA 系外行星档案",
+        "https://exoplanetarchive.ipac.caltech.edu/overview/TrES-2%20b"
+      ]
+    ],
+    "locator": "KIC 11446443。使用 Kepler 第一季度短采样间隔的真实光学曝光序列制成延时视频。以卫星观测前的地面历表为独立时间基准。",
+    "ground_truth": "地面天文台在卫星观测之前测得的轨道历表，另与 NASA 归档历表交叉复核",
+    "verification": "https://freedomintelligence.github.io/VLE-demo/keys/VLE-42.txt",
+    "credits": "VLE-42  行星凌星计时\nNASA Kepler Mission, Q1 short-cadence target-pixel observations of KIC 11446443, in the Mikulski Archive for Space Telescopes (MAST), STScI. Funding for the Kepler mission was provided by NASA’s Science Mission Directorate.\nhttps://archive.stsci.edu/missions/kepler/target_pixel_files/0114/011446443/kplr011446443-2009166044711_spd-targ.fits.gz\n科研成像扩展。将公开的逐次光学曝光序列截取、以固定比例量化灰度并整数倍放大，八个时间窗拼接成延时视频。保留 NASA、Kepler 与 MAST 署名。原始观测资料及说明按发布方使用规定处理。\nhttps://archive.stsci.edu/publishing\nhttps://www.nasa.gov/nasa-brand-center/images-and-media/"
+  }
+]

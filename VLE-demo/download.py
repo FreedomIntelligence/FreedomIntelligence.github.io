@@ -1,4 +1,4 @@
-"""Download VLE Demo model inputs. Usage: python3 download.py [vision|all|other]"""
+"""Download VLE Demo model inputs. Usage: python3 download.py [new|vision|all|other]"""
 import base64, hashlib, json, sys, urllib.request
 from pathlib import Path
 
@@ -7,8 +7,8 @@ def fetch(name):
         return r.read()
 
 def main(target):
-    if target not in ('vision','all','other'):
-        raise SystemExit('Choose vision, all or other')
+    if target not in ('vision','all','other','new'):
+        raise SystemExit('Choose new, vision, all or other')
     index=json.loads(fetch('bundle-'+target+'.json'))
     data=bytearray(base64.b64decode(index['prefix']))
     cache={}

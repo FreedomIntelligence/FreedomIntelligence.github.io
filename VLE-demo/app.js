@@ -24,7 +24,7 @@ function choose(requested,reset=false,scroll=false) {
   const visible=[];
   if(reset) { mode='all';search.value='';term=''; }
   menu.forEach((a,i) => {
-    a.hidden=(mode!=='all' && mode!==a.dataset.mode) || !(a.textContent+' '+a.hash+' '+a.dataset.title).toLowerCase().includes(term);
+    a.hidden=(mode!=='all' && (mode==='new'?Number(a.hash.slice(-2))<35:mode!==a.dataset.mode)) || !(a.textContent+' '+a.hash+' '+a.dataset.title).toLowerCase().includes(term);
     if(!a.hidden)visible.push(i);
   });
   const found=cards.findIndex(c=>c.dataset.key===requested);
@@ -57,7 +57,7 @@ function choose(requested,reset=false,scroll=false) {
   }
 }
 function fromLocation() {
-  const key=location.hash.slice(1)||'VLE-13';
+  const key=location.hash.slice(1)||'VLE-35';
   if(key==='use' && active)return;
   const link=menu.find(a=>a.hash==='#'+key);
   choose(key,Boolean(link && link.hidden),true);
@@ -92,7 +92,7 @@ fromLocation();
 const statusBar=document.querySelector('#downloadStatus');
 let assembling=false;
 async function bundle(which) {
-  if(assembling || !['vision','all','other'].includes(which))return;
+  if(assembling || !['vision','all','other','new'].includes(which))return;
   assembling=true;
   const links=[...document.querySelectorAll('a[data-bundle="'+which+'"]')];
   const old=links.map(a=>a.innerHTML);
@@ -144,7 +144,7 @@ document.querySelectorAll('a[data-bundle]').forEach(a=>a.onclick=e=>{
 });
 const wanted=new URLSearchParams(location.search).get('download');
 if(wanted){
-  if(wanted==='vision'){mode='vision';filterMode();}
+  if(['vision','new'].includes(wanted)){mode=wanted;filterMode();}
   history.replaceState(null,'',location.pathname+location.hash);
   bundle(wanted);
 }

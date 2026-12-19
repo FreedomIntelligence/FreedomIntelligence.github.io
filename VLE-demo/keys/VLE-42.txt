@@ -1,0 +1,28 @@
+[118,167,134,113,212,180,201,106]
+
+八个凌星中心，帧号从 1 起。逐格与整帧参考值比较，绝对误差 ≤3 帧计对。输入来自开普勒卫星对 TrES-2 的真实逐次曝光，原始格式为 FITS。它是望远镜延时摄影，非普通手机视频。星点上的行星本身无法空间分辨。
+
+独立时标
+Raetz 等人在卫星观测前用地面观测给出的历表见公式（3），HJD = 2453957.63492 + 2.470614 E，单位为天。
+https://arxiv.org/abs/0905.1842
+将地面 HJD 按 UTC 解释，改用 TDB 时标，并按目标方向补入太阳相对太阳系质心的光行时差，得到可与 FITS 的 BJD_TDB 比较的预测时刻。取最近一帧作为答案。历表有外推误差，评分保留三帧余量。再用 NASA Exoplanet Archive 中 BKJD 零点 122.763305、周期 2.470613377 天复核，两种历表对应的帧号差至多 1。
+https://exoplanetarchive.ipac.caltech.edu/overview/TrES-2%20b
+
+画面顺序   FITS 起始行（零基）   地面历表周期 E   最邻近帧   NASA 交叉核对
+1    16071   412   118   117
+2     5140   409   167   167
+3    45072   420   134   134
+4    23330   414   113   113
+5    12350   411   212   211
+6     1500   408   180   180
+7    34124   417   201   200
+8    41473   419   106   106
+
+每格读取 300 个连续 CADENCENO 的 FLUX，两个空间维度都取 [1,7)。全片采用相同线性比例，未叠加信号或曲线。八次中心附近总光通量较窗外下降约 1.4%。从交付视频解码灰度并取星点核心的测光序列，在亮度基线和线性漂移之外拟合对称变暗轮廓。仅用像素得到 [117,168,132,113,211,179,201,106]，最大偏差 2 帧。控制脚本只读取视频时不接触历表。
+
+python reproduce.py 从原档重建，需 curl、ffmpeg、NumPy、Astropy。python reproduce.py --verify 从当前目录的 input.mp4 复测，仅需 NumPy、ffmpeg。
+NASA Kepler Mission, Q1 short-cadence target-pixel observations of KIC 11446443, in the Mikulski Archive for Space Telescopes (MAST), STScI. Funding for the Kepler mission was provided by NASA’s Science Mission Directorate.
+https://archive.stsci.edu/missions/kepler/target_pixel_files/0114/011446443/kplr011446443-2009166044711_spd-targ.fits.gz
+科研成像扩展。将公开的逐次光学曝光序列截取、以固定比例量化灰度并整数倍放大，八个时间窗拼接成延时视频。保留 NASA、Kepler 与 MAST 署名。原始观测资料及说明按发布方使用规定处理。
+https://archive.stsci.edu/publishing
+https://www.nasa.gov/nasa-brand-center/images-and-media/

@@ -1,0 +1,12 @@
+A three-storey aluminium frame was tested in six bracing configurations. In each trial, the top floor was struck once in the same horizontal direction. The video shows free vibration near a single top-floor joint. All diagonal braces are outside the crop. The six panels are 92 × 100 pixels each and play 175 frames simultaneously at the original 25 fps.
+
+Each configuration is listed with a characteristic frequency measured by a separate accelerometer. Number the storeys from ground level upwards. The sensor and video windows differ slightly, so small frequency offsets are expected. The camera shakes slightly. The dark boundary at the far left of each panel is a stationary background edge.
+
+1   A brace on each of two opposite faces of storey 1, 4.15 Hz
+2   No braces, 3.00 Hz
+3   One brace on each of the three storeys on the same face, 5.58 Hz
+4   One, two and one brace on storeys 1, 2 and 3 respectively, 9.39 Hz
+5   A brace on each of storeys 1 and 2 on the same face, 5.19 Hz
+6   One brace on one face of storey 1 only, 3.87 Hz
+
+Use the tiny motion of the joint relative to the background to identify the bracing configuration in each panel. Read the top row first, then the bottom row, left to right in each. Return only a flat JSON array of six integers. Use each index from 1 to 6 once.

@@ -37,11 +37,11 @@ def grade(predictions, rubrics):
     return dict(passed=sum(r['passed'] for r in results.values()),total=len(results),tasks=results)
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (2,3) or (len(sys.argv)==3 and sys.argv[2]!='--vision'):
-        sys.exit('python3 score.py predictions.json [--vision]')
+    if len(sys.argv) not in (2,3) or (len(sys.argv)==3 and sys.argv[2] not in ('--vision','--new')):
+        sys.exit('python3 score.py predictions.json [--vision|--new]')
     keys = json.loads(Path(__file__).with_name('answers.json').read_text(encoding='utf-8'))
     if len(sys.argv)==3:
-        vision=json.loads(Path(__file__).with_name("vision-ids.json").read_text(encoding="utf-8"))
+        vision=json.loads(Path(__file__).with_name("new-ids.json" if sys.argv[2]=="--new" else "vision-ids.json").read_text(encoding="utf-8"))
         keys={k:r for k,r in keys.items() if k in vision}
     predictions = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8-sig'))
     print(json.dumps(grade(predictions, keys), ensure_ascii=False, indent=2))

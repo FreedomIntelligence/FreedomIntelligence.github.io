@@ -1,0 +1,7 @@
+One water sample contains polystyrene beads of nominal diameter 100 nm. The other contains 200 nm beads. Their order is unknown. Both temperatures are within 22–25 °C. The video shows Brownian motion under a microscope. Apparent spot width depends on focus and is not a direct measurement of bead diameter.
+
+The grid has four rows and three columns. The top two rows belong to sample 1 and the bottom two rows to sample 2. Both original recordings were captured at 30 fps at 164 nm per pixel. Each panel shows 40 original frames played back at 20 fps. A constant stride k was used within each panel, so adjacent displayed frames were k/30 seconds apart in the actual experiment. Within each sample the six strides are 2, 3, 4, 5, 6 and 7, each used once. The two permutations are independent.
+
+Which sample contains the 200 nm beads, and what stride was used in each panel?
+
+Return only a flat JSON array of 13 integers. First give the 200 nm sample index (1 or 2), followed by the 12 strides in row-major order, left to right within each row and top to bottom.

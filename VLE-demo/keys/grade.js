@@ -29,7 +29,7 @@ document.getElementById('mark').onclick = () => {
     const pred = JSON.parse(field.value);
     if (!pred || Array.isArray(pred) || typeof pred !== 'object') throw new Error();
     let points = 0;
-    const entries = Object.entries(rubrics).filter(([id])=>scope.value==='all'||(scope.value==='vision'&&visual.has(id))||(scope.value==='other'&&!visual.has(id))||(scope.value==='answered'&&pred[id]!=null));
+    const entries = Object.entries(rubrics).filter(([id])=>scope.value==='all'||(scope.value==='new'&&Number(id.slice(-2))>=35)||(scope.value==='vision'&&visual.has(id))||(scope.value==='other'&&!visual.has(id))||(scope.value==='answered'&&pred[id]!=null));
     if(!entries.length){result.textContent='此范围内尚无可评分的答案。';return;}
     const lines = entries.map(([id,r])=>{
       const [s,n] = evaluate(pred[id],r);
@@ -50,3 +50,10 @@ document.getElementById('reset').onclick = () => {
 
 scope.onchange=()=>{if(!result.hidden)document.getElementById('mark').click();};
 field.addEventListener('input',()=>{result.hidden=true;});
+
+function showTarget(){
+ const node=document.getElementById(location.hash.slice(1));
+ if(node&&node.tagName==='DETAILS'){node.open=true;node.scrollIntoView();}
+}
+window.addEventListener('hashchange',showTarget);
+showTarget();
