@@ -183,7 +183,7 @@ nav_order: 6
     <div>
       <h3 class="startup-name">和瑛元筑</h3>
       <div class="startup-founder">
-        <span data-lang="en">Founder: </span><span data-lang="zh">创始人：</span><a href="https://www.linkedin.com/in/zhiqi-gao-b06a2a253/" target="_blank" rel="noopener noreferrer">Zhiqi Gao</a>
+        <span data-lang="en">Head of Product: </span><span data-lang="zh">产品负责人：</span><a href="https://www.linkedin.com/in/zhiqi-gao-b06a2a253/" target="_blank" rel="noopener noreferrer">Zhiqi Gao</a>
       </div>
     </div>
   </div>
